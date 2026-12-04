@@ -80,12 +80,14 @@ def bajar_ine(ind, M):
         if not cods:
             print(f"   ! sin territorio: {s['Nombre']}")
             continue
+        suma = ind.get("agregar") == "suma"
         for d in s.get("Data", []):
             if d.get("Valor") is None or d.get("Secreto"):
                 continue
             p = periodo_ine(d)
             for c in cods:
-                valores.setdefault(c, {})[p] = round(float(d["Valor"]), 3)
+                o = valores.setdefault(c, {})
+                o[p] = round((o.get(p, 0) if suma else 0) + float(d["Valor"]) * ind.get("escala", 1), 3)
                 nombres[c] = s["Nombre"]
     # comunidades de una sola provincia: el dato vale para las dos escalas
     for c, pr in UNIPROV.items():
@@ -123,6 +125,39 @@ def bajar_eurostat(ind):
     return valores, url
 
 
+def fin_periodo(p):
+    """Fecha (AAAA-MM) en que termina un periodo, para emparejar series de distinta frecuencia."""
+    if "T" in p:
+        y, q = p.split("T"); return f"{y}-{int(q)*3:02d}"
+    if len(p) == 4:
+        return f"{p}-12"
+    return p
+
+
+def derivar(ind):
+    """Cociente entre dos series ya descargadas (por habitante, porcentajes...)."""
+    cfg = ind["derivado"]
+    num = json.load(open(SERIES / f"{cfg['num']}.json", encoding="utf-8"))["valores"]
+    den = json.load(open(SERIES / f"{cfg['den']}.json", encoding="utf-8"))["valores"]
+    f = cfg.get("factor", 1)
+    out = {}
+    for c, serie in num.items():
+        if c not in den:
+            continue
+        dp = sorted(den[c].items(), key=lambda kv: fin_periodo(kv[0]))
+        ps = sorted(serie, key=fin_periodo)
+        for i, p in enumerate(ps):
+            v = serie[p]
+            if cfg.get("acumular12"):
+                if i < 11:
+                    continue
+                v = sum(serie[q] for q in ps[i - 11:i + 1])
+            cand = [dv for dp_, dv in dp if fin_periodo(dp_) <= fin_periodo(p)] or [dp[0][1]]
+            if cand[-1]:
+                out.setdefault(c, {})[p] = round(v / cand[-1] * f, 3)
+    return out, f"derivado de {cfg['num']} / {cfg['den']}"
+
+
 def guardar_serie(ind, valores, url):
     periodos = sorted({p for v in valores.values() for p in v})
     out = {"id": ind["id"], "nombre": ind["nombre"], "unidad": ind.get("unidad"), "nivel": ind["nivel"],
@@ -147,7 +182,7 @@ def construir(indicadores, compromisos, config):
     bloques = []
     for ind in indicadores:
         f = SERIES / f"{ind['id']}.json"
-        if not ind.get("automatico") or not f.exists():
+        if not ind.get("automatico") or ind.get("auxiliar") or not f.exists():
             continue
         s = json.load(open(f, encoding="utf-8"))
         ult = s["periodos"][-1] if s["periodos"] else None
@@ -160,7 +195,7 @@ def construir(indicadores, compromisos, config):
             return p <= pp
         previos = [p for p in s["periodos"] if antes(p)]
         base = previos[-1] if previos else None
-        bloques.append({k: ind.get(k) for k in ("id", "nombre", "area", "unidad", "frecuencia", "nivel", "mejor", "pregunta", "medidas", "operacion", "fuente")}
+        bloques.append({k: ind.get(k) for k in ("id", "nombre", "area", "unidad", "frecuencia", "nivel", "mejor", "pregunta", "medidas", "operacion", "fuente", "tipo", "nota")}
                        | {"tabla": ind.get("tabla") or ind.get("dataset"), "url": s["url"], "descargado": s["descargado"],
                           "ultimo": ult, "punto_partida": base, "periodos": s["periodos"], "valores": s["valores"]})
     pendientes = [{k: i.get(k) for k in ("id", "nombre", "area", "frecuencia", "nivel", "fuente", "pregunta", "medidas")}
@@ -168,6 +203,7 @@ def construir(indicadores, compromisos, config):
     fuentes = yaml.safe_load(open(CAT / "fuentes.yaml", encoding="utf-8"))
     atlas = {"generado": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "gobierno": config["gobierno"],
              "indicadores": bloques, "pendientes": pendientes, "compromisos": compromisos,
+             "prov_ccaa": {"P" + k: "C" + v["ccaa"] for k, v in json.load(open(CAT / "territorios.json", encoding="utf-8"))["provincias"].items()},
              "fuentes": {f["id"]: {"nombre": f["nombre"], "web": f.get("web") or f.get("datos_abiertos")} for f in fuentes}}
     DOCS.mkdir(parents=True, exist_ok=True)
     json.dump(atlas, open(DOCS / "atlas.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
@@ -184,7 +220,15 @@ def main(solo):
         if not ind.get("automatico") or (solo and ind["id"] not in solo):
             continue
         try:
-            if ind["fuente"] == "ine":
+            if ind.get("derivado"):
+                continue
+            if ind.get("estatico"):
+                valores, url = {k: dict(v) for k, v in ind["estatico"]["valores"].items()}, ind["estatico"]["url"]
+                if "rellenar" in ind["estatico"]:  # territorios sin dato = valor por defecto (p. ej. 0 MW)
+                    per = next(iter(next(iter(valores.values()))))
+                    for k in json.load(open(CAT / "territorios.json", encoding="utf-8"))["provincias"]:
+                        valores.setdefault("P" + k, {per: ind["estatico"]["rellenar"]})
+            elif ind["fuente"] == "ine":
                 valores, url = bajar_ine(ind, M)
             elif ind["fuente"] == "eurostat":
                 valores, url = bajar_eurostat(ind)
@@ -198,6 +242,14 @@ def main(solo):
             errores.append(ind["id"])
             print(f"ERR {ind['id']}: {e}")
         time.sleep(1)
+    for ind in indicadores:
+        if ind.get("derivado") and (not solo or ind["id"] in solo or ind["derivado"]["num"] in solo or ind["derivado"]["den"] in solo):
+            try:
+                valores, url = derivar(ind)
+                s = guardar_serie(ind, valores, url)
+                print(f"ok  {ind['id']:22s} {len(s['valores']):3d} territorios  último {s['periodos'][-1]} (derivado)")
+            except Exception as e:
+                errores.append(ind["id"]); print(f"ERR {ind['id']}: {e}")
     atlas = construir(indicadores, compromisos, config)
     print(f"atlas.json: {len(atlas['indicadores'])} indicadores con datos, {len(atlas['pendientes'])} pendientes")
     if errores:

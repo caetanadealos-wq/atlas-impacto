@@ -6,12 +6,16 @@ Mapa: **https://caetanadealos-wq.github.io/atlas-impacto/**
 
 ## Cómo funciona
 
-1. **Compromisos** (`medidas/compromisos.yaml`). Las medidas prometidas por el PP en su programa y las condiciones de Vox, cada una con su estado (`prometida`, `anunciada`, `en_tramite`, `aprobada`, `en_vigor`, `descartada`), su meta con cifra o fecha y la norma del BOE cuando exista.
+1. **Compromisos** (`medidas/compromisos.yaml`). Las medidas económicas de los programas del PP (10 de noviembre de 2026) y de Vox (5 de noviembre de 2026), con las que coinciden, el impacto por territorio (`exposicion`) y recomendaciones clave, cada una con su estado (`prometida`, `anunciada`, `en_tramite`, `aprobada`, `en_vigor`, `descartada`), su meta con cifra o fecha y la norma del BOE cuando exista.
 2. **Indicadores** (`catalogo/indicadores.yaml`). Para cada compromiso, los datos oficiales que miden su efecto: paro, precios, vivienda, natalidad, pobreza, renta, empresas, deuda… Cada indicador dice de dónde sale, cada cuánto se publica, con qué detalle territorial y qué pregunta responde.
 3. **Fuentes** (`catalogo/fuentes.yaml`). INE, Eurostat, Seguridad Social, SEPE, Ministerio de Vivienda, Sanidad, IMSERSO, Hacienda, Agencia Tributaria, Banco de España y AIReF.
 4. **Punto de partida** (`config.yaml`). El último dato publicado antes de que gobierne el nuevo Ejecutivo. Todo se compara con esa foto. Al haber investidura, se cambia `punto_partida` al mes de la toma de posesión.
 
 Los datos se descargan solos los lunes y jueves con GitHub Actions (`.github/workflows/actualizar.yml`) y se guardan en `data/series/` (un JSON por indicador) y `docs/data/atlas.json` (lo que lee el mapa).
+
+## Impacto por territorio
+
+Cada promesa tiene en `exposicion` los datos que indican dónde se notaría más (por ejemplo, el peso de la comida en el gasto para el IVA de los alimentos). El mapa ordena provincias o comunidades de 0 a 100 según ese dato y calcula un índice combinado. La web lo muestra en «Impacto por territorio», con correlaciones entre datos.
 
 ## Datos automáticos
 

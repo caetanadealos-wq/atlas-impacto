@@ -139,7 +139,7 @@ footer{margin-top:48px;border-top:1px solid var(--line);padding-top:14px;font-si
     <div class="sec-head">
       <div class="eyebrow">Compromisos que se siguen</div>
       <h2>Lo prometido y con qué dato se medirá</h2>
-      <p>El punto de partida es el programa del PP y las condiciones de Vox. Cuando haya acuerdo de Gobierno y normas en el BOE, cada medida cambia de estado y se enlaza con la norma.</p>
+      <p>Las medidas económicas de los programas del PP y de Vox. Cuando haya acuerdo de Gobierno y normas en el BOE, cada medida cambia de estado y se enlaza con la norma.</p>
     </div>
     <div class="tablewrap"><table id="tcomp"></table></div>
   </section>
@@ -336,7 +336,7 @@ function detalle(nombre){
 function tables(){
   const IND=new Map([...A.indicadores,...A.pendientes].map(i=>[i.id,i]));
   $("#tcomp").innerHTML=`<thead><tr><th>Medida</th><th>Partido</th><th>Estado</th><th class="hide">Meta</th><th>Se medirá con</th></tr></thead><tbody>${A.compromisos.map(c=>`<tr id="c-${c.id}">
-    <td><a href="${esc(c.ficha_29n)}">${esc(c.titulo)}</a></td><td>${esc(c.partido)}</td>
+    <td><a href="https://cuenta-pendiente.es/#/compromiso/${esc(c.id)}">${esc(c.titulo)}</a>${c.coincide?' <span class="chip">PP y Vox coinciden</span>':''}</td><td>${esc(c.partido)}</td>
     <td><span class="st st-${esc(c.estado)}">${esc(ESTADOS[c.estado]||c.estado)}</span>${c.norma?`<br><a class="meta" href="${esc(c.norma)}">Norma</a>`:""}</td>
     <td class="hide">${esc(c.meta||"–")}</td>
     <td><div class="chips">${(c.indicadores||[]).map(id=>{const i=IND.get(id);if(!i)return"";const auto=A.indicadores.some(x=>x.id===id);return auto?`<a class="chip" href="#${id}" onclick="document.getElementById('ind').value='${id}';document.getElementById('ind').onchange();window.scrollTo({top:0,behavior:'smooth'});return false">${esc(i.nombre)}</a>`:`<span class="chip" title="Pendiente de incorporar">${esc(i.nombre)} ·</span>`}).join("")}</div></td></tr>`).join("")}</tbody>`;

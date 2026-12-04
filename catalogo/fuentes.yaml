@@ -97,3 +97,9 @@
   acceso: informe
   web: https://www.miteco.gob.es/
   notas: Reserva de agua embalsada por cuenca cada semana.
+
+- id: foro_nuclear
+  nombre: Foro Nuclear y Consejo de Seguridad Nuclear
+  acceso: informe
+  web: https://www.foronuclear.org/
+  notas: Potencia de las centrales nucleares en operación. Dato fijo.

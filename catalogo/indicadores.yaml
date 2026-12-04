@@ -230,6 +230,267 @@
   medidas: [pp-04, pp-11, pp-15, vox-05]
   pregunta: ¿Se crean más empresas con menos IVA, cuotas y trámites?
 
+# --- Series auxiliares (población) y datos de exposición para el mapa de impacto ---
+
+- id: pob16
+  nombre: Población de 16 y más años
+  area: poblacion
+  unidad: miles de personas
+  frecuencia: trimestral
+  nivel: provincia
+  fuente: ine
+  operacion: Encuesta de Población Activa (EPA)
+  tabla: 65345
+  filtro: '^(?:Total Nacional\. Ambos sexos|Ambos sexos\. .+)\. Total\. Total\. Valor absoluto\.\s*$'
+  ultimos: 12
+  automatico: si
+  auxiliar: si
+
+- id: pob_total_ccaa
+  nombre: Población total
+  area: poblacion
+  unidad: miles de personas
+  frecuencia: trimestral
+  nivel: ccaa
+  fuente: ine
+  operacion: Encuesta de Población Activa (EPA)
+  tabla: 65285
+  filtro: '^(?:Ambos sexos\. .+|.+\. Ambos sexos)\. Total\. Valor absoluto\.\s*$'
+  ultimos: 12
+  automatico: si
+  auxiliar: si
+
+- id: pob_16_34
+  nombre: Población de 16 a 34 años
+  area: poblacion
+  unidad: miles de personas
+  frecuencia: trimestral
+  nivel: ccaa
+  fuente: ine
+  tabla: 65285
+  filtro: '^(?:Ambos sexos\. .+|.+\. Ambos sexos)\. De (?:16 a 19|20 a 24|25 a 34) años\. Valor absoluto\.\s*$'
+  agregar: suma
+  ultimos: 12
+  automatico: si
+  auxiliar: si
+
+- id: pob_65
+  nombre: Población de 65 y más años
+  area: poblacion
+  unidad: miles de personas
+  frecuencia: trimestral
+  nivel: ccaa
+  fuente: ine
+  tabla: 65285
+  filtro: '^(?:Ambos sexos\. .+|.+\. Ambos sexos)\. 65 y más años\. Valor absoluto\.\s*$'
+  ultimos: 12
+  automatico: si
+  auxiliar: si
+
+- id: nacimientos_mes
+  nombre: Nacimientos al mes
+  area: familia
+  unidad: nacimientos
+  frecuencia: mensual
+  nivel: provincia
+  fuente: ine
+  tabla: 46682
+  filtro: '^.+\. Total\. Todas las edades\. Dato base\.\s*$'
+  ultimos: 72
+  automatico: si
+  auxiliar: si
+
+- id: empresas_sin_asalariados
+  nombre: Empresas sin asalariados
+  area: empresas
+  unidad: empresas
+  frecuencia: anual
+  nivel: provincia
+  fuente: ine
+  tabla: 73022
+  filtro: '^.+\. Sin asalariados\.(?: Total\.)?\s*$'
+  ultimos: 6
+  automatico: si
+  auxiliar: si
+
+- id: jovenes_pct
+  nombre: Peso de la población de 16 a 34 años
+  area: poblacion
+  unidad: "% de la población"
+  frecuencia: trimestral
+  nivel: ccaa
+  mejor: neutro
+  fuente: ine
+  operacion: Encuesta de Población Activa (EPA)
+  derivado: {num: pob_16_34, den: pob_total_ccaa, factor: 100}
+  automatico: si
+  tipo: exposicion
+  medidas: [pp-06, pp-12]
+  pregunta: ¿Dónde hay más jóvenes que podrían beneficiarse?
+
+- id: mayores_pct
+  nombre: Peso de la población de 65 y más años
+  area: poblacion
+  unidad: "% de la población"
+  frecuencia: trimestral
+  nivel: ccaa
+  mejor: neutro
+  fuente: ine
+  operacion: Encuesta de Población Activa (EPA)
+  derivado: {num: pob_65, den: pob_total_ccaa, factor: 100}
+  automatico: si
+  tipo: exposicion
+  medidas: [pp-14, pp-16, pp-18, vox-18]
+  pregunta: ¿Dónde pesan más las pensiones, la dependencia y la sanidad?
+
+- id: natalidad
+  nombre: Nacimientos por cada 1.000 adultos (últimos 12 meses)
+  area: familia
+  unidad: "‰"
+  frecuencia: mensual
+  nivel: provincia
+  mejor: alto
+  fuente: ine
+  operacion: Estimación Mensual de Nacimientos y EPA
+  derivado: {num: nacimientos_mes, den: pob16, factor: 1, acumular12: true}
+  automatico: si
+  tipo: exposicion
+  medidas: [pp-01, pp-13, vox-13]
+  pregunta: ¿Dónde nacen más niños y harán falta más plazas de 0 a 3 años?
+
+- id: compraventas_pc
+  nombre: Compraventas de viviendas por cada 1.000 adultos
+  area: vivienda
+  unidad: "‰ al mes"
+  frecuencia: mensual
+  nivel: provincia
+  mejor: neutro
+  fuente: ine
+  operacion: ETDP y EPA
+  derivado: {num: compraventas, den: pob16, factor: 1}
+  automatico: si
+  tipo: exposicion
+  medidas: [pp-06, vox-03]
+  pregunta: ¿Dónde se compran más viviendas en proporción a la población?
+
+- id: hipotecas_pc
+  nombre: Hipotecas sobre viviendas por cada 1.000 adultos
+  area: vivienda
+  unidad: "‰ al mes"
+  frecuencia: mensual
+  nivel: provincia
+  mejor: neutro
+  fuente: ine
+  operacion: Estadística de Hipotecas y EPA
+  derivado: {num: hipotecas, den: pob16, factor: 1}
+  automatico: si
+  tipo: exposicion
+  medidas: [pp-06]
+  pregunta: ¿Dónde se firman más hipotecas en proporción a la población?
+
+- id: empresas_pc
+  nombre: Empresas por cada 1.000 adultos
+  area: empresas
+  unidad: "‰"
+  frecuencia: anual
+  nivel: provincia
+  mejor: alto
+  fuente: ine
+  operacion: DIRCE y EPA
+  derivado: {num: empresas, den: pob16, factor: 1}
+  automatico: si
+  tipo: exposicion
+  medidas: [pp-04, pp-15, vox-05, vox-11]
+  pregunta: ¿Dónde hay más tejido empresarial?
+
+- id: autonomos_pc
+  nombre: Empresas sin asalariados por cada 1.000 adultos
+  area: empresas
+  unidad: "‰"
+  frecuencia: anual
+  nivel: provincia
+  mejor: alto
+  fuente: ine
+  operacion: DIRCE y EPA
+  nota: Aproxima el peso de los autónomos y microempresas sin empleados.
+  derivado: {num: empresas_sin_asalariados, den: pob16, factor: 1}
+  automatico: si
+  tipo: exposicion
+  medidas: [pp-04, pp-11, vox-10]
+  pregunta: ¿Dónde hay más autónomos que se beneficiarían de las rebajas?
+
+- id: peso_alimentos
+  nombre: Peso de la alimentación en el gasto de los hogares
+  area: coste_vida
+  unidad: "% del gasto"
+  frecuencia: anual
+  nivel: ccaa
+  mejor: neutro
+  fuente: ine
+  operacion: Ponderaciones del IPC
+  tabla: 76162
+  filtro: '^.+\. Alimentos y bebidas no alcohólicas\. Ponderación\.\s*$'
+  escala: 0.1
+  ultimos: 6
+  automatico: si
+  tipo: exposicion
+  medidas: [pp-03, vox-02]
+  pregunta: ¿Dónde pesa más la comida en el presupuesto de las familias?
+
+- id: peso_energia
+  nombre: Peso de la luz y el gas en el gasto de los hogares
+  area: energia
+  unidad: "% del gasto"
+  frecuencia: anual
+  nivel: ccaa
+  mejor: neutro
+  fuente: ine
+  operacion: Ponderaciones del IPC
+  tabla: 76163
+  filtro: '^.+\. Electricidad, gas y otros combustibles\. Ponderación\.\s*$'
+  escala: 0.1
+  ultimos: 6
+  automatico: si
+  tipo: exposicion
+  medidas: [pp-02, vox-07]
+  pregunta: ¿Dónde pesa más la factura de la energía?
+
+- id: vt_pct
+  nombre: Viviendas turísticas sobre el total de viviendas
+  area: vivienda
+  unidad: "% de las viviendas"
+  frecuencia: semestral
+  nivel: provincia
+  mejor: neutro
+  fuente: ine
+  operacion: Viviendas turísticas en España (VTE)
+  tabla: 39365
+  filtro: '^.+\. Porcentaje de viviendas turísticas sobre el total de viviendas censadas\. Dato base\.\s*$'
+  ultimos: 12
+  automatico: si
+  tipo: exposicion
+  medidas: [pp-05, vox-04]
+  pregunta: ¿Dónde compiten más los pisos turísticos con el alquiler?
+
+- id: nuclear_mw
+  nombre: Potencia nuclear instalada
+  area: energia
+  unidad: MW
+  frecuencia: fija
+  nivel: provincia
+  mejor: neutro
+  fuente: foro_nuclear
+  operacion: Centrales nucleares en operación (potencia aproximada)
+  nota: Almaraz (Cáceres), Ascó y Vandellós II (Tarragona), Cofrentes (Valencia) y Trillo (Guadalajara).
+  estatico:
+    url: https://www.foronuclear.org/
+    rellenar: 0
+    valores: {ES: {"2026": 7120}, P10: {"2026": 2090}, P43: {"2026": 3150}, P46: {"2026": 1090}, P19: {"2026": 1070}}
+  automatico: si
+  tipo: exposicion
+  medidas: [pp-07, vox-07]
+  pregunta: ¿Qué provincias dependen de las centrales nucleares?
+
 # --- España frente a la UE (Eurostat, solo nacional) ---
 
 - id: deuda_publica
