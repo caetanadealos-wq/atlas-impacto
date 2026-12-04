@@ -1,3 +1,7 @@
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://caetanadealos-wq.github.io https://raw.githubusercontent.com; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style id="nofr">html{visibility:hidden}</style>
+<script>(function(){try{if(self===top||!/(^|\.)cuenta-pendiente\.(es|netlify\.app)$/.test(location.hostname)){document.getElementById("nofr").remove()}else{top.location.replace(self.location.href)}}catch(e){}})();</script>
 <title>La Cuenta Pendiente</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="La Cuenta Pendiente evalúa el impacto de las medidas del nuevo Gobierno de España con datos públicos, provincia a provincia.">
@@ -210,18 +214,119 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var
 .loading{color:var(--muted);font-family:var(--f-mono);font-size:12px;padding:20px 0}
 footer.foot{border-top:1px solid var(--line);margin-top:56px;padding-top:16px;color:var(--muted);font-size:13px;display:grid;gap:6px}
 footer.foot a{color:var(--muted)}
+/* ===== v4: movimiento e interacción ===== */
+:root{--ease:cubic-bezier(.2,.7,.2,1);--shadow:0 10px 28px -14px rgba(43,38,34,.35)}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:30;pointer-events:none}
+.bar{transition:box-shadow .3s}
+.bar.scrolled{box-shadow:0 6px 20px -10px rgba(0,0,0,.45)}
+.nav a{position:relative;border-bottom:0;transition:color .2s}
+.nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease)}
+.nav a:hover::after{transform:scaleX(.5)}
+.nav a[aria-current="page"]::after{transform:scaleX(1)}
+@keyframes pgIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+#main.pg-in>.page>*:not(.hero):not(.banner){animation:pgIn .55s var(--ease) both}
+#main.pg-in>.page>*:nth-child(2){animation-delay:.05s}#main.pg-in>.page>*:nth-child(3){animation-delay:.1s}
+.motion .rv{opacity:0;transform:translateY(24px);transition:opacity .75s var(--ease),transform .75s var(--ease);transition-delay:calc(var(--i,0)*55ms)}
+.motion .rv.in{opacity:1;transform:none}
+.motion svg .draw{stroke-dasharray:1;stroke-dashoffset:1}
+.motion .in svg .draw,.motion svg.in .draw{stroke-dashoffset:0;transition:stroke-dashoffset 1.5s var(--ease) .25s}
+.motion .seats{clip-path:inset(0 100% 0 0)}
+.motion .in .seats,.motion .seats.in{clip-path:inset(0 0 0 0);transition:clip-path 1.4s var(--ease) .2s}
+.ind,.ncard,.kpi,.reco,.pcard,.tally a,.stat{transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .2s,opacity .75s var(--ease)}
+@media (hover:hover){.ind:hover,.ncard:hover,.pcard:hover,.tally a:hover{transform:translateY(-3px);box-shadow:var(--shadow);position:relative;z-index:1}}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--f-body);padding:12px 18px;border-radius:999px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s var(--ease),background .2s,color .2s,box-shadow .25s}
+.btn.pri{background:var(--accent);color:var(--on-accent)}
+.btn.sec{border-color:rgba(251,246,238,.55);color:var(--photo-ink)}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn .ar{transition:transform .25s var(--ease)}.btn:hover .ar{transform:translateX(4px)}
+/* portada */
+.hero.big{min-height:min(88vh,760px);overflow:hidden;background:none}
+.hero .bgimg{position:absolute;inset:0;background:var(--shade) center/cover no-repeat;animation:heroZoom 2.4s var(--ease) both}
+.hero.big::before{z-index:1;background:linear-gradient(180deg,rgba(20,16,12,.15) 0%,rgba(20,16,12,.55) 45%,rgba(20,16,12,.92) 100%)}
+.hero.big .hero-in{z-index:2;padding-bottom:40px}
+.hero .tag{font-size:clamp(18px,2vw,22px);color:#efe4d4;margin:16px 0 0;max-width:40ch;line-height:1.4}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:32px;background:rgba(251,246,238,.18);border:1px solid rgba(251,246,238,.18);backdrop-filter:blur(6px)}
+@media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{background:rgba(20,16,12,.45);padding:14px 16px;display:grid;gap:4px;text-decoration:none;color:var(--photo-ink)}
+a.stat:hover{background:rgba(20,16,12,.7)}
+.stat b{font-family:var(--f-mono);font-weight:500;font-size:clamp(30px,3.4vw,44px);line-height:1;font-variant-numeric:tabular-nums}
+.stat>span{font-size:13.5px;color:#d9ccba;line-height:1.3}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.scrollcue{position:absolute;left:50%;bottom:14px;z-index:2;width:22px;height:34px;border:2px solid rgba(251,246,238,.6);border-radius:12px;transform:translateX(-50%)}
+.scrollcue::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--photo-ink);animation:cue 1.8s infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+@media (max-width:760px){.scrollcue{display:none}}
+.sec-head.row{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.sec-head.row>div{display:grid;gap:6px}
+/* tarjetas que se abren */
+.pgrid{align-items:start;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.pcard{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--pc,var(--accent));display:grid;align-content:start}
+.pcard.p-PP{--pc:#2e6fa8}.pcard.p-Vox{--pc:#5c9f3e}
+.pc-h{all:unset;cursor:pointer;display:grid;gap:8px;padding:16px 44px 16px 16px;position:relative}
+.pc-h:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.pc-top{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.party{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--pc,var(--accent))}
+.pc-t{font-family:var(--f-display);font-weight:600;font-size:18.5px;line-height:1.28;color:var(--ink)}
+.pc-m{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);line-height:1.4}
+.pc-plus{position:absolute;right:14px;top:16px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .35s var(--ease),background .2s;color:var(--muted)}
+.pc-plus::before{content:"+";font:500 16px/1 var(--f-mono)}
+.open>.pc-h .pc-plus,.open>.acc-h .pc-plus{transform:rotate(45deg);background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.open>.pc-body{grid-template-rows:1fr}
+.pc-body>div{overflow:hidden;min-height:0}
+.pc-in{padding:0 16px 16px;display:grid;gap:10px;font-size:15px}
+.pc-in ul{margin:0;padding-left:18px;display:grid;gap:5px;color:var(--muted)}
+.pc-links{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;font-weight:500}
+.reco{padding:0}
+.acc-h{all:unset;cursor:pointer;display:block;padding:18px 48px 18px 20px;position:relative}
+.acc-h:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.reco .pc-in{padding:0 20px 18px}
+/* mapa con zoom */
+.imp.home{grid-template-columns:minmax(0,1fr)}
+.imp.home aside{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:end}
+.mapwrap{position:relative}
+svg.es path.t{transition:opacity .45s var(--ease),stroke .15s}
+svg.es path.t:focus{outline:none}svg.es path.t:focus-visible{stroke:var(--accent);stroke-width:2.5}
+svg.es.zoomed path.box{opacity:0}
+svg.es path.box{transition:opacity .3s}
+svg.es path.t.hl{stroke:var(--ink);stroke-width:1.2}
+svg.es path.t.dim{opacity:.18}
+svg.es path.t.sel{stroke:var(--ink);stroke-width:2.2}
+svg.es .ca{transition:opacity .4s}
+svg.es.zoomed .ca{opacity:.6}
+svg.es text.lb{font-family:var(--f-display);font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round;pointer-events:none;text-anchor:middle;opacity:0;animation:fadeIn .5s var(--ease) forwards}
+@keyframes fadeIn{to{opacity:1}}
+svg.es text.lb tspan.v{font-family:var(--f-mono);font-weight:500;fill:var(--ink);opacity:.8}
+.zbtn{position:absolute;left:12px;top:12px;z-index:2;display:none;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;font:600 13.5px var(--f-body);padding:8px 14px;cursor:pointer;box-shadow:var(--shadow)}
+.zoomed-card .zbtn{display:inline-flex;animation:pgIn .4s var(--ease)}
+.zhint{position:absolute;right:12px;top:10px;font-family:var(--f-mono);font-size:11px;color:var(--faint);pointer-events:none;transition:opacity .3s}
+.zoomed-card .zhint{opacity:0}
+.zpanel{display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);padding:14px 16px;animation:pgIn .45s var(--ease)}
+.zpanel[hidden]{display:none}
+.zpanel .zh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.zpanel .zh b{font-family:var(--f-display);font-weight:700;font-size:24px}
+.zpanel .zh span{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+.zbars{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.zbars li{display:grid;grid-template-columns:minmax(90px,160px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;cursor:pointer;padding:2px 4px;border-radius:3px}
+.zbars li:hover,.zbars li.sel{background:var(--raised)}
+.zbars i{display:block;height:10px;background:var(--zero);border-radius:2px;overflow:hidden}
+.zbars i>s{display:block;height:100%;background:var(--accent);transform-origin:0 50%;animation:grow .9s var(--ease) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero.big .photo-credit{z-index:3}
+.zbars em{font-style:normal;font-family:var(--f-mono);font-weight:500;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.tops li{cursor:pointer}.tops li:hover{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important}.motion .rv{opacity:1;transform:none}.motion svg .draw{stroke-dashoffset:0}.motion .seats{clip-path:none}.scrollcue{display:none}}
 </style>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <div class="bar">
   <div class="bar-in">
     <a class="brand" href="#/"><b>La Cuenta <em>Pendiente</em></b><span>Las promesas del futuro Gobierno</span></a>
     <nav class="nav" aria-label="Secciones">
       <a href="#/" data-r="portada">Portada</a>
       <a href="#/compromisos" data-r="compromisos">Promesas</a>
-      <a href="#/impacto" data-r="impacto">Impacto por territorio</a>
+      <a href="#/impacto" data-r="impacto">Mapa del impacto</a>
       <a href="#/datos" data-r="datos">El país en datos</a>
-      <a href="#/atlas" data-r="atlas">Atlas</a>
-      <a href="#/noticias" data-r="noticias">Noticias</a>
-      <a href="#/archivo" data-r="archivo">Archivo 29-N</a>
       <a href="#/metodo" data-r="metodo">Método</a>
     </nav>
     <button class="theme" id="theme" type="button" aria-label="Cambiar entre tema claro y oscuro">Tema</button>
@@ -292,23 +397,24 @@ function spark(i,w=260,h=64,base=true){
   const d=s.map((x,k)=>(k?"L":"M")+X(k).toFixed(1)+" "+Y(x[1]).toFixed(1)).join("");
   const bi=s.findIndex(x=>x[0]===i.punto_partida);
   const bl=base&&bi>=0?`<line x1="${X(bi)}" x2="${X(bi)}" y1="2" y2="${h-2}" stroke="var(--faint)" stroke-dasharray="3 3"/>`:"";
-  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Evolución de ${esc(i.nombre)} en España, de ${esc(fper(s[0][0]))} a ${esc(fper(s[s.length-1][0]))}">${bl}<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2"/><circle cx="${X(s.length-1)}" cy="${Y(s[s.length-1][1])}" r="3" fill="var(--accent)"/></svg>`;
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Evolución de ${esc(i.nombre)} en España, de ${esc(fper(s[0][0]))} a ${esc(fper(s[s.length-1][0]))}">${bl}<path class="draw" pathLength="1" d="${d}" fill="none" stroke="var(--accent)" stroke-width="2"/><circle cx="${X(s.length-1)}" cy="${Y(s[s.length-1][1])}" r="3" fill="var(--accent)"/></svg>`;
 }
-function indCard(i){
+function cnt(v,dec,cls=""){return `<span class="cnt ${cls}" data-to="${v}" data-dec="${dec}">${nf(v,dec)}</span>`}
+function indCard(i,full){
   const s=natSeries(i);const last=s[s.length-1];if(!last)return"";
   const dec=decs(i);const yo=deltaInfo(i,prevYear(last[0]),last[0]);const gv=i.punto_partida&&last[0]>i.punto_partida?deltaInfo(i,i.punto_partida,last[0]):null;
   const ue=i.valores.UE&&i.valores.UE[last[0]]!=null?` · UE ${nf(i.valores.UE[last[0]],dec)}`:"";
-  return `<div class="ind">
-    <div class="n">${esc(i.nombre)}</div>
-    <div class="v">${nf(last[1],dec)} <small>${esc(i.unidad||"")}</small></div>
+  return `<div class="ind rv rv-item">
+    <div class="n" title="${esc(i.pregunta||"")}">${esc(i.nombre)}</div>
+    <div class="v">${cnt(last[1],dec)} <small>${esc(i.unidad||"")}</small></div>
     <div class="src">España · ${esc(fper(last[0]))}${ue}</div>
     ${spark(i)}
     <div>${gv?`<span class="delta ${gv.cls}">${gv.txt} desde el inicio</span>`:`<span class="delta flat">Punto de partida: ${esc(fper(i.punto_partida))}</span>`}${yo?` · <span class="delta ${yo.cls}">${yo.txt} en un año</span>`:""}</div>
-    <div class="q">${esc(i.pregunta||"")}</div>
-    <div class="src">${[i.operacion?esc(i.operacion):(ATLAS.fuentes[i.fuente]?esc(ATLAS.fuentes[i.fuente].nombre):""),i.nivel!=="nacional"?`<a href="#/atlas/${esc(i.id)}">ver por ${i.nivel==="ccaa"?"comunidad":"provincia"}</a>`:"",`<a href="${esc(i.url)}" target="_blank" rel="noopener">datos</a>`].filter(Boolean).join(" · ")}</div>
+    ${full?`<div class="q">${esc(i.pregunta||"")}</div>`:""}
+    <div class="src">${[i.operacion?esc(i.operacion):(ATLAS.fuentes[i.fuente]?esc(ATLAS.fuentes[i.fuente].nombre):""),`<a href="${esc(i.url)}" target="_blank" rel="noopener">datos</a>`].filter(Boolean).join(" · ")}</div>
   </div>`;
 }
-function pendCard(p){return `<div class="ind pend"><div class="n">${esc(p.nombre)}</div><div class="q">${esc(p.pregunta||"")}</div><div class="src">Próximamente · ${esc(p.frecuencia)} · ${esc(ATLAS.fuentes[p.fuente]?.nombre||p.fuente)}</div></div>`}
+function pendCard(p){return `<div class="ind pend rv rv-item"><div class="n">${esc(p.nombre)}</div><div class="q">${esc(p.pregunta||"")}</div><div class="src">Próximamente · ${esc(p.frecuencia)} · ${esc(ATLAS.fuentes[p.fuente]?.nombre||p.fuente)}</div></div>`}
 const COMPBYID=id=>COMP().find(c=>c.id===id);
 const atlasMissing=()=>`<p class="notice">${ATLAS_ERR?"<b>No se han podido cargar los datos del atlas.</b> Vuelve a intentarlo en unos minutos.":"Cargando los datos del atlas…"}</p>`;
 
@@ -318,66 +424,80 @@ function govtBlock(){
   const inv=g.investidura;
   const steps=[["Elecciones generales","29 nov 2026",true],["Escrutinio general","4 dic 2026",new Date()>=new Date("2026-12-04")],["Constitución de las Cortes","23 dic 2026",new Date()>=new Date("2026-12-23")],["Investidura",inv?fdate(inv):"Sin fecha",!!inv],["Primeras medidas en el BOE","",COMP().some(c=>["aprobada","en_vigor"].includes(c.estado))]];
   const now=steps.findIndex(s=>!s[2]);
-  return `<div class="govt">
+  return `<div class="govt rv">
    <div><p class="lbl3">Resultado del ${esc(ELECCION.fecha)}</p>
      <p class="big">${g.presidente?esc(g.presidente)+" preside el Gobierno":"El Gobierno de Pedro Sánchez sigue en funciones"}</p>
      <div class="seats" role="img" aria-label="Reparto de los 350 escaños">${ELECCION.escanos.map(x=>`<span style="width:${x[1]/total*100}%;background:${x[2]}" title="${esc(x[0])}: ${x[1]}"></span>`).join("")}</div>
-     <div class="seat-key">${ELECCION.escanos.map(x=>`<span><i style="background:${x[2]}"></i>${esc(x[0])} ${x[1]}</span>`).join("")}<span>Mayoría: 176</span></div>
-     <p class="notice" style="font-size:14px">${esc(g.estado||"")} PP, UPN y Vox suman 186 escaños. ${esc(ELECCION.nota)}</p></div>
+     <div class="seat-key">${ELECCION.escanos.map(x=>`<span><i style="background:${x[2]}"></i>${esc(x[0])} ${x[1]}</span>`).join("")}<span>Mayoría: 176</span></div></div>
    <div><p class="lbl3">Calendario</p><ol class="steps">${steps.map((s,k)=>`<li class="${s[2]?"done":k===now?"now":""}"><span>${esc(s[0])}<br><span class="d">${esc(s[1])}</span></span></li>`).join("")}</ol></div>
   </div>`;
 }
 function tally(){
   const C=COMP();const n=e=>C.filter(c=>c.estado===e).length;
-  return `<div class="tally">${ESTADOS.map(e=>`<a href="#/compromisos?estado=${e}"><b>${n(e)}</b><span>${ESTADO_TXT[e]}</span></a>`).join("")}</div>`;
+  return `<div class="tally rv">${ESTADOS.map(e=>`<a href="#/compromisos?estado=${e}"><b>${cnt(n(e),0)}</b><span>${ESTADO_TXT[e]}</span></a>`).join("")}</div>`;
+}
+/* tarjeta de promesa que se abre */
+function pcard(c,k){
+  const co=c.coincide&&COMPBYID(c.coincide);const rec=(c.recomendaciones||[]).slice(0,3);
+  return `<article class="pcard p-${esc(c.partido)} rv rv-item" style="--i:${k%8}">
+   <button class="pc-h" type="button" data-acc aria-expanded="false">
+    <span class="pc-top"><span class="party">${esc(c.partido)}</span><span class="st st-${esc(c.estado)}">${esc(ESTADO_TXT[c.estado]||c.estado)}</span>${co?`<span class="coin">Coinciden</span>`:""}</span>
+    <span class="pc-t">${esc(c.titulo)}</span>
+    ${c.meta?`<span class="pc-m">${esc(c.meta)}</span>`:""}
+    <span class="pc-plus" aria-hidden="true"></span>
+   </button>
+   <div class="pc-body"><div><div class="pc-in">
+    ${rec.length?`<ul>${rec.map(r=>`<li>${esn(r)}</li>`).join("")}</ul>`:""}
+    <div class="pc-links"><a href="#/compromiso/${esc(c.id)}">Ficha →</a>${(c.exposicion||[]).length?`<a href="#/impacto/${esc(c.id)}">Ver en el mapa →</a>`:""}${co?`<a href="#/compromiso/${esc(co.id)}">Propuesta de ${esc(co.partido)} →</a>`:""}</div>
+   </div></div></div>
+  </article>`;
 }
 const PORTADA_KPI=["paro","ipc","precio_vivienda","alquiler","pobreza","deuda_publica"];
 function cover(){
-  const news=NOTICIAS().slice(0,6);
+  const C=COMP();const nInd=ATLAS?ATLAS.indicadores.length:0;
+  const coin=C.filter(c=>c.coincide&&c.partido==="PP").sort((a,b)=>(b.exposicion||[]).length-(a.exposicion||[]).length).slice(0,6);
+  const recos=(GOV&&GOV.recomendaciones)||[];
   return `<div class="page">
-   <section class="hero" style="background-image:url(${IMG("hero")})"><div class="hero-in">
+   <section class="hero big"><div class="bgimg" style="background-image:url(${IMG("hero")})"></div><div class="hero-in">
      <div class="eyebrow">Las promesas del futuro Gobierno · PP y Vox</div>
      <h1 class="wordmark">La Cuenta <em>Pendiente</em></h1>
-     <p class="lede">Qué prometen el PP y Vox en sus programas, en qué coinciden, qué impacto tendría cada medida en tu provincia y cómo lo mediremos cuando gobiernen.</p>
-   </div>${credit("hero")}</section>
-   <section class="sec">${govtBlock()}</section>
-   <section class="sec"><div class="sec-head"><div class="eyebrow">Las promesas</div><h2>Lo que prometen PP y Vox</h2>
-     <p>${COMP().filter(c=>c.partido==="PP").length} medidas económicas del programa del PP y ${COMP().filter(c=>c.partido==="Vox").length} del de Vox. En ${Math.round(COMP().filter(c=>c.coincide).length/2)} coinciden: son las que tienen más papeletas de entrar en el pacto de Gobierno.</p>
-     <a class="more" href="#/compromisos">Ver todas las promesas →</a></div>
-     ${COMP().length?tally():atlasMissing()}</section>
-   ${((GOV&&GOV.recomendaciones)||[]).length?`<section class="sec"><div class="sec-head"><div class="eyebrow">Recomendaciones clave</div><h2>Lo que hay que vigilar</h2>
-     <p>Lo que dicen los datos sobre el impacto que tendrían estas promesas. <a href="#/impacto">Ver el impacto en el mapa →</a></p></div>
-     <div class="recos">${((GOV&&GOV.recomendaciones)||[]).map(r=>`<div class="reco"><h4>${esc(r.titulo)}</h4><p>${esn(r.texto)}</p></div>`).join("")}</div></section>`:""}
-   <section class="sec"><div class="sec-head"><div class="eyebrow">El punto de partida</div><h2>Así está el país al empezar</h2>
-     <p>El último dato publicado antes de que gobierne el nuevo Ejecutivo. Es la foto con la que compararemos su gestión.</p>
-     <a class="more" href="#/datos">Todos los datos →</a></div>
+     <p class="tag">Qué prometen, dónde se notaría y cómo lo mediremos.</p>
+     <div class="stats">
+       <a class="stat" href="#/compromisos"><b>${cnt(C.length,0)}</b><span>promesas económicas</span></a>
+       <a class="stat" href="#/compromisos?coin=si"><b>${cnt(Math.round(C.filter(c=>c.coincide).length/2),0)}</b><span>en las que PP y Vox coinciden</span></a>
+       <div class="stat"><b>${cnt(186,0)}</b><span>escaños de PP, UPN y Vox</span></div>
+       <a class="stat" href="#/datos"><b>${cnt(nInd,0)}</b><span>datos oficiales en seguimiento</span></a>
+     </div>
+     <div class="ctas"><a class="btn pri" href="#/impacto">Explorar el mapa <span class="ar">→</span></a><a class="btn sec" href="#/compromisos">Ver las promesas</a></div>
+   </div>${credit("hero")}<span class="scrollcue" aria-hidden="true"></span></section>
+   <section class="sec"><div class="sec-head row rv"><div><div class="eyebrow">Mapa del impacto</div><h2>¿Dónde se notaría?</h2></div><a class="more" href="#/impacto">Con correlaciones →</a></div>
+     ${ATLAS&&C.length?impactTool(null,"home"):atlasMissing()}</section>
+   <section class="sec"><div class="sec-head row rv"><div><div class="eyebrow">Donde coinciden</div><h2>Lo que más papeletas tiene</h2></div><a class="more" href="#/compromisos">Las ${C.length} promesas →</a></div>
+     ${C.length?`<div class="pgrid">${coin.map(pcard).join("")}</div>`:atlasMissing()}</section>
+   <section class="sec"><div class="sec-head rv"><div class="eyebrow">El Gobierno</div><h2>Quién y cuándo</h2></div>${govtBlock()}${C.length?tally():""}</section>
+   ${recos.length?`<section class="sec"><div class="sec-head rv"><div class="eyebrow">Recomendaciones clave</div><h2>Lo que hay que vigilar</h2></div>
+     <div class="recos">${recos.map((r,k)=>`<div class="reco rv rv-item" style="--i:${k}"><button class="acc-h" type="button" data-acc aria-expanded="false"><h4>${esc(r.titulo)}</h4><span class="pc-plus" aria-hidden="true"></span></button><div class="pc-body"><div><div class="pc-in"><p>${esn(r.texto)}</p></div></div></div></div>`).join("")}</div></section>`:""}
+   <section class="sec"><div class="sec-head row rv"><div><div class="eyebrow">El punto de partida</div><h2>Así está el país</h2></div><a class="more" href="#/datos">Todos los datos →</a></div>
      ${ATLAS?`<div class="ind-grid">${PORTADA_KPI.map(IND).filter(Boolean).map(indCard).join("")}</div>`:atlasMissing()}</section>
-   <section class="sec"><div class="sec-head"><div class="eyebrow">Noticias</div><h2>Lo último</h2><a class="more" href="#/noticias">Todas las noticias →</a></div>
-     <div class="news">${news.map(newsCard).join("")}</div></section>
   </div>`;
 }
 const cstate={area:"all",estado:"all",partido:"all",coin:"all"};
 function compromisos(){
-  const q=new URLSearchParams((location.hash.split("?")[1])||"");if(q.get("estado"))cstate.estado=q.get("estado");
+  const q=new URLSearchParams((location.hash.split("?")[1])||"");if(q.get("estado"))cstate.estado=q.get("estado");if(q.get("coin"))cstate.coin=q.get("coin");
   if(!COMP().length)return `<div class="page"><section class="sec"><h1>Promesas</h1>${atlasMissing()}</section></div>`;
   const C=COMP();const areas=[...new Set(C.map(c=>c.area))];
   const list=C.filter(c=>(cstate.area==="all"||c.area===cstate.area)&&(cstate.estado==="all"||c.estado===cstate.estado)&&(cstate.partido==="all"||c.partido===cstate.partido)&&(cstate.coin==="all"||!!c.coincide));
   const pill=(k,v,t)=>`<button class="pill" data-f="${k}" data-v="${esc(v)}" aria-pressed="${cstate[k]===v}">${esc(t)}</button>`;
   return `<div class="page">
    <header><div class="eyebrow">Las promesas del futuro Gobierno</div><h1>Lo que prometen PP y Vox</h1>
-     <p class="lede">Las medidas económicas de los programas electorales del PP (10 de noviembre) y de Vox (5 de noviembre). Mientras no haya acuerdo de Gobierno, todas figuran como prometidas. Cada una enlaza con su impacto por territorio y con los datos que medirán su efecto.</p>
+     <p class="lede">Toca una promesa para abrirla.</p>
      <p style="font-size:15px">${Object.entries((GOV&&GOV.programas)||{}).map(([k,v])=>`<a href="${esc(v.url)}" target="_blank" rel="noopener">Programa de ${esc(k)} ↗</a>`).join(" · ")}</p></header>
    <section class="sec">
-     <div class="filters"><span class="lbl">Partido</span>${pill("partido","all","Todos")}${[...new Set(C.map(c=>c.partido))].map(p=>pill("partido",p,p)).join("")}</div>
-     <div class="filters"><span class="lbl">Acuerdo</span>${pill("coin","all","Todas")}${pill("coin","si","PP y Vox coinciden")}</div>
+     <div class="filters"><span class="lbl">Partido</span>${pill("partido","all","Todos")}${[...new Set(C.map(c=>c.partido))].map(p=>pill("partido",p,p)).join("")}<span class="lbl" style="margin-left:14px">Acuerdo</span>${pill("coin","all","Todas")}${pill("coin","si","PP y Vox coinciden")}</div>
      <div class="filters"><span class="lbl">Estado</span>${pill("estado","all","Todos")}${ESTADOS.map(e=>pill("estado",e,ESTADO_TXT[e])).join("")}</div>
      <div class="filters"><span class="lbl">Tema</span>${pill("area","all","Todos")}${areas.map(a=>pill("area",a,AREAS[a]||a)).join("")}</div>
-     <p class="notice">${list.length} de ${C.length} promesas.</p>
-     <div class="clist">${list.map(c=>`<a class="crow" href="#/compromiso/${esc(c.id)}">
-        <span class="t">${esc(c.titulo)}<small>${esc(c.partido)} · ${esc(AREAS[c.area]||c.area)}${c.coincide?` · <span class="coin">Coincide con ${esc(COMPBYID(c.coincide)?.partido||"")}</span>`:""}</small></span>
-        <span class="m">${esc(c.meta||"")}</span>
-        <span><span class="st st-${esc(c.estado)}">${esc(ESTADO_TXT[c.estado]||c.estado)}</span></span>
-        <span class="c" title="Credibilidad antes del 29-N">${c.credibilidad_29n!=null?c.credibilidad_29n+"/100":""}</span></a>`).join("")||`<p class="notice">Ningún compromiso con estos filtros.</p>`}</div>
+     <p class="notice"><b>${list.length}</b> de ${C.length} promesas</p>
+     ${list.length?`<div class="pgrid">${list.map(pcard).join("")}</div>`:`<p class="notice">Ninguna promesa con estos filtros.</p>`}
    </section></div>`;
 }
 function compromiso(id){
@@ -385,57 +505,54 @@ function compromiso(id){
   if(!c)return COMP().length?`<div class="page"><h1>Promesa no encontrada</h1><p><a href="#/compromisos">Volver a las promesas</a></p></div>`:`<div class="page"><section class="sec">${atlasMissing()}</section></div>`;
   const mm=c.ficha_29n?MEASURE(c.ficha_29n):null;const m=mm&&mm.m;const idx=ESTADOS.indexOf(c.estado);
   const inds=(c.indicadores||[]).map(k=>IND(k)).filter(i=>i&&i.tipo!=="exposicion"), pends=(c.indicadores||[]).map(k=>PEND(k)).filter(Boolean);
-  const rel=NOTICIAS().filter(n=>n.tema===c.area&&(!n.partidos||!n.partidos.length||n.partidos.includes(c.partido))).slice(0,4);
   const coste=m&&m.balance&&m.balance.cuentas_publicas&&m.balance.cuentas_publicas.coste_anual;
   const co=c.coincide&&COMPBYID(c.coincide);
   return `<div class="page">
    ${banner(CREDITS[c.area]?c.area:"macro")}
    <header><div class="eyebrow">Programa de ${esc(c.partido)} · ${esc(AREAS[c.area]||c.area)}</div><h1>${esc(c.titulo)}</h1>
      ${co?`<p style="margin-top:12px"><span class="coin">PP y Vox coinciden</span> <a href="#/compromiso/${esc(co.id)}">Ver la propuesta de ${esc(co.partido)}: ${esc(co.titulo)}</a></p>`:""}</header>
-   <section class="sec">
+   <section class="sec rv">
      <ol class="track" aria-label="Estado de la promesa">${ESTADOS.slice(0,5).map((e,k)=>`<li class="${c.estado==="descartada"?"":k<idx?"done":k===idx?"on":""}">${ESTADO_TXT[e]}</li>`).join("")}</ol>
      ${c.estado==="descartada"?`<p class="notice"><b>Descartada.</b></p>`:""}
      <dl class="facts">
        <div><dt>Estado</dt><dd class="v" style="margin:0"><span class="st st-${esc(c.estado)}">${esc(ESTADO_TXT[c.estado]||c.estado)}</span> <span style="font-family:var(--f-mono);font-size:11px;color:var(--faint)">desde ${esc(fdate(c.fecha_estado))}</span></dd></div>
        <div><dt>Meta</dt><dd class="v" style="margin:0">${esc(c.meta||"Sin cifra ni fecha")}</dd></div>
-       <div><dt>Coste estimado antes del 29-N</dt><dd class="v" style="margin:0">${esc(coste||"Sin estimar")}</dd></div>
-       <div><dt>Credibilidad antes del 29-N</dt><dd class="v" style="margin:0">${c.credibilidad_29n!=null?c.credibilidad_29n+" sobre 100":"Sin evaluar"}</dd></div>
+       <div><dt>Coste estimado</dt><dd class="v" style="margin:0">${esc(coste||"Sin estimar")}</dd></div>
+       <div><dt>Credibilidad</dt><dd class="v" style="margin:0">${c.credibilidad_29n!=null?`<span style="font-family:var(--f-mono);font-size:22px">${cnt(c.credibilidad_29n,0)}</span> / 100`:"Sin evaluar"}</dd></div>
        ${c.norma?`<div><dt>Norma</dt><dd class="v" style="margin:0"><a href="${esc(c.norma)}" target="_blank" rel="noopener">BOE</a></dd></div>`:""}
      </dl>
    </section>
    <div class="two">
-     <section class="sec"><div class="sec-head"><h3>Qué promete</h3></div>
+     <section class="sec rv"><div class="sec-head"><h3>Qué promete</h3></div>
        <div class="prose"><p>${esn(c.descripcion||(m?tx(m.descripcion):""))}</p>
        ${c.fuente&&c.fuente.url?`<p style="font-size:14px;color:var(--muted)">Fuente: <a href="${esc(c.fuente.url)}" target="_blank" rel="noopener">${esc(c.fuente.titulo||"programa")}</a></p>`:""}</div>
        ${m&&m.ejemplo_facil?`<div class="box"><p class="lbl3">Un ejemplo</p><p>${esn(tx(m.ejemplo_facil))}</p></div>`:""}
-       ${m?`<p class="notice">Análisis completo de antes de las elecciones, con previsiones y precedentes europeos, en el <a href="${esc(ARCHIVO_29N)}" target="_blank" rel="noopener">archivo del 29-N</a>.</p>`:""}
      </section>
-     <section class="sec"><div class="sec-head"><h3>Recomendaciones clave</h3></div>
+     <section class="sec rv"><div class="sec-head"><h3>Recomendaciones clave</h3></div>
        ${(c.recomendaciones||[]).length?`<ul class="bul">${c.recomendaciones.map(r=>`<li>${esn(r)}</li>`).join("")}</ul>`:`<p class="notice">Sin recomendaciones todavía.</p>`}
      </section>
    </div>
-   <section class="sec"><div class="sec-head"><div class="eyebrow">Impacto por territorio</div><h2>¿Dónde tendría más efecto?</h2>
-     <p>Cruzamos la promesa con los datos de cada provincia o comunidad. Más color, más impacto potencial según el dato elegido. Es una estimación de dónde se notaría más, no una previsión.</p></div>
-     ${(c.exposicion||[]).length?impactTool(c.id,true):`<p class="notice">Todavía no hay datos territoriales para esta promesa.</p>`}
+   <section class="sec"><div class="sec-head rv"><div class="eyebrow">Mapa del impacto</div><h2>¿Dónde tendría más efecto?</h2>
+     <p>Toca una comunidad para ver sus provincias.</p></div>
+     ${(c.exposicion||[]).length?impactTool(c.id,"embedded"):`<p class="notice">Todavía no hay datos territoriales para esta promesa.</p>`}
    </section>
-   <section class="sec"><div class="sec-head"><div class="eyebrow">Cómo se medirá</div><h2>Los datos que dirán si funciona</h2>
-     <p>Datos oficiales que se actualizan solos. La línea discontinua marca el punto de partida, el último dato antes del nuevo Gobierno. Que un dato mejore no prueba por sí solo que sea gracias a la medida: lo explicamos en el <a href="#/metodo">método</a>.</p></div>
-     ${ATLAS?`<div class="ind-grid">${inds.map(indCard).join("")}${pends.map(pendCard).join("")}</div>`:atlasMissing()}
+   <section class="sec"><div class="sec-head rv"><div class="eyebrow">Cómo se medirá</div><h2>Los datos que dirán si funciona</h2>
+     <p>La línea discontinua marca el punto de partida.</p></div>
+     ${ATLAS?`<div class="ind-grid">${inds.map(i=>indCard(i,true)).join("")}${pends.map(pendCard).join("")}</div>`:atlasMissing()}
    </section>
-   <section class="sec"><div class="sec-head"><h3>Noticias relacionadas</h3></div>
-     ${rel.length?`<div class="news">${rel.map(newsCard).join("")}</div>`:`<p class="notice">Todavía no hay noticias sobre esta promesa.</p>`}</section>
   </div>`;
 }
 
-/* ---------- mapa de impacto ---------- */
-const istate={c:null,i:null,x:"",sel:null};
-let TOPO=null,LIBS=null;
+/* ---------- mapa de impacto con zoom ---------- */
+const istate={c:null,i:null,x:"",sel:null,z:null};
+let TOPO=null,LIBS=null,MAP=null;
+const CDN=[["https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js","sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i"],["https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js","sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67"],["https://cdn.jsdelivr.net/npm/d3-composite-projections@1.4.0/d3-composite-projections.min.js","sha384-dK0GmBUFxZ31MeEofuH+L50Mmk9vmuYWJasEPIp8s+UNQqdM0mppT/VtywRGXicv"]];
 function loadLibs(){
   if(LIBS)return LIBS;
-  const js=u=>new Promise((ok,ko)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
-  LIBS=js("https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js").then(()=>Promise.all([js("https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"),js("https://cdn.jsdelivr.net/npm/d3-composite-projections@1.4.0/d3-composite-projections.min.js")]))
+  const js=([u,h])=>new Promise((ok,ko)=>{const s=document.createElement("script");s.src=u;s.integrity=h;s.crossOrigin="anonymous";s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
+  LIBS=js(CDN[0]).then(()=>Promise.all([js(CDN[1]),js(CDN[2])]))
    .then(()=>fetch(ATLAS_SRC[0].replace("atlas.json","es-provincias.json")).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>fetch("https://raw.githubusercontent.com/caetanadealos-wq/atlas-impacto/main/docs/data/es-provincias.json").then(r=>r.json())))
-   .then(t=>{TOPO=t});
+   .then(t=>{TOPO=t}).catch(e=>{LIBS=null;throw e});
   return LIBS;
 }
 const IMP_COMB="__combinado";
@@ -457,62 +574,147 @@ function impactData(c,iid){
   if(iid===IMP_COMB){
     const lvl="P";const parts=ex.map(e=>{const i=IND(e.indicador);if(!i)return null;return pctl(valuesAt(i,lvl).out,e.sentido)}).filter(Boolean);
     const score={};for(const k of Object.keys(ATLAS.prov_ccaa||{})){const xs=parts.map(p=>p[k]).filter(v=>v!=null);if(xs.length)score[k]=xs.reduce((a,b)=>a+b,0)/xs.length}
-    return {lvl,score,raw:null,ind:null,lectura:"Media de los datos de impacto de esta promesa: cada uno se ordena de 0 a 100 entre provincias y se promedian.",periodo:""};
+    return {lvl,score,raw:null,ind:null,lectura:"Media de todos los datos de impacto de esta promesa, de 0 a 100.",periodo:""};
   }
   const e=ex.find(x=>x.indicador===iid)||{indicador:iid,sentido:"alto",lectura:""};const i=IND(iid);if(!i)return null;
   const lvl=levelOf(i);const {p,out}=valuesAt(i,lvl);
   return {lvl,score:pctl(out,e.sentido),raw:out,ind:i,lectura:e.lectura,periodo:p};
 }
-function impactTool(cid,embedded){
-  istate.c=cid||istate.c||COMP().find(c=>(c.exposicion||[]).length)?.id;
+function impactTool(cid,mode){
+  const embedded=mode==="embedded",home=mode==="home",full=!mode;
+  istate.c=cid||istate.c||(home?(COMP().find(c=>c.coincide&&(c.exposicion||[]).length>2)||COMP().find(c=>(c.exposicion||[]).length)).id:COMP().find(c=>(c.exposicion||[]).length)?.id);
   const c=COMPBYID(istate.c);
   const opts=(c.exposicion||[]).filter(e=>IND(e.indicador));
   if(!opts.some(e=>e.indicador===istate.i)&&istate.i!==IMP_COMB)istate.i=opts.length>1?IMP_COMB:opts[0]?.indicador;
+  if(istate.i===IMP_COMB&&opts.length<2)istate.i=opts[0]?.indicador;
   const allInd=ATLAS?ATLAS.indicadores.filter(i=>i.nivel!=="nacional"):[];
-  return `<div class="imp" id="imp">
+  const selC=`<div class="fld"><label for="imp-c">Promesa</label><select id="imp-c">${["PP","Vox"].map(pt=>`<optgroup label="${pt}">${COMP().filter(x=>x.partido===pt&&(x.exposicion||[]).length).map(x=>`<option value="${esc(x.id)}" ${x.id===istate.c?"selected":""}>${esc(x.titulo)}</option>`).join("")}</optgroup>`).join("")}</select></div>`;
+  const selI=`<div class="fld"><label for="imp-i">Medido con</label><select id="imp-i">${opts.length>1?`<option value="${IMP_COMB}" ${istate.i===IMP_COMB?"selected":""}>Índice combinado</option>`:""}${opts.map(e=>`<option value="${esc(e.indicador)}" ${e.indicador===istate.i?"selected":""}>${esc(IND(e.indicador).nombre)}</option>`).join("")}</select></div>`;
+  return `<div class="imp ${home?"home":""} rv" id="imp" data-mode="${mode||"full"}">
    <aside>
-    ${embedded?"":`<div class="fld"><label for="imp-c">Promesa</label><select id="imp-c">${["PP","Vox"].map(pt=>`<optgroup label="${pt}">${COMP().filter(x=>x.partido===pt&&(x.exposicion||[]).length).map(x=>`<option value="${esc(x.id)}" ${x.id===istate.c?"selected":""}>${esc(x.titulo)}</option>`).join("")}</optgroup>`).join("")}</select></div>`}
-    <div class="fld"><label for="imp-i">Dato para medir el impacto</label><select id="imp-i">${opts.length>1?`<option value="${IMP_COMB}" ${istate.i===IMP_COMB?"selected":""}>Índice combinado de impacto</option>`:""}${opts.map(e=>`<option value="${esc(e.indicador)}" ${e.indicador===istate.i?"selected":""}>${esc(IND(e.indicador).nombre)}</option>`).join("")}</select></div>
-    <div class="box" id="imp-info"></div>
-    ${embedded?`<p style="font-size:14px"><a href="#/impacto/${esc(c.id)}">Abrir en el mapa de impacto, con correlaciones →</a></p>`:`<div class="box"><p class="lbl3">Recomendaciones clave</p><ul class="bul">${(c.recomendaciones||[]).map(r=>`<li>${esn(r)}</li>`).join("")}</ul><p style="font-size:14px;margin-top:4px"><a href="#/compromiso/${esc(c.id)}">Ficha completa de la promesa →</a></p></div>`}
+    ${embedded?"":selC}${selI}
+    ${home?"":`<div class="box" id="imp-info"></div>`}
+    ${full?`<div class="box"><p class="lbl3">Recomendaciones clave</p><ul class="bul">${(c.recomendaciones||[]).map(r=>`<li>${esn(r)}</li>`).join("")}</ul><p style="font-size:14px;margin-top:4px"><a href="#/compromiso/${esc(c.id)}">Ficha de la promesa →</a></p></div>`:""}
+    ${embedded?`<p style="font-size:14px"><a href="#/impacto/${esc(c.id)}">Abrir con correlaciones →</a></p>`:""}
    </aside>
    <div style="display:grid;gap:14px;min-width:0">
-    <div class="mapcard"><div class="mh"><b id="imp-t"></b><span id="imp-n"></span></div><svg class="es" id="imp-map" viewBox="0 0 960 600" role="img" aria-labelledby="imp-t"></svg><div class="leg" id="imp-leg"></div><div class="maptip" id="imp-tip"></div></div>
+    <div class="mapcard" id="imp-card"><div class="mh"><b id="imp-t"></b><span id="imp-n"></span></div>
+     <div class="mapwrap"><button class="zbtn" id="imp-back" type="button">← España</button><span class="zhint">Toca una comunidad para acercarte</span>
+     <svg class="es" id="imp-map" viewBox="0 0 960 600" role="img" aria-labelledby="imp-t"></svg></div>
+     <div class="leg" id="imp-leg"></div><div class="maptip" id="imp-tip"></div></div>
+    <div class="zpanel" id="imp-zp" hidden></div>
     <div class="tops" id="imp-tops"></div>
-    ${embedded?"":`<div class="sec-head"><div class="eyebrow">Correlación</div><h3>¿Se parece este mapa al de otro dato?</h3><p>Compara el impacto potencial con cualquier otro dato del atlas, territorio a territorio.</p></div>
+    ${full?`<div class="sec-head"><div class="eyebrow">Correlación</div><h3>¿Se parece a otro dato?</h3></div>
     <div class="fld" style="max-width:420px"><label for="imp-x">Comparar con</label><select id="imp-x"><option value="">Elige un dato</option>${allInd.map(i=>`<option value="${esc(i.id)}" ${i.id===istate.x?"selected":""}>${esc(i.nombre)}</option>`).join("")}</select></div>
-    <div id="imp-corr"></div>`}
+    <div id="imp-corr"></div>`:""}
    </div></div>`;
 }
-function drawImpact(){
-  const root=document.getElementById("imp");if(!root||!ATLAS)return;
-  const c=COMPBYID(istate.c);const D=impactData(c,istate.i);if(!D)return;
-  const N=new Map();const obj=D.lvl==="P"?TOPO.objects.provinces:TOPO.objects.autonomous_regions;obj.geometries.forEach(g=>N.set(D.lvl+g.id,g.properties.name));
-  const name=k=>N.get(k)||k;
-  const dec=D.ind?decs(D.ind):0;const unit=D.ind?(D.ind.unidad||""):"";
-  $("#imp-t").textContent=D.ind?`Impacto potencial según ${D.ind.nombre.toLowerCase()}`:"Índice combinado de impacto";
-  $("#imp-n").textContent=D.periodo?`Dato de ${fper(D.periodo)}`:"";
-  $("#imp-info").innerHTML=`<p class="lbl3">Cómo se lee</p><p>${esc(D.lectura)}</p>${D.ind?`<p style="font-family:var(--f-mono);font-size:11.5px;color:var(--faint)">${esc(D.ind.operacion||"")}${D.ind.nota?" · "+esc(D.ind.nota):""} · <a href="${esc(D.ind.url)}" target="_blank" rel="noopener" style="color:var(--faint)">datos</a></p>`:""}`;
-  const cs=getComputedStyle(document.documentElement);const ramp=["#f4e6d6","#ebc9aa","#dea27c","#c97852","#a5512f","#6f3420"];
-  const dark=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);
-  const R=dark?["#3a2b22","#5a3a28","#7f4b2e","#a96339","#d4844f","#f0b48a"]:ramp;
-  const col=q=>q==null?cs.getPropertyValue("--zero"):R[Math.min(5,Math.floor(q/100*6))];
-  const svg=d3.select("#imp-map");svg.selectAll("*").remove();svg.attr("viewBox","0 0 960 600");
-  const feats=topojson.feature(TOPO,obj).features.filter(f=>!/Gibraltar/.test(f.properties.name));
+const P2C=k=>(ATLAS.prov_ccaa||{})[k];
+function ramp(){const dark=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);return dark?["#3a2b22","#5a3a28","#7f4b2e","#a96339","#d4844f","#f0b48a"]:["#f4e6d6","#ebc9aa","#dea27c","#c97852","#a5512f","#6f3420"]}
+function buildMap(){
+  const el=document.getElementById("imp-map");if(!el)return null;
+  if(MAP&&MAP.el===el)return MAP;
+  const svg=d3.select(el);svg.selectAll("*").remove();
+  const provs=topojson.feature(TOPO,TOPO.objects.provinces).features.filter(f=>!/Gibraltar/.test(f.properties.name));
   const proj=d3.geoConicConformalSpain().fitSize([960,600],topojson.feature(TOPO,TOPO.objects.provinces));const path=d3.geoPath(proj);
-  const tip=$("#imp-tip"),box=$("#imp .mapcard");
-  const lab=k=>`${esc(name(k))}<br>Impacto potencial: <b>${D.score[k]==null?"sin dato":Math.round(D.score[k])+" de 100"}</b>${D.raw&&D.raw[k]!=null?`<br>${nf(D.raw[k],dec)} ${esc(unit)}`:""}`;
-  svg.append("g").selectAll("path").data(feats).join("path").attr("class",f=>"t"+(D.lvl+f.id===istate.sel?" on":"")).attr("d",path).attr("fill",f=>col(D.score[D.lvl+f.id]))
-    .attr("tabindex",0).attr("aria-label",f=>`${name(D.lvl+f.id)}: impacto ${D.score[D.lvl+f.id]==null?"sin dato":Math.round(D.score[D.lvl+f.id])}`)
-    .on("mousemove",(e,f)=>{const r=box.getBoundingClientRect();tip.style.opacity=1;tip.style.left=Math.min(e.clientX-r.left+12,r.width-260)+"px";tip.style.top=(e.clientY-r.top+12)+"px";tip.innerHTML=lab(D.lvl+f.id)})
-    .on("mouseleave",()=>tip.style.opacity=0);
-  if(D.lvl==="P")svg.append("path").attr("class","ca").attr("d",path(topojson.mesh(TOPO,TOPO.objects.autonomous_regions,(a,b)=>a!==b)));
-  svg.append("path").attr("class","box").attr("d",proj.getCompositionBorders());
-  const bb=svg.node().getBBox();svg.attr("viewBox",`${bb.x-6} ${bb.y-6} ${bb.width+12} ${bb.height+12}`);
+  const CN=new Map();TOPO.objects.autonomous_regions.geometries.forEach(g=>CN.set("C"+g.id,g.properties.name));
+  const g=svg.append("g");
+  const gp=g.append("g");
+  gp.selectAll("path").data(provs).join("path").attr("class","t").attr("d",path).attr("vector-effect","non-scaling-stroke").attr("tabindex",0)
+    .attr("data-k",f=>"P"+f.id).attr("data-c",f=>P2C("P"+f.id));
+  g.append("path").attr("class","ca").attr("vector-effect","non-scaling-stroke").attr("d",path(topojson.mesh(TOPO,TOPO.objects.autonomous_regions,(a,b)=>a!==b)));
+  g.append("path").attr("class","box").attr("vector-effect","non-scaling-stroke").attr("d",proj.getCompositionBorders());
+  const gl=g.append("g");
+  const bb=g.node().getBBox();const vb=[bb.x-6,bb.y-6,bb.width+12,bb.height+12];svg.attr("viewBox",vb.join(" "));
+  MAP={el,svg,gp,gl,path,provs,CN,vb,cur:vb.slice()};
+  const tip=$("#imp-tip"),card=$("#imp-card");
+  gp.selectAll("path")
+    .on("mousemove",(e,f)=>{const r=card.getBoundingClientRect();tip.style.opacity=1;tip.style.left=Math.max(4,Math.min(e.clientX-r.left+14,r.width-260))+"px";tip.style.top=(e.clientY-r.top+14)+"px";tip.innerHTML=MAP.lab("P"+f.id)})
+    .on("mouseenter",(e,f)=>{const cc=P2C("P"+f.id);gp.selectAll("path").classed("hl",d=>istate.z?d===f:P2C("P"+d.id)===cc)})
+    .on("mouseleave",()=>{tip.style.opacity=0;gp.selectAll("path").classed("hl",false)})
+    .on("click",(e,f)=>{tip.style.opacity=0;mapClick("P"+f.id)})
+    .on("keydown",(e,f)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();mapClick("P"+f.id)}});
+  svg.on("click",e=>{if(e.target===el&&istate.z)zoomTo(null)});
+  $("#imp-back").onclick=()=>zoomTo(null);
+  if(istate.z)zoomTo(istate.z,true);
+  return MAP;
+}
+function mapClick(pk){
+  const cc=P2C(pk);
+  if(istate.z===cc){istate.sel=istate.sel===pk?null:pk;paintSel();return}
+  istate.sel=null;zoomTo(cc);
+}
+function boxFor(cc){
+  if(!cc)return MAP.vb.slice();
+  const fs=MAP.provs.filter(f=>P2C("P"+f.id)===cc);if(!fs.length)return MAP.vb.slice();
+  const [[x0,y0],[x1,y1]]=MAP.path.bounds({type:"FeatureCollection",features:fs});
+  let w=x1-x0,h=y1-y0;const pad=Math.max(w,h)*.14+8;w+=2*pad;h+=2*pad;let x=x0-pad,y=y0-pad;
+  const ar=MAP.vb[2]/MAP.vb[3];if(w/h>ar){const nh=w/ar;y-=(nh-h)/2;h=nh}else{const nw=h*ar;x-=(nw-w)/2;w=nw}
+  return [x,y,w,h];
+}
+function zoomTo(cc,instant){
+  if(!MAP)return;istate.z=cc;if(!cc)istate.sel=null;
+  const to=boxFor(cc),from=MAP.cur.slice();MAP.cur=to;
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  MAP.svg.classed("zoomed",!!cc);$("#imp-card").classList.toggle("zoomed-card",!!cc);
+  MAP.gp.selectAll("path").classed("dim",f=>!!cc&&P2C("P"+f.id)!==cc).attr("tabindex",f=>!cc||P2C("P"+f.id)===cc?0:-1);
+  MAP.gl.selectAll("*").remove();
+  if(instant||reduce)MAP.svg.attr("viewBox",to.join(" "));
+  else MAP.svg.transition().duration(850).ease(d3.easeCubicInOut).attrTween("viewBox",()=>{const i=d3.interpolateArray(from,to);return t=>i(t).join(" ")});
+  setTimeout(()=>{if(istate.z===cc)paintLabels()},instant||reduce?0:700);
+  paintPanel();
+}
+function paintLabels(){
+  MAP.gl.selectAll("*").remove();const D=MAP.D;const cc=istate.z;if(!cc||!D)return;
+  const fs=MAP.provs.filter(f=>P2C("P"+f.id)===cc);const pw=MAP.el.getBoundingClientRect().width||960;const fz=MAP.cur[2]*Math.max(12.5,Math.min(22,pw/52))/pw;
+  const lab=MAP.gl.selectAll("text").data(fs).join("text").attr("class","lb").attr("font-size",fz).attr("stroke-width",fz/6)
+    .attr("x",f=>MAP.path.centroid(f)[0]).attr("y",f=>MAP.path.centroid(f)[1]);
+  lab.append("tspan").attr("x",f=>MAP.path.centroid(f)[0]).attr("dy","-.15em").text(f=>f.properties.name.replace(/\/.*$/,"").replace(/^(Illes|Islas) /,""));
+  lab.append("tspan").attr("class","v").attr("x",f=>MAP.path.centroid(f)[0]).attr("dy","1.15em").attr("font-size",fz*.9).text(f=>{const k=MAP.key("P"+f.id);const s=D.score[k];return s==null?"–":D.raw&&D.raw[k]!=null?nf(D.raw[k],MAP.dec)+(isPct(D.ind)?" %":""):Math.round(s)+"/100"});
+}
+function paintSel(){MAP.gp.selectAll("path").classed("sel",f=>"P"+f.id===istate.sel);document.querySelectorAll("#imp-zp li").forEach(li=>li.classList.toggle("sel",li.dataset.k===istate.sel))}
+function paintPanel(){
+  const zp=$("#imp-zp");if(!zp||!MAP||!MAP.D)return;const D=MAP.D,cc=istate.z;
+  if(!cc){zp.hidden=true;zp.innerHTML="";return}
+  const fs=MAP.provs.filter(f=>P2C("P"+f.id)===cc).map(f=>({k:"P"+f.id,n:f.properties.name,s:D.score[MAP.key("P"+f.id)],r:D.raw?D.raw[MAP.key("P"+f.id)]:null})).sort((a,b)=>(b.s??-1)-(a.s??-1));
+  const vals=fs.map(x=>x.s).filter(v=>v!=null);const avg=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null;
+  const all=Object.entries(D.score).filter(([k])=>k[0]===D.lvl);let rank="";
+  if(D.lvl==="C"){const s=[...all].sort((a,b)=>b[1]-a[1]);const p=s.findIndex(([k])=>k===cc);if(p>=0)rank=`Puesto ${p+1} de ${s.length} comunidades`}
+  else{const byC={};for(const [k,v] of all){const c=P2C(k);if(c)(byC[c]=byC[c]||[]).push(v)}const s=Object.entries(byC).map(([c,v])=>[c,v.reduce((a,b)=>a+b,0)/v.length]).sort((a,b)=>b[1]-a[1]);const p=s.findIndex(([k])=>k===cc);if(p>=0)rank=`Puesto ${p+1} de ${s.length} comunidades`}
+  zp.hidden=false;
+  zp.innerHTML=`<div class="zh"><b>${esc(MAP.CN.get(cc)||cc)}</b><span>${avg==null?"Sin dato":`Impacto ${D.lvl==="C"?"":"medio "}<b style="font-size:20px;color:var(--accent)">${cnt(Math.round(avg),0)}</b> / 100`}${rank?" · "+rank:""}</span></div>
+   ${D.lvl==="C"&&D.raw&&D.raw[cc]!=null?`<p class="lbl3">${esc(D.ind.nombre)}: <b style="color:var(--ink)">${nf(D.raw[cc],MAP.dec)} ${esc(D.ind.unidad||"")}</b> · dato por comunidad</p>`:""}
+   ${fs.length>1&&D.lvl==="P"?`<ul class="zbars">${fs.map(x=>`<li data-k="${x.k}" class="${x.k===istate.sel?"sel":""}"><span>${esc(x.n)}</span><i><s style="width:${x.s??0}%"></s></i><em>${x.r!=null?nf(x.r,MAP.dec)+" "+esc(D.ind.unidad||""):x.s!=null?Math.round(x.s)+"/100":"–"}</em></li>`).join("")}</ul>`:""}`;
+  zp.querySelectorAll("li").forEach(li=>li.onclick=()=>{istate.sel=istate.sel===li.dataset.k?null:li.dataset.k;paintSel()});
+  zp.querySelectorAll(".cnt").forEach(countUp);
+  paintSel();
+}
+function drawImpact(){
+  const root=document.getElementById("imp");if(!root||!ATLAS||!TOPO)return;
+  const c=COMPBYID(istate.c);const D=impactData(c,istate.i);if(!D)return;
+  const fresh=!(MAP&&MAP.el===document.getElementById("imp-map"));
+  buildMap();
+  MAP.D=D;MAP.dec=D.ind?decs(D.ind):0;const unit=D.ind?(D.ind.unidad||""):"";
+  MAP.key=k=>D.lvl==="P"?k:P2C(k);
+  const pname=k=>{const f=MAP.provs.find(f=>"P"+f.id===k);return f?f.properties.name:k};
+  const name=k=>k[0]==="P"?pname(k):(MAP.CN.get(k)||k);
+  MAP.lab=k=>{const kk=MAP.key(k);return `<b>${esc(pname(k))}</b>${D.lvl==="C"?` · ${esc(MAP.CN.get(kk)||"")}`:""}<br>Impacto: <b>${D.score[kk]==null?"sin dato":Math.round(D.score[kk])+" / 100"}</b>${D.raw&&D.raw[kk]!=null?`<br>${nf(D.raw[kk],MAP.dec)} ${esc(unit)}`:""}`};
+  $("#imp-t").textContent=D.ind?D.ind.nombre:"Índice combinado de impacto";
+  $("#imp-n").textContent=D.periodo?fper(D.periodo):"";
+  const info=$("#imp-info");if(info)info.innerHTML=`<p class="lbl3">Cómo se lee</p><p>${esc(D.lectura)}</p>${D.ind?`<p style="font-family:var(--f-mono);font-size:11.5px;color:var(--faint)">${esc(D.ind.operacion||"")} · <a href="${esc(D.ind.url)}" target="_blank" rel="noopener" style="color:var(--faint)">datos</a></p>`:""}`;
+  const R=ramp();const zero=getComputedStyle(document.documentElement).getPropertyValue("--zero");
+  const col=q=>q==null?zero:R[Math.min(5,Math.floor(q/100*6))];
+  const sel=MAP.gp.selectAll("path").attr("aria-label",f=>{const s=D.score[MAP.key("P"+f.id)];return `${f.properties.name}: impacto ${s==null?"sin dato":Math.round(s)}`});
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(fresh&&!reduce){sel.attr("fill",zero).transition().duration(700).delay(f=>{const c=MAP.path.centroid(f);return Math.max(0,c[0])*.7}).attr("fill",f=>col(D.score[MAP.key("P"+f.id)]))}
+  else if(reduce)sel.attr("fill",f=>col(D.score[MAP.key("P"+f.id)]));
+  else sel.transition().duration(550).attr("fill",f=>col(D.score[MAP.key("P"+f.id)]));
   $("#imp-leg").innerHTML=`<span>Menos impacto</span>${R.map(c=>`<i style="background:${c}"></i>`).join("")}<span>Más impacto</span>`;
-  const ranked=Object.entries(D.score).filter(([k])=>N.has(k)).sort((a,b)=>b[1]-a[1]);
-  const li=([k,q])=>`<li>${esc(name(k))}<span>${D.raw&&D.raw[k]!=null?nf(D.raw[k],dec)+" "+esc(unit):Math.round(q)+"/100"}</span></li>`;
-  $("#imp-tops").innerHTML=`<div><p class="lbl3">Donde más impacto tendría</p><ol>${ranked.slice(0,5).map(li).join("")}</ol></div><div><p class="lbl3">Donde menos</p><ol>${ranked.slice(-5).reverse().map(li).join("")}</ol></div>`;
+  const ranked=Object.entries(D.score).filter(([k])=>k[0]===D.lvl&&(k[0]==="C"?MAP.CN.has(k):MAP.provs.some(f=>"P"+f.id===k))).sort((a,b)=>b[1]-a[1]);
+  const li=([k,q])=>`<li data-z="${k}">${esc(name(k))}<span>${D.raw&&D.raw[k]!=null?nf(D.raw[k],MAP.dec)+" "+esc(unit):Math.round(q)+"/100"}</span></li>`;
+  $("#imp-tops").innerHTML=`<div><p class="lbl3">Donde más se notaría</p><ol>${ranked.slice(0,5).map(li).join("")}</ol></div><div><p class="lbl3">Donde menos</p><ol>${ranked.slice(-5).reverse().map(li).join("")}</ol></div>`;
+  $("#imp-tops").querySelectorAll("li").forEach(x=>x.onclick=()=>{const k=x.dataset.z;const cc=k[0]==="C"?k:P2C(k);if(k[0]==="P")istate.sel=k;zoomTo(cc);$("#imp-card").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"})});
+  if(istate.z){paintPanel();if(!fresh)paintLabels()}
   drawCorr(D,name);
 }
 function drawCorr(D,name){
@@ -520,7 +722,7 @@ function drawCorr(D,name){
   if(!istate.x){el.innerHTML="";return}
   const j=IND(istate.x);if(!j){el.innerHTML="";return}
   const lvl=D.lvl==="P"&&levelOf(j)==="P"?"P":"C";
-  let A=D.score;if(lvl==="C"&&D.lvl==="P"){const c=COMPBYID(istate.c);const D2=impactData(c,istate.i===IMP_COMB?(c.exposicion[0]||{}).indicador:istate.i);A=D2&&D2.lvl==="C"?D2.score:{};const acc={};for(const [pv,cc] of Object.entries(ATLAS.prov_ccaa||{})){if(D.score[pv]!=null)(acc[cc]=acc[cc]||[]).push(D.score[pv])}A={};for(const [k,v] of Object.entries(acc))A[k]=v.reduce((a,b)=>a+b,0)/v.length}
+  let A=D.score;if(lvl==="C"&&D.lvl==="P"){const acc={};for(const [pv,cc] of Object.entries(ATLAS.prov_ccaa||{})){if(D.score[pv]!=null)(acc[cc]=acc[cc]||[]).push(D.score[pv])}A={};for(const [k,v] of Object.entries(acc))A[k]=v.reduce((a,b)=>a+b,0)/v.length}
   const B=valuesAt(j,lvl).out;const ks=Object.keys(A).filter(k=>B[k]!=null);
   if(ks.length<5){el.innerHTML=`<p class="notice">No hay suficientes territorios con los dos datos.</p>`;return}
   const xs=ks.map(k=>A[k]),ys=ks.map(k=>B[k]);const mx=d3.mean(xs),my=d3.mean(ys);
@@ -528,20 +730,22 @@ function drawCorr(D,name){
   const W=560,H=360,m={l:56,r:16,t:14,b:40};const x=d3.scaleLinear().domain([0,100]).range([m.l,W-m.r]);const y=d3.scaleLinear().domain(d3.extent(ys)).nice().range([H-m.b,m.t]);
   const fuerza=Math.abs(r)>=.6?"fuerte":Math.abs(r)>=.3?"moderada":"débil o nula";
   const dec=decs(j);
+  const nm=k=>k[0]==="C"?(MAP.CN.get(k)||k):name(k);
   el.innerHTML=`<div class="corr"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Relación entre el impacto potencial y ${esc(j.nombre)}">
     ${x.ticks(5).map(t=>`<line x1="${x(t)}" x2="${x(t)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--line)"/><text x="${x(t)}" y="${H-m.b+16}" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="IBM Plex Mono">${t}</text>`).join("")}
     ${y.ticks(5).map(t=>`<line x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(t)+4}" text-anchor="end" font-size="12" fill="var(--muted)" font-family="IBM Plex Mono">${nf(t,dec>1?1:dec)}</text>`).join("")}
     <text x="${(W+m.l)/2}" y="${H-6}" text-anchor="middle" font-size="12.5" fill="var(--muted)">Impacto potencial (0 a 100)</text>
-    ${ks.map((k,i)=>`<circle cx="${x(xs[i])}" cy="${y(ys[i])}" r="5" fill="var(--accent)" fill-opacity=".75"><title>${esc(name(k))}: impacto ${Math.round(xs[i])}, ${nf(ys[i],dec)} ${esc(j.unidad||"")}</title></circle>`).join("")}
-  </svg><div class="box"><p class="lbl3">Correlación</p><p class="rbig">${nf(r,2)}</p><p>Relación ${fuerza} ${r>0?"positiva":"negativa"} entre el impacto potencial y ${esc(j.nombre.toLowerCase())} en ${ks.length} ${lvl==="P"?"provincias":"comunidades"}.</p><p style="font-size:13.5px;color:var(--muted)">Que dos datos vayan juntos no significa que uno cause el otro.</p></div></div>`;
+    ${ks.map((k,i)=>`<circle class="dot" cx="${x(xs[i])}" cy="${y(ys[i])}" r="5" fill="var(--accent)" fill-opacity=".75" style="--i:${i}"><title>${esc(nm(k))}: impacto ${Math.round(xs[i])}, ${nf(ys[i],dec)} ${esc(j.unidad||"")}</title></circle>`).join("")}
+  </svg><div class="box"><p class="lbl3">Correlación</p><p class="rbig">${cnt(r,2)}</p><p>Relación ${fuerza} ${r>0?"positiva":"negativa"} en ${ks.length} ${lvl==="P"?"provincias":"comunidades"}.</p><p style="font-size:13.5px;color:var(--muted)">Ir juntos no significa que uno cause el otro.</p></div></div>`;
+  el.querySelectorAll(".cnt").forEach(countUp);
 }
 function impacto(cid){
-  if(cid)istate.c=cid;
-  if(!ATLAS||!COMP().length)return `<div class="page"><header><h1>Impacto por territorio</h1></header>${atlasMissing()}</div>`;
+  if(cid&&cid!==istate.c){istate.c=cid;istate.i=null}
+  if(!ATLAS||!COMP().length)return `<div class="page"><header><h1>Mapa del impacto</h1></header>${atlasMissing()}</div>`;
   return `<div class="page">
-   <header><div class="eyebrow">Impacto por territorio</div><h1>¿Dónde se notaría cada promesa?</h1>
-    <p class="lede">Elige una promesa del PP o de Vox y el dato con el que medir su impacto. El mapa ordena las provincias o comunidades de menos a más impacto potencial y lo compara con otros datos.</p></header>
-   ${impactTool(null,false)}
+   <header><div class="eyebrow">Mapa del impacto</div><h1>¿Dónde se notaría cada promesa?</h1>
+    <p class="lede">Elige una promesa. Toca una comunidad para ver sus provincias.</p></header>
+   ${impactTool(null,null)}
   </div>`;
 }
 const dstate={area:"all"};
@@ -551,93 +755,84 @@ function datos(){
   const list=I.filter(i=>dstate.area==="all"||i.area===dstate.area);
   return `<div class="page">
    <header><div class="eyebrow">El país en datos</div><h1>Los indicadores que seguimos</h1>
-    <p class="lede">${I.length} datos oficiales que se descargan solos del INE y de Eurostat dos veces por semana. Cada uno se compara con su punto de partida y con el mismo periodo del año anterior.</p></header>
+    <p class="lede">Datos oficiales que se actualizan solos.</p></header>
    <section class="sec">
      <div class="filters"><span class="lbl">Tema</span><button class="pill" data-fd="all" aria-pressed="${dstate.area==="all"}">Todos</button>${areas.map(a=>`<button class="pill" data-fd="${esc(a)}" aria-pressed="${dstate.area===a}">${esc(AREAS[a]||a)}</button>`).join("")}</div>
-     <div class="ind-grid">${list.map(indCard).join("")}</div>
+     <div class="ind-grid">${list.map(i=>indCard(i,false)).join("")}</div>
    </section>
-   <section class="sec"><div class="sec-head"><div class="eyebrow">Próximamente</div><h2>Datos que se sumarán</h2><p>Fuentes oficiales identificadas que todavía no se descargan solas.</p></div>
-     <div class="ind-grid">${ATLAS.pendientes.filter(p=>dstate.area==="all"||p.area===dstate.area).map(pendCard).join("")}</div></section>
-  </div>`;
-}
-function atlasPage(ind){
-  const src=ATLAS_WEB+(ind?"#"+encodeURIComponent(ind):"");
-  return `<div class="page">
-   <header><div class="eyebrow">Atlas del impacto</div><h1>¿Qué cambia en tu provincia?</h1>
-    <p class="lede">El mapa de España con todos los datos, por provincia o comunidad. Compara el último dato con el de hace un año o con el punto de partida del nuevo Gobierno.</p>
-    <p><a href="${esc(src)}" target="_blank" rel="noopener">Abrir el atlas a pantalla completa ↗</a> · <a href="${esc(REPO)}" target="_blank" rel="noopener">Código y datos en GitHub ↗</a></p></header>
-   <iframe class="atlas-frame" src="${esc(src)}" title="Atlas del impacto: mapa de España con los datos públicos" loading="lazy"></iframe>
-  </div>`;
-}
-const nstate={t:"all"};
-function newsCard(n){
-  return `<article class="ncard"><div class="meta">${esc(fdate(n.fecha))} · ${esc(n.medio||"")}${n.partidos&&n.partidos.length?" · "+esc(n.partidos.join(", ")):""}</div>
-   <h4><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(tx(n.titular))}</a></h4><p>${esc(tx(n.resumen))}</p></article>`;
-}
-function noticias(){
-  const all=NOTICIAS();const temas=[...new Set(all.map(n=>n.tema))];
-  const list=all.filter(n=>nstate.t==="all"||n.tema===nstate.t);
-  return `<div class="page">
-   <header><div class="eyebrow">Noticias</div><h1>Lo que pasa con la economía y el Gobierno</h1>
-    <p class="lede">Propuestas, decisiones y datos oficiales, resumidos con enlace a la fuente.</p></header>
-   <section class="sec">
-     <div class="filters"><span class="lbl">Tema</span><button class="pill" data-nt="all" aria-pressed="${nstate.t==="all"}">Todos</button>${temas.map(t=>`<button class="pill" data-nt="${esc(t)}" aria-pressed="${nstate.t===t}">${esc(AREAS[t]||t)}</button>`).join("")}</div>
-     <div class="news">${list.map(newsCard).join("")}</div></section></div>`;
-}
-function archivo(){
-  const rows=DATA.map(p=>{const ms=p.medidas||[];const cr=ms.length?Math.round(ms.reduce((a,m)=>a+(m.credibilidad?.total||0),0)/ms.length):null;const r=p.perfil?.coste_rango;
-    return {p:p.partido,n:p.nombre,ms:ms.length,cr,r}});
-  const seats=Object.fromEntries(ELECCION.escanos.map(x=>[x[0],x[1]]));
-  return `<div class="page">
-   <header><div class="eyebrow">Archivo 29-N</div><h1>Lo que prometían los partidos</h1>
-    <p class="lede">Antes de las elecciones del 29 de noviembre analizamos ${rows.reduce((a,r)=>a+r.ms,0)} medidas económicas de ${rows.length} partidos: su coste, su credibilidad, sus efectos y sus precedentes en Europa. El análisis completo sigue disponible tal como se publicó.</p>
-    <p><a href="${esc(ARCHIVO_29N)}" target="_blank" rel="noopener">Abrir el análisis completo del 29-N ↗</a></p></header>
-   <section class="sec"><div class="tablewrap"><table>
-    <thead><tr><th>Partido</th><th class="num">Medidas</th><th class="num">Credibilidad media</th><th class="num">Coste neto al año</th><th class="num">Escaños</th></tr></thead>
-    <tbody>${rows.map(r=>`<tr><td><b>${esc(r.p)}</b><br><span style="font-size:12.5px;color:var(--muted)">${esc(r.n||"")}</span></td><td class="num">${r.ms}</td><td class="num">${r.cr??"–"}</td><td class="num">${r.r?`${nf(r.r.min/1000,1)} a ${nf(r.r.max/1000,1)} mil M€`:"–"}</td><td class="num">${seats[r.p]??"–"}</td></tr>`).join("")}</tbody></table></div>
-    <p class="notice">Coste neto: lo que empeorarían o mejorarían las cuentas públicas cada año, según nuestras estimaciones de entonces. Escaños provisionales.</p></section>
   </div>`;
 }
 function metodo(){
   return `<div class="page"><header><div class="eyebrow">Método</div><h1>Cómo evaluamos al Gobierno</h1></header>
-   <section class="sec prose">
-    <p><b>Compromisos.</b> Partimos de las medidas económicas del programa del PP, presentado el 10 de noviembre de 2026, y de las condiciones de Vox. Cuando haya acuerdo de investidura y programa de Gobierno, se sumarán sus medidas. Cada compromiso tiene un estado: prometido, anunciado (el Gobierno lo confirma con fecha o detalle), en trámite (proyecto de ley o real decreto en marcha), aprobado (publicado en el BOE), en vigor (ya se aplica) o descartado.</p>
-    <p><b>Punto de partida.</b> Para cada indicador tomamos el último dato publicado antes de que empiece a gobernar el nuevo Ejecutivo. Todo cambio se mide contra esa foto. Mientras el Gobierno siga en funciones, el punto de partida es diciembre de 2026.</p>
-    <p><b>Datos.</b> Solo usamos estadísticas oficiales y públicas: INE, Eurostat, Seguridad Social, SEPE, Ministerio de Vivienda, Sanidad, IMSERSO, Hacienda, Agencia Tributaria, Banco de España y AIReF. Los datos del INE y de Eurostat se descargan solos dos veces por semana. El código, el catálogo de fuentes y los datos están en <a href="${esc(REPO)}" target="_blank" rel="noopener">GitHub</a>.</p>
-    <p><b>Correlación no es causa.</b> Si baja el paro después de una rebaja de cotizaciones, no significa que la rebaja lo haya provocado: puede deberse al ciclo económico, al turismo o a decisiones de las comunidades. Por eso comparamos territorios, miramos a la media europea y esperamos a tener datos suficientes antes de atribuir un efecto. Cuando una medida se aplica en unas comunidades y no en otras, comparamos su evolución.</p>
-    <p><b>Lo que ya analizamos.</b> El análisis de cada medida antes del 29-N, con su coste, credibilidad y precedentes europeos, sigue disponible en el <a href="${esc(ARCHIVO_29N)}" target="_blank" rel="noopener">archivo</a>. Sirve para contrastar lo prometido con lo que se haga.</p>
+   <section class="sec prose rv">
+    <p><b>Promesas.</b> Las medidas económicas de los programas del PP (10 de noviembre de 2026) y de Vox (5 de noviembre). Cada una tiene un estado: prometida, anunciada, en trámite, aprobada (en el BOE), en vigor o descartada.</p>
+    <p><b>Punto de partida.</b> El último dato publicado antes de que gobierne el nuevo Ejecutivo. Todo cambio se mide contra esa foto.</p>
+    <p><b>Datos.</b> Solo estadísticas oficiales y públicas: INE, Eurostat, Seguridad Social, SEPE, Ministerio de Vivienda, Sanidad, IMSERSO, Hacienda, Agencia Tributaria, Banco de España y AIReF.</p>
+    <p><b>Mapa del impacto.</b> Cada dato se ordena de 0 a 100 entre provincias o comunidades según dónde se notaría más la promesa. El índice combinado es la media.</p>
+    <p><b>Correlación no es causa.</b> Que un dato mejore después de una medida no prueba que sea gracias a ella. Comparamos territorios y esperamos a tener datos suficientes antes de atribuir un efecto.</p>
    </section></div>`;
 }
 
+/* ---------- movimiento ---------- */
+const REDUCE=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+function countUp(el){
+  if(el.dataset.done)return;el.dataset.done=1;const to=+el.dataset.to,dec=+el.dataset.dec||0;if(isNaN(to)||REDUCE())return;
+  const t0=performance.now(),dur=1100+Math.min(600,Math.abs(to)*2);
+  const f=t=>{const p=Math.min(1,(t-t0)/dur);const e=1-Math.pow(1-p,3);el.textContent=nf(to*e,dec);if(p<1)requestAnimationFrame(f);else el.textContent=nf(to,dec)};
+  el.textContent=nf(0,dec);requestAnimationFrame(f);
+}
+let IO=null;
+function reveal(instant){
+  const els=[...document.querySelectorAll("#main .rv:not(.in)")];
+  if(!("IntersectionObserver" in window)||REDUCE()){els.forEach(e=>e.classList.add("in"));document.querySelectorAll("#main .cnt").forEach(countUp);return}
+  if(IO)IO.disconnect();
+  IO=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");x.target.querySelectorAll(".cnt").forEach(countUp);IO.unobserve(x.target)}}),{rootMargin:"0px 0px -8% 0px",threshold:.08});
+  els.forEach(e=>{if(instant&&!e.classList.contains("rv-item")&&e.id!=="imp")e.classList.add("in");else IO.observe(e)});
+  // contadores fuera de bloques animados
+  const io2=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){countUp(x.target);io2.unobserve(x.target)}}),{threshold:.3});
+  document.querySelectorAll("#main .cnt").forEach(c=>{if(!c.closest(".rv"))io2.observe(c)});
+}
+function onScroll(){const h=document.documentElement;const p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);$("#progress").style.transform=`scaleX(${p})`;$(".bar").classList.toggle("scrolled",h.scrollTop>8)}
+addEventListener("scroll",onScroll,{passive:true});
+
 /* ---------- enrutado ---------- */
 function route(){const h=(location.hash||"#/").slice(2).split("?")[0];return h||"portada"}
+let lastRoute=null;
 function render(keepScroll){
   const r=route();const [a,b]=r.split("/");
-  $("#main").innerHTML=(a==="portada"?cover():a==="compromisos"?compromisos():a==="compromiso"?compromiso(b):a==="impacto"?impacto(b):a==="datos"?datos():a==="atlas"?atlasPage(b):a==="noticias"?noticias():a==="archivo"?archivo():a==="metodo"?metodo():cover())+footer();
+  const newPage=r!==lastRoute;lastRoute=r;
+  if(newPage){istate.z=null;istate.sel=null}
+  const main=$("#main");
+  main.innerHTML=(a==="portada"?cover():a==="compromisos"?compromisos():a==="compromiso"?compromiso(b):a==="impacto"?impacto(b):a==="datos"?datos():a==="metodo"?metodo():cover())+footer();
+  MAP=null;
   document.querySelectorAll(".nav a").forEach(x=>x.setAttribute("aria-current",x.dataset.r===(a==="compromiso"?"compromisos":a)?"page":"false"));
   const c=a==="compromiso"&&COMP().find(x=>x.id===b);
-  document.title=(c?c.titulo+" · ":{compromisos:"Promesas · ",impacto:"Impacto por territorio · ",datos:"El país en datos · ",atlas:"Atlas · ",noticias:"Noticias · ",archivo:"Archivo 29-N · ",metodo:"Método · "}[a]||"")+"La Cuenta Pendiente";
+  document.title=(c?c.titulo+" · ":{compromisos:"Promesas · ",impacto:"Mapa del impacto · ",datos:"El país en datos · ",metodo:"Método · "}[a]||"")+"La Cuenta Pendiente";
+  if(newPage&&!REDUCE()){main.classList.remove("pg-in");void main.offsetWidth;main.classList.add("pg-in")}
   if(!keepScroll)window.scrollTo(0,0);
+  reveal(!newPage);onScroll();
   if(document.getElementById("imp")&&ATLAS)loadLibs().then(drawImpact).catch(()=>{const t=document.getElementById("imp-t");if(t)t.textContent="No se pudo cargar el mapa."});
 }
 function footer(){
-  const gen=ATLAS?` Datos del atlas: ${new Date(ATLAS.generado).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"})}.`:"";
+  const gen=ATLAS?` Datos actualizados el ${new Date(ATLAS.generado).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"})}.`:"";
   return `<footer class="foot"><div>La Cuenta Pendiente evalúa con datos públicos las medidas económicas del Gobierno de España.${gen}</div>
-   <div><a href="${esc(REPO)}" target="_blank" rel="noopener">Atlas y datos en GitHub</a> · <a href="#/metodo">Método</a> · <a href="#/archivo">Archivo 29-N</a></div></footer>`;
+   <div><a href="#/metodo">Método</a></div></footer>`;
 }
 $("#main").addEventListener("click",e=>{
+  const acc=e.target.closest("[data-acc]");if(acc){const card=acc.parentElement;const o=!card.classList.contains("open");card.classList.toggle("open",o);acc.setAttribute("aria-expanded",o);return}
   const f=e.target.closest("[data-f]");if(f){cstate[f.dataset.f]=f.dataset.v;if(location.hash.includes("?"))history.replaceState(null,"","#/compromisos");render(true);return}
   const fd=e.target.closest("[data-fd]");if(fd){dstate.area=fd.dataset.fd;render(true);return}
-  const nt=e.target.closest("[data-nt]");if(nt){nstate.t=nt.dataset.nt;render(true);return}
 });
 $("#main").addEventListener("change",e=>{
-  if(e.target.id==="imp-c"){istate.c=e.target.value;istate.i=null;history.replaceState(null,"","#/impacto/"+istate.c);render(true);return}
+  if(e.target.id==="imp-c"){istate.c=e.target.value;istate.i=null;if(route().startsWith("impacto"))history.replaceState(null,"","#/impacto/"+istate.c);lastRoute=route();render(true);return}
   if(e.target.id==="imp-i"){istate.i=e.target.value;drawImpact();return}
   if(e.target.id==="imp-x"){istate.x=e.target.value;drawImpact();return}
 });
+addEventListener("keydown",e=>{if(e.key==="Escape"&&istate.z&&MAP)zoomTo(null)});
 window.addEventListener("hashchange",()=>render(false));
-$("#theme").onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("lcp-theme",r.dataset.theme)}catch(e){};if(document.getElementById("imp"))drawImpact()};
+$("#theme").onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("lcp-theme",r.dataset.theme)}catch(e){};if(MAP)drawImpact()};
 try{const t=localStorage.getItem("lcp-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}
+if("IntersectionObserver" in window&&!REDUCE())document.documentElement.classList.add("motion");
 render(true);
 loadAtlas().then(()=>render(true));
 (function(){try{if(!document.querySelector('meta[name="lcp-track"]'))return;let last="",first=true;const send=()=>{const p=route();if(p===last)return;last=p;let r="";if(first&&document.referrer){try{r=new URL(document.referrer).hostname}catch(e){}}first=false;const b=JSON.stringify({p,r,l:L});if(navigator.sendBeacon)navigator.sendBeacon("/api/visita",new Blob([b],{type:"application/json"}));else fetch("/api/visita",{method:"POST",body:b,keepalive:true})};send();addEventListener("hashchange",send)}catch(e){}})();

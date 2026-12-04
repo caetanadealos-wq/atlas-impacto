@@ -2,7 +2,7 @@
 
 **¿Qué cambia en tu provincia con el nuevo Gobierno?** Este atlas reúne los datos públicos que permiten medir el efecto de las medidas del Gobierno que salga de las elecciones del 29 de noviembre de 2026, territorio a territorio. Es la base de datos de [La Cuenta Pendiente](https://cuenta-pendiente.es).
 
-Mapa: **https://caetanadealos-wq.github.io/atlas-impacto/**
+El mapa del atlas es privado: está en el panel de La Cuenta Pendiente (`/atlas-privado/`, solo con sesión iniciada). Su código está en `web/atlas-privado/`. GitHub Pages solo publica los datos (`docs/data/`), que lee la web.
 
 ## Cómo funciona
 
@@ -47,7 +47,6 @@ Los datos pendientes de automatizar (afiliación y autónomos, paro registrado, 
 pip install -r requirements.txt
 python scripts/actualizar.py          # todos los indicadores
 python scripts/actualizar.py paro ipc # solo algunos
-python -m http.server -d docs 8000    # abre http://localhost:8000
 ```
 
 ## Añadir un indicador del INE

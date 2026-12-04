@@ -436,7 +436,7 @@ function confirmDo(title, text, okLabel, fn, danger = true) {
 const NAV = [
   ["Contenido", [["#/", "Inicio", "home"], ["#/promesas", "Promesas del Gobierno", "party", () => S.draft?.base?.gobierno?.compromisos?.length], ["#/gobierno", "Gobierno y recomendaciones", "chart"], ["#/noticias", "Noticias", "news", () => S.draft?.news?.noticias?.length], ["#/imagenes", "Fotos", "image"], ["#/datos", "Datos base", "table"]]],
   ["Archivo 29-N", [["#/partidos", "Partidos y medidas", "party", () => S.draft?.data?.length], ["#/problemas", "Problemas de España", "alert"], ["#/jovenes", "Jóvenes Pendientes", "young"], ["#/textos", "Textos de la web", "text"]]],
-  ["Seguimiento", [["#/visitas", "Visitas", "chart"], ["#/historial", "Historial", "history"], ["#/ajustes", "Ajustes", "gear"]]],
+  ["Seguimiento", [["/atlas-privado/", "Atlas privado", "chart"], ["#/visitas", "Visitas", "chart"], ["#/historial", "Historial", "history"], ["#/ajustes", "Ajustes", "gear"]]],
 ];
 function shell() {
   const side = h("aside", { class: "side", id: "side" },
