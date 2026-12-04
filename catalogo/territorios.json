@@ -1,0 +1,531 @@
+{
+ "nota": "Códigos INE. Provincias 01-52 y comunidades autónomas 01-19, los mismos que usa es-atlas. 'ES' es el total nacional.",
+ "nacional": {
+  "codigo": "ES",
+  "nombres": [
+   "Total Nacional",
+   "Nacional",
+   "Total nacional",
+   "España"
+  ]
+ },
+ "ccaa": {
+  "01": {
+   "nombre": "Andalucía",
+   "alias": [
+    "Andalucía"
+   ]
+  },
+  "02": {
+   "nombre": "Aragón",
+   "alias": [
+    "Aragón"
+   ]
+  },
+  "03": {
+   "nombre": "Asturias",
+   "alias": [
+    "Asturias",
+    "Asturias, Principado de",
+    "Principado de Asturias"
+   ]
+  },
+  "04": {
+   "nombre": "Illes Balears",
+   "alias": [
+    "Illes Balears",
+    "Balears, Illes",
+    "Islas Baleares",
+    "Baleares"
+   ]
+  },
+  "05": {
+   "nombre": "Canarias",
+   "alias": [
+    "Canarias"
+   ]
+  },
+  "06": {
+   "nombre": "Cantabria",
+   "alias": [
+    "Cantabria"
+   ]
+  },
+  "07": {
+   "nombre": "Castilla y León",
+   "alias": [
+    "Castilla y León"
+   ]
+  },
+  "08": {
+   "nombre": "Castilla-La Mancha",
+   "alias": [
+    "Castilla-La Mancha"
+   ]
+  },
+  "09": {
+   "nombre": "Cataluña",
+   "alias": [
+    "Cataluña",
+    "Catalunya",
+    "Cataluña/Catalunya"
+   ]
+  },
+  "10": {
+   "nombre": "Comunitat Valenciana",
+   "alias": [
+    "Comunitat Valenciana",
+    "Comunidad Valenciana",
+    "Valenciana, Comunitat",
+    "Comunitat Valenciana"
+   ]
+  },
+  "11": {
+   "nombre": "Extremadura",
+   "alias": [
+    "Extremadura"
+   ]
+  },
+  "12": {
+   "nombre": "Galicia",
+   "alias": [
+    "Galicia"
+   ]
+  },
+  "13": {
+   "nombre": "Comunidad de Madrid",
+   "alias": [
+    "Comunidad de Madrid",
+    "Madrid, Comunidad de"
+   ]
+  },
+  "14": {
+   "nombre": "Región de Murcia",
+   "alias": [
+    "Región de Murcia",
+    "Murcia, Región de"
+   ]
+  },
+  "15": {
+   "nombre": "Navarra",
+   "alias": [
+    "Navarra",
+    "Navarra, Comunidad Foral de",
+    "Comunidad Foral de Navarra"
+   ]
+  },
+  "16": {
+   "nombre": "País Vasco",
+   "alias": [
+    "País Vasco",
+    "País Vasco/Euskadi",
+    "Euskadi"
+   ]
+  },
+  "17": {
+   "nombre": "La Rioja",
+   "alias": [
+    "La Rioja",
+    "Rioja, La"
+   ]
+  },
+  "18": {
+   "nombre": "Ceuta",
+   "alias": [
+    "Ceuta"
+   ]
+  },
+  "19": {
+   "nombre": "Melilla",
+   "alias": [
+    "Melilla"
+   ]
+  }
+ },
+ "provincias": {
+  "01": {
+   "nombre": "Araba/Álava",
+   "alias": [
+    "Araba/Álava",
+    "Álava",
+    "Alava"
+   ],
+   "ccaa": "16"
+  },
+  "02": {
+   "nombre": "Albacete",
+   "alias": [
+    "Albacete"
+   ],
+   "ccaa": "08"
+  },
+  "03": {
+   "nombre": "Alicante/Alacant",
+   "alias": [
+    "Alicante/Alacant",
+    "Alacant/Alicante",
+    "Alicante"
+   ],
+   "ccaa": "10"
+  },
+  "04": {
+   "nombre": "Almería",
+   "alias": [
+    "Almería"
+   ],
+   "ccaa": "01"
+  },
+  "05": {
+   "nombre": "Ávila",
+   "alias": [
+    "Ávila"
+   ],
+   "ccaa": "07"
+  },
+  "06": {
+   "nombre": "Badajoz",
+   "alias": [
+    "Badajoz"
+   ],
+   "ccaa": "11"
+  },
+  "07": {
+   "nombre": "Illes Balears",
+   "alias": [
+    "Illes Balears",
+    "Balears, Illes",
+    "Islas Baleares",
+    "Baleares"
+   ],
+   "ccaa": "04"
+  },
+  "08": {
+   "nombre": "Barcelona",
+   "alias": [
+    "Barcelona"
+   ],
+   "ccaa": "09"
+  },
+  "09": {
+   "nombre": "Burgos",
+   "alias": [
+    "Burgos"
+   ],
+   "ccaa": "07"
+  },
+  "10": {
+   "nombre": "Cáceres",
+   "alias": [
+    "Cáceres"
+   ],
+   "ccaa": "11"
+  },
+  "11": {
+   "nombre": "Cádiz",
+   "alias": [
+    "Cádiz"
+   ],
+   "ccaa": "01"
+  },
+  "12": {
+   "nombre": "Castellón/Castelló",
+   "alias": [
+    "Castellón/Castelló",
+    "Castelló/Castellón",
+    "Castellón"
+   ],
+   "ccaa": "10"
+  },
+  "13": {
+   "nombre": "Ciudad Real",
+   "alias": [
+    "Ciudad Real"
+   ],
+   "ccaa": "08"
+  },
+  "14": {
+   "nombre": "Córdoba",
+   "alias": [
+    "Córdoba"
+   ],
+   "ccaa": "01"
+  },
+  "15": {
+   "nombre": "A Coruña",
+   "alias": [
+    "A Coruña",
+    "Coruña, A",
+    "La Coruña"
+   ],
+   "ccaa": "12"
+  },
+  "16": {
+   "nombre": "Cuenca",
+   "alias": [
+    "Cuenca"
+   ],
+   "ccaa": "08"
+  },
+  "17": {
+   "nombre": "Girona",
+   "alias": [
+    "Girona",
+    "Gerona"
+   ],
+   "ccaa": "09"
+  },
+  "18": {
+   "nombre": "Granada",
+   "alias": [
+    "Granada"
+   ],
+   "ccaa": "01"
+  },
+  "19": {
+   "nombre": "Guadalajara",
+   "alias": [
+    "Guadalajara"
+   ],
+   "ccaa": "08"
+  },
+  "20": {
+   "nombre": "Gipuzkoa",
+   "alias": [
+    "Gipuzkoa",
+    "Guipúzcoa"
+   ],
+   "ccaa": "16"
+  },
+  "21": {
+   "nombre": "Huelva",
+   "alias": [
+    "Huelva"
+   ],
+   "ccaa": "01"
+  },
+  "22": {
+   "nombre": "Huesca",
+   "alias": [
+    "Huesca"
+   ],
+   "ccaa": "02"
+  },
+  "23": {
+   "nombre": "Jaén",
+   "alias": [
+    "Jaén"
+   ],
+   "ccaa": "01"
+  },
+  "24": {
+   "nombre": "León",
+   "alias": [
+    "León"
+   ],
+   "ccaa": "07"
+  },
+  "25": {
+   "nombre": "Lleida",
+   "alias": [
+    "Lleida",
+    "Lérida"
+   ],
+   "ccaa": "09"
+  },
+  "26": {
+   "nombre": "La Rioja",
+   "alias": [
+    "La Rioja",
+    "Rioja, La"
+   ],
+   "ccaa": "17"
+  },
+  "27": {
+   "nombre": "Lugo",
+   "alias": [
+    "Lugo"
+   ],
+   "ccaa": "12"
+  },
+  "28": {
+   "nombre": "Madrid",
+   "alias": [
+    "Madrid"
+   ],
+   "ccaa": "13"
+  },
+  "29": {
+   "nombre": "Málaga",
+   "alias": [
+    "Málaga"
+   ],
+   "ccaa": "01"
+  },
+  "30": {
+   "nombre": "Murcia",
+   "alias": [
+    "Murcia"
+   ],
+   "ccaa": "14"
+  },
+  "31": {
+   "nombre": "Navarra",
+   "alias": [
+    "Navarra"
+   ],
+   "ccaa": "15"
+  },
+  "32": {
+   "nombre": "Ourense",
+   "alias": [
+    "Ourense",
+    "Orense"
+   ],
+   "ccaa": "12"
+  },
+  "33": {
+   "nombre": "Asturias",
+   "alias": [
+    "Asturias"
+   ],
+   "ccaa": "03"
+  },
+  "34": {
+   "nombre": "Palencia",
+   "alias": [
+    "Palencia"
+   ],
+   "ccaa": "07"
+  },
+  "35": {
+   "nombre": "Las Palmas",
+   "alias": [
+    "Las Palmas",
+    "Palmas, Las"
+   ],
+   "ccaa": "05"
+  },
+  "36": {
+   "nombre": "Pontevedra",
+   "alias": [
+    "Pontevedra"
+   ],
+   "ccaa": "12"
+  },
+  "37": {
+   "nombre": "Salamanca",
+   "alias": [
+    "Salamanca"
+   ],
+   "ccaa": "07"
+  },
+  "38": {
+   "nombre": "Santa Cruz de Tenerife",
+   "alias": [
+    "Santa Cruz de Tenerife"
+   ],
+   "ccaa": "05"
+  },
+  "39": {
+   "nombre": "Cantabria",
+   "alias": [
+    "Cantabria"
+   ],
+   "ccaa": "06"
+  },
+  "40": {
+   "nombre": "Segovia",
+   "alias": [
+    "Segovia"
+   ],
+   "ccaa": "07"
+  },
+  "41": {
+   "nombre": "Sevilla",
+   "alias": [
+    "Sevilla"
+   ],
+   "ccaa": "01"
+  },
+  "42": {
+   "nombre": "Soria",
+   "alias": [
+    "Soria"
+   ],
+   "ccaa": "07"
+  },
+  "43": {
+   "nombre": "Tarragona",
+   "alias": [
+    "Tarragona"
+   ],
+   "ccaa": "09"
+  },
+  "44": {
+   "nombre": "Teruel",
+   "alias": [
+    "Teruel"
+   ],
+   "ccaa": "02"
+  },
+  "45": {
+   "nombre": "Toledo",
+   "alias": [
+    "Toledo"
+   ],
+   "ccaa": "08"
+  },
+  "46": {
+   "nombre": "Valencia/València",
+   "alias": [
+    "Valencia/València",
+    "València/Valencia",
+    "Valencia"
+   ],
+   "ccaa": "10"
+  },
+  "47": {
+   "nombre": "Valladolid",
+   "alias": [
+    "Valladolid"
+   ],
+   "ccaa": "07"
+  },
+  "48": {
+   "nombre": "Bizkaia",
+   "alias": [
+    "Bizkaia",
+    "Vizcaya"
+   ],
+   "ccaa": "16"
+  },
+  "49": {
+   "nombre": "Zamora",
+   "alias": [
+    "Zamora"
+   ],
+   "ccaa": "07"
+  },
+  "50": {
+   "nombre": "Zaragoza",
+   "alias": [
+    "Zaragoza"
+   ],
+   "ccaa": "02"
+  },
+  "51": {
+   "nombre": "Ceuta",
+   "alias": [
+    "Ceuta"
+   ],
+   "ccaa": "18"
+  },
+  "52": {
+   "nombre": "Melilla",
+   "alias": [
+    "Melilla"
+   ],
+   "ccaa": "19"
+  }
+ }
+}

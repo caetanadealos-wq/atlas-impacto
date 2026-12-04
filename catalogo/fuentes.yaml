@@ -1,0 +1,99 @@
+# Fuentes de datos públicos del atlas.
+# acceso: api (se descarga sola) | descarga (ficheros que hay que bajar) | informe (PDF o web)
+
+- id: ine
+  nombre: Instituto Nacional de Estadística (INE)
+  acceso: api
+  web: https://www.ine.es/
+  documentacion: https://www.ine.es/dyngs/DAB/index.htm?cid=1099
+  api: https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/{tabla}?nult={n}
+  licencia: Reutilización libre citando la fuente (INE)
+  notas: API JSON sin clave. Da datos por comunidad, provincia y, en algunas operaciones, municipio.
+
+- id: eurostat
+  nombre: Eurostat
+  acceso: api
+  web: https://ec.europa.eu/eurostat/
+  documentacion: https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-introduction
+  api: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/{dataset}?geo=ES&geo=EU27_2020
+  licencia: CC BY 4.0
+  notas: Sirve para comparar España con la media de la UE.
+
+- id: seguridad_social
+  nombre: Seguridad Social (afiliación, autónomos, incapacidad temporal, IMV)
+  acceso: descarga
+  web: https://www.seg-social.es/wps/portal/wss/internet/EstadisticasPresupuestosEstudios/Estadisticas
+  notas: Afiliación media mensual por provincia y régimen (RETA para autónomos), en Excel. Pendiente de automatizar.
+
+- id: sepe
+  nombre: Servicio Público de Empleo Estatal (SEPE)
+  acceso: descarga
+  web: https://www.sepe.es/HomeSepe/que-es-el-sepe/estadisticas/datos-estadisticos/municipios-capitales.html
+  datos_abiertos: https://datos.gob.es/es/catalogo/ea0041513-paro-registrado-por-municipio
+  notas: Paro registrado, demandantes y contratos por municipio cada mes. CSV en datos.gob.es.
+
+- id: mivau
+  nombre: Ministerio de Vivienda y Agenda Urbana (Observatorio de Vivienda y Suelo)
+  acceso: descarga
+  datos_abiertos: https://datos.gob.es/en/catalogo/e05233601-numero-de-viviendas-iniciadas-y-terminadas-por-regimen-de-proteccion
+  notas: Viviendas iniciadas y terminadas, libres y protegidas, por provincia. Clave para medir el millón de viviendas.
+
+- id: sanidad
+  nombre: Ministerio de Sanidad (SISLE, listas de espera)
+  acceso: informe
+  web: https://www.sanidad.gob.es/estadEstudios/estadisticas/inforRecopilaciones/listaEspera.htm
+  notas: Publicación semestral por comunidad autónoma.
+
+- id: imserso
+  nombre: IMSERSO (Sistema para la Autonomía y Atención a la Dependencia)
+  acceso: informe
+  web: https://imserso.es/
+  notas: Informe mensual del SAAD con personas atendidas y en lista de espera por comunidad, en PDF.
+
+- id: educacion
+  nombre: Ministerio de Educación, FP y Deportes (estadística de enseñanzas no universitarias)
+  acceso: descarga
+  web: https://www.educacionfpydeportes.gob.es/servicios-al-ciudadano/estadisticas.html
+  notas: Tasa de escolarización de 0 a 2 años por comunidad, anual.
+
+- id: omie_ree
+  nombre: OMIE y Red Eléctrica (mercado eléctrico)
+  acceso: api
+  web: https://www.omie.es/es/market-results
+  notas: Precio mayorista diario. REE ofrece la API pública de REData. Pendiente de automatizar.
+
+- id: hacienda_igae
+  nombre: Hacienda e IGAE (ejecución presupuestaria y déficit de las administraciones)
+  acceso: descarga
+  web: https://www.igae.pap.hacienda.gob.es/
+  notas: Déficit mensual del Estado, la Seguridad Social y las comunidades autónomas.
+
+- id: aeat
+  nombre: Agencia Tributaria (recaudación tributaria)
+  acceso: descarga
+  web: https://sede.agenciatributaria.gob.es/Sede/estadisticas/recaudacion-tributaria.html
+  notas: Informe mensual de recaudación por impuesto. Mide el coste real de las rebajas fiscales.
+
+- id: ine_adrh
+  nombre: INE, Atlas de Distribución de Renta de los Hogares
+  acceso: api
+  web: https://www.ine.es/
+  notas: Renta media por persona y hogar por municipio, distrito y sección censal. Operación ADRH en la API del INE.
+
+- id: bde
+  nombre: Banco de España
+  acceso: descarga
+  web: https://www.bde.es/wbe/es/estadisticas/
+  notas: Deuda de las administraciones públicas por subsector y comunidad autónoma, tipos de interés de las hipotecas.
+
+- id: airef
+  nombre: AIReF (Autoridad Independiente de Responsabilidad Fiscal)
+  acceso: informe
+  web: https://www.airef.es/es/
+  notas: Informes de cumplimiento de las reglas fiscales y evaluaciones del gasto. Referencia para contrastar al Gobierno.
+
+- id: miteco
+  nombre: Ministerio para la Transición Ecológica (Boletín Hidrológico)
+  acceso: informe
+  web: https://www.miteco.gob.es/
+  notas: Reserva de agua embalsada por cuenca cada semana.

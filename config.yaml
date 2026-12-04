@@ -1,0 +1,9 @@
+# Configuración del atlas
+gobierno:
+  # Mes que sirve de punto de partida: el último dato publicado hasta ese mes es la "foto" con la que
+  # se compara al nuevo Gobierno. Se cambiará al mes de la toma de posesión.
+  punto_partida: "2026-12"
+  investidura: null          # fecha de la investidura, cuando la haya (AAAA-MM-DD)
+  presidente: null
+  partidos: [PP]             # partidos en el Gobierno; Vox, si entra o apoya con acuerdo
+  estado: "En funciones. Elecciones del 29 de noviembre de 2026: PP 132, PSOE 116, Vox 52 escaños (provisional). Las Cortes se constituyen el 23 de diciembre."

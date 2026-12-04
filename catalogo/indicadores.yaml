@@ -1,0 +1,420 @@
+# Indicadores del atlas.
+# Cada indicador se descarga solo (automatico: si) o se documenta para incorporarlo (automatico: no).
+#   fuente: id de catalogo/fuentes.yaml
+#   tabla / filtro: tabla de la API del INE y expresión regular sobre el nombre de la serie
+#   nivel: provincia | ccaa | nacional (el más fino disponible)
+#   mejor: bajo | alto | neutro  (para colorear la evolución en el mapa)
+#   medidas: compromisos de medidas/compromisos.yaml que este dato permite evaluar
+
+- id: paro
+  nombre: Tasa de paro
+  area: empleo
+  unidad: "%"
+  frecuencia: trimestral
+  nivel: provincia
+  mejor: bajo
+  fuente: ine
+  operacion: Encuesta de Población Activa (EPA)
+  tabla: 65349
+  filtro: '^Tasa de paro de la población\. (?:.+\. Ambos sexos|Ambos sexos\. Total Nacional)\. Total\.\s*$'
+  ultimos: 24
+  automatico: si
+  medidas: [pp-08, pp-11, pp-12, pp-15, vox-06]
+  pregunta: ¿Baja el paro donde más se nota la política de empleo?
+
+- id: paro_juvenil
+  nombre: Paro de los menores de 25 años
+  area: empleo
+  unidad: "%"
+  frecuencia: trimestral
+  nivel: ccaa
+  mejor: bajo
+  fuente: ine
+  operacion: Encuesta de Población Activa (EPA)
+  tabla: 65334
+  filtro: '^Tasa de paro de la población\. Ambos sexos\. .+\. Menores de 25 años\.\s*$'
+  ultimos: 24
+  automatico: si
+  medidas: [pp-12]
+  pregunta: ¿Encuentran más trabajo los jóvenes con la rebaja del IRPF en su primer empleo?
+
+- id: ipc
+  nombre: Inflación (IPC general)
+  area: coste_vida
+  unidad: "% anual"
+  frecuencia: mensual
+  nivel: provincia
+  mejor: bajo
+  fuente: ine
+  operacion: Índice de Precios de Consumo (IPC)
+  tabla: 76141
+  filtro: '^.+\. Índice general\. Variación anual\.\s*$'
+  ultimos: 60
+  automatico: si
+  medidas: [pp-01, pp-02, pp-03, pp-16]
+  pregunta: ¿Cuánto suben los precios en cada provincia?
+
+- id: ipc_alimentos
+  nombre: Precio de los alimentos
+  area: coste_vida
+  unidad: "% anual"
+  frecuencia: mensual
+  nivel: provincia
+  mejor: bajo
+  fuente: ine
+  operacion: Índice de Precios de Consumo (IPC)
+  tabla: 76141
+  filtro: '^.+\. Alimentos y bebidas no alcohólicas\. Variación anual\.\s*$'
+  ultimos: 60
+  automatico: si
+  medidas: [pp-03, vox-02]
+  pregunta: ¿Llega a la cesta de la compra la rebaja del IVA de los alimentos?
+
+- id: precio_vivienda
+  nombre: Precio de la vivienda
+  area: vivienda
+  unidad: "% anual"
+  frecuencia: trimestral
+  nivel: ccaa
+  mejor: bajo
+  fuente: ine
+  operacion: Índice de Precios de Vivienda (IPV)
+  tabla: 80270
+  filtro: '^.+\. General\. Variación anual\.\s*$'
+  ultimos: 24
+  automatico: si
+  medidas: [pp-05, pp-06, pp-19, vox-03, vox-04]
+  pregunta: ¿Se frena la subida del precio de la vivienda con más oferta?
+
+- id: alquiler
+  nombre: Precio del alquiler
+  area: vivienda
+  unidad: "% anual"
+  frecuencia: anual
+  nivel: provincia
+  mejor: bajo
+  fuente: ine
+  operacion: Índice de Precios de Vivienda en Alquiler (IPVA)
+  tabla: 59058
+  filtro: '^.+\. Total\. Variación anual\.\s*$'
+  ultimos: 10
+  automatico: si
+  medidas: [pp-05, pp-06, vox-04]
+  pregunta: ¿Qué pasa con los alquileres al derogar la ley de vivienda?
+
+- id: compraventas
+  nombre: Compraventas de viviendas
+  area: vivienda
+  unidad: viviendas al mes
+  frecuencia: mensual
+  nivel: provincia
+  mejor: neutro
+  fuente: ine
+  operacion: Estadística de Transmisiones de Derechos de la Propiedad (ETDP)
+  tabla: 6150
+  filtro: '^.+\. General\. Compraventa\. Número\.\s*$'
+  ultimos: 60
+  automatico: si
+  medidas: [pp-06, vox-03]
+  pregunta: ¿Compran más casa los jóvenes con el IVA del 4% y los avales?
+
+- id: hipotecas
+  nombre: Hipotecas sobre viviendas
+  area: vivienda
+  unidad: hipotecas al mes
+  frecuencia: mensual
+  nivel: provincia
+  mejor: neutro
+  fuente: ine
+  operacion: Estadística de Hipotecas (H)
+  tabla: 76317
+  filtro: '^Viviendas\. Número de hipotecas\. .+\. Base nueva\. Mensual\.\s*$'
+  ultimos: 60
+  automatico: si
+  medidas: [pp-06]
+  pregunta: ¿Se firman más hipotecas con el aval público del 20%?
+
+- id: viviendas_turisticas
+  nombre: Viviendas turísticas
+  area: vivienda
+  unidad: viviendas
+  frecuencia: semestral
+  nivel: provincia
+  mejor: neutro
+  fuente: ine
+  operacion: Viviendas turísticas en España (VTE)
+  tabla: 39364
+  filtro: '^.+\. Viviendas turísticas\. Dato base\.\s*$'
+  ultimos: 12
+  automatico: si
+  medidas: [pp-05]
+  pregunta: ¿Cuántos pisos se dedican al turismo en cada provincia?
+
+- id: nacimientos
+  nombre: Nacimientos en lo que va de año
+  area: familia
+  unidad: nacimientos
+  frecuencia: mensual
+  nivel: provincia
+  mejor: alto
+  fuente: ine
+  operacion: Estimación Mensual de Nacimientos (EMN)
+  tabla: 46682
+  filtro: '^.+\. Total\. Todas las edades\. Acumulado en lo que va de año\.\s*$'
+  ultimos: 60
+  automatico: si
+  medidas: [pp-01, pp-13]
+  pregunta: ¿Cambia la natalidad con las ayudas a las familias y la escuela de 0 a 3 años?
+
+- id: pobreza
+  nombre: Riesgo de pobreza o exclusión (AROPE)
+  area: desigualdad
+  unidad: "% de la población"
+  frecuencia: anual
+  nivel: ccaa
+  mejor: bajo
+  fuente: ine
+  operacion: Encuesta de Condiciones de Vida (ECV)
+  tabla: 67989
+  filtro: '^.+\. Total\. Tasa de riesgo de pobreza o exclusión social \(indicador AROPE\)\. Base 2013\.\s*$'
+  ultimos: 10
+  automatico: si
+  medidas: [pp-01, pp-14, vox-08]
+  pregunta: ¿Baja la pobreza o se concentra en algunas comunidades?
+
+- id: renta_hogar
+  nombre: Renta neta media por hogar
+  area: desigualdad
+  unidad: euros al año
+  frecuencia: anual
+  nivel: ccaa
+  mejor: alto
+  fuente: ine
+  operacion: Encuesta de Condiciones de Vida (ECV)
+  tabla: 49146
+  filtro: '^.+\. Renta neta media por hogar\. Base 2013\.\s*$'
+  ultimos: 10
+  automatico: si
+  medidas: [pp-01, vox-01]
+  pregunta: ¿Ganan poder adquisitivo los hogares con la rebaja del IRPF?
+
+- id: pib_pc
+  nombre: PIB por habitante
+  area: crecimiento
+  unidad: euros
+  frecuencia: anual
+  nivel: provincia
+  mejor: alto
+  fuente: ine
+  operacion: Contabilidad Regional de España (CRE)
+  tabla: 82285
+  filtro: '^.+\. Dato base\. Producto interior bruto a precios de mercado per capita\. Precios corrientes\.\s*$'
+  ultimos: 10
+  automatico: si
+  medidas: [pp-10, pp-15]
+  pregunta: ¿Crece más la economía y se reducen las diferencias entre territorios?
+
+- id: empresas
+  nombre: Empresas activas
+  area: empresas
+  unidad: empresas
+  frecuencia: anual
+  nivel: provincia
+  mejor: alto
+  fuente: ine
+  operacion: Directorio Central de Empresas (DIRCE)
+  tabla: 73021
+  filtro: '^(?:.+\. Total\. Total\.|Total\. .+\. Total\.)\s*$'
+  ultimos: 10
+  automatico: si
+  medidas: [pp-04, pp-11, pp-15, vox-05]
+  pregunta: ¿Se crean más empresas con menos IVA, cuotas y trámites?
+
+# --- España frente a la UE (Eurostat, solo nacional) ---
+
+- id: deuda_publica
+  nombre: Deuda pública
+  area: gasto_deuda
+  unidad: "% del PIB"
+  frecuencia: trimestral
+  nivel: nacional
+  mejor: bajo
+  fuente: eurostat
+  dataset: gov_10q_ggdebt
+  parametros: {sector: S13, na_item: GD, unit: PC_GDP}
+  ultimos: 24
+  automatico: si
+  medidas: [pp-10, pp-17]
+  pregunta: ¿Cumple el Gobierno su promesa de reducir la deuda?
+
+- id: ipc_electricidad
+  nombre: Precio de la electricidad (IPCA)
+  area: energia
+  unidad: "% anual"
+  frecuencia: mensual
+  nivel: nacional
+  mejor: bajo
+  fuente: eurostat
+  dataset: prc_hicp_minr
+  parametros: {coicop18: CP0451, unit: RCH_A}
+  ultimos: 60
+  automatico: si
+  medidas: [pp-02, pp-07, vox-07]
+  pregunta: ¿Baja la factura de la luz al quitar impuestos y alargar las nucleares?
+
+- id: paro_ue
+  nombre: Paro (comparable con la UE)
+  area: empleo
+  unidad: "%"
+  frecuencia: mensual
+  nivel: nacional
+  mejor: bajo
+  fuente: eurostat
+  dataset: une_rt_m
+  parametros: {s_adj: SA, age: TOTAL, sex: T, unit: PC_ACT}
+  ultimos: 60
+  automatico: si
+  medidas: [pp-08, pp-12, vox-06]
+  pregunta: ¿Se acerca el paro español a la media europea?
+
+# --- Datos públicos que aún no se descargan solos ---
+
+- id: afiliacion
+  nombre: Afiliados a la Seguridad Social y autónomos
+  area: empleo
+  frecuencia: mensual
+  nivel: provincia
+  fuente: seguridad_social
+  automatico: no
+  medidas: [pp-04, pp-11, pp-12, vox-06]
+  pregunta: ¿Crecen los autónomos con la cuota cero y el IVA franquiciado?
+
+- id: paro_registrado
+  nombre: Paro registrado y contratos
+  area: empleo
+  frecuencia: mensual
+  nivel: municipio
+  fuente: sepe
+  automatico: no
+  medidas: [pp-12, vox-06]
+  pregunta: ¿Cambia la temporalidad si se deroga la reforma laboral?
+
+- id: incapacidad_temporal
+  nombre: Bajas por incapacidad temporal
+  area: empleo
+  frecuencia: mensual
+  nivel: provincia
+  fuente: seguridad_social
+  automatico: no
+  medidas: [pp-08]
+  pregunta: ¿Bajan las bajas y su duración con el plan contra el absentismo?
+
+- id: viviendas_iniciadas
+  nombre: Viviendas iniciadas y terminadas
+  area: vivienda
+  frecuencia: trimestral
+  nivel: provincia
+  fuente: mivau
+  automatico: no
+  medidas: [pp-05]
+  pregunta: ¿Se acerca España al millón de viviendas prometido?
+
+- id: listas_espera
+  nombre: Listas de espera quirúrgica y de consultas
+  area: sanidad
+  frecuencia: semestral
+  nivel: ccaa
+  fuente: sanidad
+  automatico: no
+  medidas: [pp-18]
+  pregunta: ¿Bajan las esperas con 4.500 médicos más en atención primaria?
+
+- id: dependencia
+  nombre: Personas en lista de espera de la dependencia
+  area: cuidados
+  frecuencia: mensual
+  nivel: ccaa
+  fuente: imserso
+  automatico: no
+  medidas: [pp-14]
+  pregunta: ¿Se reduce la espera si el Estado paga la mitad de la dependencia?
+
+- id: escolarizacion_0_3
+  nombre: Niños de 0 a 2 años escolarizados
+  area: familia
+  frecuencia: anual
+  nivel: ccaa
+  fuente: educacion
+  automatico: no
+  medidas: [pp-13]
+  pregunta: ¿Llegan las plazas gratuitas de 0 a 3 años a todas las comunidades?
+
+- id: precio_luz
+  nombre: Precio mayorista de la electricidad
+  area: energia
+  frecuencia: diaria
+  nivel: nacional
+  fuente: omie_ree
+  automatico: no
+  medidas: [pp-02, pp-07, vox-07]
+  pregunta: ¿Abarata la luz mantener las nucleares?
+
+- id: deficit_ccaa
+  nombre: Déficit y deuda de las comunidades
+  area: gasto_deuda
+  frecuencia: mensual
+  nivel: ccaa
+  fuente: hacienda_igae
+  automatico: no
+  medidas: [pp-13, pp-14, pp-17]
+  pregunta: ¿Quién paga las medidas compartidas con las comunidades?
+
+- id: recaudacion
+  nombre: Recaudación tributaria por impuesto
+  area: fiscalidad
+  frecuencia: mensual
+  nivel: nacional
+  fuente: aeat
+  automatico: no
+  medidas: [pp-01, pp-02, pp-03, pp-04, pp-12, vox-01, vox-02]
+  pregunta: ¿Cuánto dejan de ingresar las rebajas de impuestos?
+
+- id: renta_municipal
+  nombre: Renta media por persona y municipio
+  area: desigualdad
+  frecuencia: anual
+  nivel: municipio
+  fuente: ine_adrh
+  automatico: no
+  medidas: [pp-01, vox-01]
+  pregunta: ¿Qué barrios y pueblos ganan más con las rebajas fiscales?
+
+- id: ingreso_minimo
+  nombre: Hogares con Ingreso Mínimo Vital
+  area: desigualdad
+  frecuencia: mensual
+  nivel: provincia
+  fuente: seguridad_social
+  automatico: no
+  medidas: [vox-08]
+  pregunta: ¿Cambia el acceso a las ayudas con la «prioridad nacional»?
+
+- id: pension_media
+  nombre: Pensión media de jubilación
+  area: pensiones
+  frecuencia: mensual
+  nivel: provincia
+  fuente: seguridad_social
+  automatico: no
+  medidas: [pp-16, vox-09]
+  pregunta: ¿Mantienen las pensiones su poder de compra frente al IPC?
+
+- id: reserva_hidrica
+  nombre: Agua embalsada
+  area: sectores
+  frecuencia: semanal
+  nivel: cuenca
+  fuente: miteco
+  automatico: no
+  medidas: [pp-09]
+  pregunta: ¿Mejora la reserva y la seguridad del agua con el Pacto Nacional del Agua?

@@ -1,0 +1,393 @@
+# Compromisos del nuevo Gobierno que el atlas sigue.
+# Punto de partida: el programa del PP (10 de noviembre de 2026) y las condiciones de Vox,
+# a la espera del acuerdo de investidura y del programa de Gobierno.
+#
+# estado: prometida | anunciada | en_tramite | aprobada | en_vigor | descartada
+#   Al cambiar el estado, actualiza fecha_estado y pon en 'norma' el enlace al BOE o al acuerdo.
+# meta: el objetivo con cifra o fecha que permite decir si se ha cumplido.
+# indicadores: datos del atlas que miden su efecto (catalogo/indicadores.yaml).
+# credibilidad_29n: nota de La Cuenta Pendiente antes de las elecciones (0-100).
+
+- id: pp-01
+  partido: PP
+  titulo: Ajustar el IRPF a la inflación y duplicar el mínimo por hijo
+  area: fiscalidad
+  estado: prometida
+  fecha_estado: '2026-11-10'
+  meta: null
+  norma: null
+  indicadores:
+  - ipc
+  - nacimientos
+  - pobreza
+  - renta_hogar
+  - recaudacion
+  - renta_municipal
+  credibilidad_29n: 68
+  ficha_29n: https://cuenta-pendiente.es/#/medida/pp-01
+- id: pp-02
+  partido: PP
+  titulo: IVA de la energía al 10% y fin del impuesto a la generación eléctrica
+  area: energia
+  estado: prometida
+  fecha_estado: '2026-11-10'
+  meta: null
+  norma: null
+  indicadores:
+  - ipc
+  - ipc_electricidad
+  - precio_luz
+  - recaudacion
+  credibilidad_29n: 59
+  ficha_29n: https://cuenta-pendiente.es/#/medida/pp-02
+- id: pp-03
+  partido: PP
+  titulo: Quitar el IVA a los alimentos básicos
+  area: coste_vida
+  estado: prometida
+  fecha_estado: '2026-11-10'
+  meta: null
+  norma: null
+  indicadores:
+  - ipc
+  - ipc_alimentos
+  - recaudacion
+  credibilidad_29n: 61
+  ficha_29n: https://cuenta-pendiente.es/#/medida/pp-03
+- id: pp-04
+  partido: PP
+  titulo: Autónomos sin IVA si facturan menos de 85.000 €
+  area: empresas
+  estado: prometida
+  fecha_estado: '2026-11-10'
+  meta: null
+  norma: null
+  indicadores:
+  - empresas
+  - afiliacion
+  - recaudacion
+  credibilidad_29n: 58
+  ficha_29n: https://cuenta-pendiente.es/#/medida/pp-04
+- id: pp-05
+  partido: PP
+  titulo: Un millón de viviendas en cuatro años
+  area: vivienda
+  estado: prometida
+  fecha_estado: '2026-11-10'
+  meta: Un millón de viviendas en la legislatura
+  norma: null
+  indicadores:
+  - precio_vivienda
+  - alquiler
+  - viviendas_turisticas
+  - viviendas_iniciadas
+  credibilidad_29n: 49
+  ficha_29n: https://cuenta-pendiente.es/#/medida/pp-05
+- id: pp-06
+  partido: PP
+  titulo: Ayudas a los jóvenes para comprar o alquilar casa
+  area: vivienda
+  estado: prometida
+  fecha_estado: '2026-11-10'
+  meta: null
+  norma: null
+  indicadores:
+  - precio_vivienda
+  - alquiler
+  - compraventas
+  - hipotecas
+  credibilidad_29n: 49
+  ficha_29n: https://cuenta-pendiente.es/#/medida/pp-06
+- id: pp-07
+  partido: PP
+  titulo: Alargar la vida de las nucleares y anular el calendario de cierre
+  area: energia
+  estado: prometida
+  fecha_estado: '2026-11-10'
+  meta: Tramitar la prórroga de las cinco centrales en cien días
+  norma: null
+  indicadores:
+  - ipc_electricidad
+  - precio_luz
+  credibilidad_29n: 61
+  ficha_29n: https://cuenta-pendiente.es/#/medida/pp-07
+- id: pp-08
+  partido: PP
+  titulo: Plan contra el absentismo, con altas de las mutuas en algunas bajas
+  area: empleo
+  estado: prometida
+  fecha_estado: '2026-11-10'
+  meta: null
+  norma: null
+  indicadores:
+  - paro
+  - paro_ue
+  - incapacidad_temporal
+  credibilidad_29n: 45
+  ficha_29n: https://cuenta-pendiente.es/#/medida/pp-08
+- id: pp-09
+  partido: PP
+  titulo: Pacto Nacional del Agua con hasta 40.000 millones hasta 2030
+  area: sectores
+  estado: prometida
+  fecha_estado: '2026-11-10'
+  meta: Hasta 40.000 millones de inversión en agua hasta 2030
+  norma: null
+  indicadores:
+  - reserva_hidrica
+  credibilidad_29n: 42
+  ficha_29n: https://cuenta-pendiente.es/#/medida/pp-09
+- id: pp-10
+  partido: PP
+  titulo: 300.000 millones para infraestructuras con dinero público y privado
+  area: gasto_deuda
+  estado: prometida
+  fecha_estado: '2026-11-10'
+  meta: Más de 300.000 millones en infraestructuras en 15 años
+  norma: null
+  indicadores:
+  - pib_pc
+  - deuda_publica
+  credibilidad_29n: 36
+  ficha_29n: https://cuenta-pendiente.es/#/medida/pp-10
+- id: pp-11
+  partido: PP
+  titulo: Menos cotizaciones para los autónomos que contratan o tienen hijos
+  area: empresas
+  estado: prometida
+  fecha_estado: '2026-11-10'
+  meta: null
+  norma: null
+  indicadores:
+  - paro
+  - empresas
+  - afiliacion
+  credibilidad_29n: 47
+  ficha_29n: https://cuenta-pendiente.es/#/medida/pp-11
+- id: pp-12
+  partido: PP
+  titulo: Sin IRPF el primer año de trabajo para los menores de 35
+  area: fiscalidad
+  estado: prometida
+  fecha_estado: '2026-11-10'
+  meta: IRPF cero el primer año para los trabajadores de 18 a 35 años
+  norma: null
+  indicadores:
+  - paro
+  - paro_juvenil
+  - paro_ue
+  - afiliacion
+  - paro_registrado
+  - recaudacion
+  credibilidad_29n: 48
+  ficha_29n: https://cuenta-pendiente.es/#/medida/pp-12
+- id: pp-13
+  partido: PP
+  titulo: Escuela infantil gratis de 0 a 3 años, pagada a medias con las comunidades
+  area: coste_vida
+  estado: prometida
+  fecha_estado: '2026-11-10'
+  meta: Escuela de 0 a 3 años gratuita al final de la legislatura
+  norma: null
+  indicadores:
+  - nacimientos
+  - escolarizacion_0_3
+  - deficit_ccaa
+  credibilidad_29n: 48
+  ficha_29n: https://cuenta-pendiente.es/#/medida/pp-13
+- id: pp-14
+  partido: PP
+  titulo: El Estado pagaría la mitad de la dependencia y una deducción del 40% por cuidados
+  area: gasto_deuda
+  estado: prometida
+  fecha_estado: '2026-11-10'
+  meta: null
+  norma: null
+  indicadores:
+  - pobreza
+  - dependencia
+  - deficit_ccaa
+  credibilidad_29n: 47
+  ficha_29n: https://cuenta-pendiente.es/#/medida/pp-14
+- id: pp-15
+  partido: PP
+  titulo: Que las empresas descuenten de golpe lo que inviertan en máquinas y tecnología
+  area: empresas
+  estado: prometida
+  fecha_estado: '2026-11-10'
+  meta: null
+  norma: null
+  indicadores:
+  - paro
+  - pib_pc
+  - empresas
+  credibilidad_29n: 56
+  ficha_29n: https://cuenta-pendiente.es/#/medida/pp-15
+- id: pp-16
+  partido: PP
+  titulo: Pensiones que suban cada año con el IPC y rebajas fiscales a la jubilación activa
+  area: pensiones
+  estado: prometida
+  fecha_estado: '2026-11-10'
+  meta: null
+  norma: null
+  indicadores:
+  - ipc
+  - pension_media
+  credibilidad_29n: 57
+  ficha_29n: https://cuenta-pendiente.es/#/medida/pp-16
+- id: pp-17
+  partido: PP
+  titulo: Auditoría de todo el gasto en cien días y revisión anual de cada partida
+  area: gasto_deuda
+  estado: prometida
+  fecha_estado: '2026-11-10'
+  meta: Auditoría de todo el gasto en los primeros cien días
+  norma: null
+  indicadores:
+  - deuda_publica
+  - deficit_ccaa
+  credibilidad_29n: 53
+  ficha_29n: https://cuenta-pendiente.es/#/medida/pp-17
+- id: pp-18
+  partido: PP
+  titulo: Al menos 4.500 médicos más en los centros de salud
+  area: gasto_deuda
+  estado: prometida
+  fecha_estado: '2026-11-10'
+  meta: Al menos 4.500 médicos más en atención primaria
+  norma: null
+  indicadores:
+  - listas_espera
+  credibilidad_29n: 47
+  ficha_29n: https://cuenta-pendiente.es/#/medida/pp-18
+- id: pp-19
+  partido: PP
+  titulo: IVA del 4% para rehabilitar la vivienda habitual
+  area: vivienda
+  estado: prometida
+  fecha_estado: '2026-11-10'
+  meta: null
+  norma: null
+  indicadores:
+  - precio_vivienda
+  credibilidad_29n: 40
+  ficha_29n: https://cuenta-pendiente.es/#/medida/pp-19
+- id: vox-01
+  partido: Vox
+  titulo: IRPF estatal con dos tipos, 22.000 euros exentos y rebaja por hijo
+  area: fiscalidad
+  estado: prometida
+  fecha_estado: '2026-11-01'
+  meta: null
+  norma: null
+  indicadores:
+  - renta_hogar
+  - recaudacion
+  - renta_municipal
+  credibilidad_29n: 50
+  ficha_29n: https://cuenta-pendiente.es/#/medida/vox-01
+- id: vox-02
+  partido: Vox
+  titulo: Rebaja del IVA, con un 0% en alimentos básicos y un 4% en los suministros
+  area: coste_vida
+  estado: prometida
+  fecha_estado: '2026-11-01'
+  meta: null
+  norma: null
+  indicadores:
+  - ipc_alimentos
+  - recaudacion
+  credibilidad_29n: 46
+  ficha_29n: https://cuenta-pendiente.es/#/medida/vox-02
+- id: vox-03
+  partido: Vox
+  titulo: Quitar o rebajar los impuestos a la compra de la primera vivienda
+  area: vivienda
+  estado: prometida
+  fecha_estado: '2026-11-01'
+  meta: null
+  norma: null
+  indicadores:
+  - precio_vivienda
+  - compraventas
+  credibilidad_29n: 39
+  ficha_29n: https://cuenta-pendiente.es/#/medida/vox-03
+- id: vox-04
+  partido: Vox
+  titulo: Derogar la ley de vivienda y el control de alquileres
+  area: vivienda
+  estado: prometida
+  fecha_estado: '2026-11-01'
+  meta: null
+  norma: null
+  indicadores:
+  - precio_vivienda
+  - alquiler
+  credibilidad_29n: 68
+  ficha_29n: https://cuenta-pendiente.es/#/medida/vox-04
+- id: vox-05
+  partido: Vox
+  titulo: Desregulación administrativa, con licencia válida en toda España y silencio positivo
+  area: empresas
+  estado: prometida
+  fecha_estado: '2026-11-01'
+  meta: null
+  norma: null
+  indicadores:
+  - empresas
+  credibilidad_29n: 54
+  ficha_29n: https://cuenta-pendiente.es/#/medida/vox-05
+- id: vox-06
+  partido: Vox
+  titulo: Derogar la reforma laboral de 2022 y suprimir el registro de jornada y los planes de igualdad obligatorios
+  area: empleo
+  estado: prometida
+  fecha_estado: '2026-11-01'
+  meta: null
+  norma: null
+  indicadores:
+  - paro
+  - paro_ue
+  - afiliacion
+  - paro_registrado
+  credibilidad_29n: 52
+  ficha_29n: https://cuenta-pendiente.es/#/medida/vox-06
+- id: vox-07
+  partido: Vox
+  titulo: Alargar la vida de las nucleares, quitarles impuestos y eliminar el tope de inversión en redes
+  area: energia
+  estado: prometida
+  fecha_estado: '2026-11-01'
+  meta: null
+  norma: null
+  indicadores:
+  - ipc_electricidad
+  - precio_luz
+  credibilidad_29n: 57
+  ficha_29n: https://cuenta-pendiente.es/#/medida/vox-07
+- id: vox-08
+  partido: Vox
+  titulo: Prioridad para los españoles en la vivienda protegida y las ayudas
+  area: vivienda
+  estado: prometida
+  fecha_estado: '2026-11-01'
+  meta: null
+  norma: null
+  indicadores:
+  - pobreza
+  - ingreso_minimo
+  credibilidad_29n: 39
+  ficha_29n: https://cuenta-pendiente.es/#/medida/vox-08
+- id: vox-09
+  partido: Vox
+  titulo: Pensiones mixtas, con una parte pública y un ahorro privado
+  area: pensiones
+  estado: prometida
+  fecha_estado: '2026-11-01'
+  meta: null
+  norma: null
+  indicadores:
+  - pension_media
+  credibilidad_29n: 18
+  ficha_29n: https://cuenta-pendiente.es/#/medida/vox-09
