@@ -6,7 +6,7 @@
 "frecuencia": "trimestral",
 "fuente": "eurostat",
 "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10q_ggdebt?geo=ES&geo=EU27_2020&lastTimePeriod=24&sector=S13&na_item=GD&unit=PC_GDP",
-"descargado": "2026-12-03",
+"descargado": "2026-12-04",
 "periodos": [
 "2020T3",
 "2020T4",
