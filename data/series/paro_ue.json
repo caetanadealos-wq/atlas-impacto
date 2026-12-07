@@ -6,7 +6,7 @@
 "frecuencia": "mensual",
 "fuente": "eurostat",
 "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?geo=ES&geo=EU27_2020&lastTimePeriod=60&s_adj=SA&age=TOTAL&sex=T&unit=PC_ACT",
-"descargado": "2026-12-04",
+"descargado": "2026-12-07",
 "periodos": [
 "2021-11",
 "2021-12",
