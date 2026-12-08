@@ -317,6 +317,94 @@ svg.es text.lb tspan.v{font-family:var(--f-mono);font-weight:500;fill:var(--ink)
 .zbars em{font-style:normal;font-family:var(--f-mono);font-weight:500;font-size:12.5px;color:var(--muted);white-space:nowrap}
 .tops li{cursor:pointer}.tops li:hover{color:var(--accent)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important}.motion .rv{opacity:1;transform:none}.motion svg .draw{stroke-dashoffset:0}.motion .seats{clip-path:none}.scrollcue{display:none}}
+/* ===== Consejo de Ministros: máquina del tiempo ===== */
+.cm-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+@media (max-width:760px){.cm-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cm-stats>div{background:var(--surface);padding:14px 16px;display:grid;gap:4px;align-content:start}
+.cm-stats b{font-family:var(--f-mono);font-weight:500;font-size:clamp(30px,3.4vw,44px);line-height:1;font-variant-numeric:tabular-nums}
+.cm-stats .amber b{color:var(--amber)}
+.cm-stats>div>span{font-size:13.5px;color:var(--muted);line-height:1.3}
+.tm{position:relative;height:calc(var(--n)*72vh + 100vh);margin:0 -16px}
+.tm-stage{position:sticky;top:var(--barh,58px);height:calc(100vh - var(--barh,58px));overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 45%,var(--surface) 0%,var(--bg) 72%)}
+.tm-cards{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 38%;transform-style:preserve-3d}
+.tm-card{position:absolute;inset:0;margin:auto;width:min(880px,calc(100% - 150px));height:min(500px,calc(100% - 110px));display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:var(--surface);border:1px solid var(--line);box-shadow:0 34px 70px -34px rgba(30,20,12,.5);will-change:transform,opacity,filter;backface-visibility:hidden}
+.tm-photo{position:relative;background:var(--raised);border-right:1px solid var(--line);display:grid;place-items:center;padding:34px 18px 18px;overflow:hidden;min-height:0}
+.tm-photo svg{width:100%;height:auto;max-height:100%;display:block}
+.tm-photo path{stroke:var(--surface);stroke-width:.45}
+.tm-photo path.bx{stroke:var(--line);stroke-width:.7}
+.tm-stamp{position:absolute;right:16px;bottom:18px;font-family:var(--f-mono);font-weight:500;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:2px solid var(--accent);padding:5px 10px;transform:rotate(-7deg);background:var(--surface)}
+.tm-day{position:absolute;left:16px;top:14px;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.tm-body{padding:26px 28px;display:flex;flex-direction:column;gap:12px;overflow:hidden;min-height:0}
+.tm-date{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tm-date b{font-family:var(--f-display);font-weight:800;font-size:clamp(56px,7vw,92px);line-height:.85;letter-spacing:-.04em}
+.tm-date span{font-family:var(--f-mono);font-size:15px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.tm-date em{font-style:normal;font-family:var(--f-mono);font-size:12px;color:var(--faint);width:100%}
+.tm-body h3{font-size:clamp(20px,2.2vw,26px)}
+.tm-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tm-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:baseline;border-top:1px solid var(--line);padding-top:8px;font-size:15px;line-height:1.3}
+.tm-list b{font-family:var(--f-mono);font-weight:500;font-size:16px;color:var(--accent);white-space:nowrap}
+.tm-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.btn.sm{padding:8px 14px;font-size:14px}
+.tm-end{grid-template-columns:minmax(0,1fr);background:var(--ink);border-color:var(--ink)}
+.tm-end .tm-body{justify-content:center;gap:16px;padding:40px}
+.tm-end .tm-date b,.tm-end h3{color:var(--bg)}
+.tm-end p{color:var(--bg);opacity:.78;margin:0;max-width:52ch}
+.tm-end .tm-foot{margin-top:8px}
+.tm-fog{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 75% at 50% 45%,transparent 50%,var(--bg) 100%)}
+.tm-rail{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:grid;gap:1px;z-index:200}
+.tm-rail::before{content:"";position:absolute;left:12px;top:22px;bottom:12px;width:1px;background:var(--line);z-index:-1}
+.tm-rail button{all:unset;cursor:pointer;display:grid;grid-template-columns:12px auto;align-items:center;gap:8px;padding:4px 6px;font-family:var(--f-mono);font-size:11.5px;color:var(--faint);border-radius:4px;transition:color .2s}
+.tm-rail i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--faint);background:var(--bg);transition:transform .25s var(--ease),background .25s}
+.tm-rail button:hover{color:var(--ink)}
+.tm-rail button.on{color:var(--ink);font-weight:500}
+.tm-rail button.on i{background:var(--accent);border-color:var(--accent);transform:scale(1.5)}
+.tm-rail button:focus-visible{outline:2px solid var(--accent)}
+.tm-now{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);padding:0 6px 4px 22px}
+.tm-hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);opacity:calc(1 - var(--p,0)*10);pointer-events:none;white-space:nowrap}
+.tm-hint::after{content:"↓";display:block;text-align:center;animation:cue 1.8s infinite}
+@media (max-width:760px){
+ .tm-card{grid-template-columns:minmax(0,1fr);grid-template-rows:140px minmax(0,1fr);width:calc(100% - 28px);height:min(560px,calc(100% - 96px))}
+ .tm-photo{border-right:0;border-bottom:1px solid var(--line);padding:26px 10px 8px}
+ .tm-body{padding:14px 16px;gap:8px}
+ .tm-date b{font-size:52px}
+ .tm-list li{font-size:14px}
+ .tm-list li:nth-child(3){display:none}
+ .tm-end .tm-body{padding:24px}
+ .tm-rail{left:0;right:0;top:auto;bottom:4px;transform:none;display:flex;overflow-x:auto;gap:0;padding:0 8px;scrollbar-width:none}
+ .tm-rail::-webkit-scrollbar{display:none}
+ .tm-rail::before,.tm-now,.tm-hint{display:none}
+ .tm-rail button{grid-template-columns:auto;justify-items:center;gap:3px;font-size:10px;white-space:nowrap;padding:4px 5px}
+}
+.tm.static{height:auto;margin:0}
+.tm.static .tm-stage{position:static;height:auto;overflow:visible;background:none}
+.tm.static .tm-cards{position:static;display:grid;gap:16px;perspective:none}
+.tm.static .tm-card{position:relative;inset:auto;margin:0;width:auto;height:auto;min-height:380px}
+.tm.static .tm-fog,.tm.static .tm-rail,.tm.static .tm-hint{display:none}
+.cm-cifra{font-family:var(--f-mono);font-weight:500;font-size:28px;line-height:1;color:var(--ink)}
+.cmc{--pc:var(--line)}
+.cmc.cm-convalidado{--pc:var(--pos)}.cmc.cm-pendiente{--pc:var(--amber)}.cmc.cm-derogado{--pc:var(--neg)}.cmc.cm-aprobado{--pc:var(--accent)}
+.cmc .party{color:var(--muted)}
+.st-cm-convalidado{background:var(--pos);color:var(--surface);border-color:var(--pos)}
+.st-cm-pendiente{color:var(--amber);border-color:var(--amber)}
+.st-cm-derogado{background:var(--neg);color:var(--surface);border-color:var(--neg)}
+.st-cm-aprobado{color:var(--accent);border-color:var(--accent)}
+.cm-dl{display:grid;gap:8px;margin:0}
+.cm-dl div{display:grid;gap:2px}
+.cm-dl dt{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cm-dl dd{margin:0;font-size:14.5px}
+.cm-tally{grid-template-columns:repeat(5,minmax(0,1fr))}
+.st-cm-en_tramite{color:var(--muted);border-style:dashed}.cmc.cm-en_tramite{--pc:var(--faint)}
+@media (max-width:760px){.cm-tally{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cm-tally>div{background:var(--surface);padding:14px 12px;display:grid;gap:2px}
+.cmt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:860px){.cmt{grid-template-columns:minmax(0,1fr)}}
+.cmt a{display:grid;gap:8px;align-content:start;background:var(--surface);border:1px solid var(--line);padding:18px 20px;text-decoration:none;color:var(--ink);transition:transform .3s var(--ease),box-shadow .3s var(--ease),opacity .75s var(--ease)}
+@media (hover:hover){.cmt a:hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:var(--shadow)}}
+.cmt .d{display:flex;align-items:baseline;gap:8px;font-family:var(--f-mono);font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.cmt .d b{font-family:var(--f-display);font-weight:800;font-size:46px;line-height:.85;letter-spacing:-.04em;color:var(--ink)}
+.cmt h4{margin:0;font-family:var(--f-display);font-weight:600;font-size:19px;line-height:1.25}
+.cmt .c{font-family:var(--f-mono);font-weight:500;font-size:24px;line-height:1}
+.cmt .m{font-family:var(--f-mono);font-size:11.5px;color:var(--faint)}
 </style>
 <div class="progress" id="progress" aria-hidden="true"></div>
 <div class="bar">
@@ -324,6 +412,7 @@ svg.es text.lb tspan.v{font-family:var(--f-mono);font-weight:500;fill:var(--ink)
     <a class="brand" href="#/"><b>La Cuenta <em>Pendiente</em></b><span>Las promesas del futuro Gobierno</span></a>
     <nav class="nav" aria-label="Secciones">
       <a href="#/" data-r="portada">Portada</a>
+      <a href="#/consejo" data-r="consejo">Consejo de Ministros</a>
       <a href="#/compromisos" data-r="compromisos">Promesas</a>
       <a href="#/impacto" data-r="impacto">Mapa del impacto</a>
       <a href="#/datos" data-r="datos">El país en datos</a>
@@ -468,8 +557,10 @@ function cover(){
        <div class="stat"><b>${cnt(186,0)}</b><span>escaños de PP, UPN y Vox</span></div>
        <a class="stat" href="#/datos"><b>${cnt(nInd,0)}</b><span>datos oficiales en seguimiento</span></a>
      </div>
-     <div class="ctas"><a class="btn pri" href="#/impacto">Explorar el mapa <span class="ar">→</span></a><a class="btn sec" href="#/compromisos">Ver las promesas</a></div>
+     <div class="ctas"><a class="btn pri" href="#/consejo">Lo aprobado por el Gobierno <span class="ar">→</span></a><a class="btn sec" href="#/impacto">Explorar el mapa</a></div>
    </div>${credit("hero")}<span class="scrollcue" aria-hidden="true"></span></section>
+   ${CM()?`<section class="sec"><div class="sec-head row rv"><div><div class="eyebrow">Consejo de Ministros</div><h2>Lo aprobado desde la convocatoria</h2></div><a class="more" href="#/consejo">Viajar a la convocatoria →</a></div>
+     <div class="cmt">${CM().consejos.slice().sort((a,b)=>b.fecha.localeCompare(a.fecha)).slice(0,3).map((x,k)=>{const p=dparts(x.fecha);const m=x.medidas[0];return `<a class="rv rv-item" style="--i:${k}" href="#/consejo"><span class="d"><b>${p.d}</b>${esc(p.m)}</span><h4>${esc(x.titulo)}</h4><span class="c">${esc(m.cifra)}</span><span style="font-size:14.5px;color:var(--muted)">${esc(m.titulo)}</span><span class="m">${x.medidas.length} medidas</span></a>`}).join("")}</div></section>`:""}
    <section class="sec"><div class="sec-head row rv"><div><div class="eyebrow">Mapa del impacto</div><h2>¿Dónde se notaría?</h2></div><a class="more" href="#/impacto">Con correlaciones →</a></div>
      ${ATLAS&&C.length?impactTool(null,"home"):atlasMissing()}</section>
    <section class="sec"><div class="sec-head row rv"><div><div class="eyebrow">Donde coinciden</div><h2>Lo que más papeletas tiene</h2></div><a class="more" href="#/compromisos">Las ${C.length} promesas →</a></div>
@@ -543,6 +634,151 @@ function compromiso(id){
   </div>`;
 }
 
+/* ---------- Consejo de Ministros: la máquina del tiempo ---------- */
+const CM=()=>ATLAS&&ATLAS.consejo?ATLAS.consejo:null;
+const CMLIST=()=>{const c=CM();return c?c.consejos.flatMap(x=>x.medidas.map(m=>Object.assign({fecha:x.fecha},m))):[]};
+let CMIDX=null;
+const CMBYID=id=>{if(!CMIDX||!CMIDX.size){CMIDX=new Map();CMLIST().forEach(m=>CMIDX.set(m.id,m))}return CMIDX.get(id)};
+const BAL={id:"__balance",titulo:"Todo lo aprobado desde la convocatoria",exposicion:[],balance:true};
+const IMPITEM=id=>id==="__balance"?BAL:(COMPBYID(id)||CMBYID(id));
+const CM_EST={convalidado:"Convalidado",derogado:"Derogado",pendiente:"Pendiente de convalidar",aprobado:"Aprobado",en_tramite:"En tramitación"};
+const hasMap=m=>(m.exposicion||[]).some(e=>IND(e.indicador))||!!m.zonas||!!m.reparto;
+const CCN={C01:"Andalucía",C02:"Aragón",C03:"Asturias",C04:"Illes Balears",C05:"Canarias",C06:"Cantabria",C07:"Castilla y León",C08:"Castilla-La Mancha",C09:"Cataluña",C10:"Comunitat Valenciana",C11:"Extremadura",C12:"Galicia",C13:"Madrid",C14:"Murcia",C15:"Navarra",C16:"País Vasco",C17:"La Rioja",C18:"Ceuta",C19:"Melilla"};
+const MESC=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const dparts=s=>{const d=new Date(s+"T12:00:00");return {d:d.getDate(),m:MESC[d.getMonth()],y:d.getFullYear(),w:DIAS[d.getDay()]}};
+const ylist=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" y "+a[a.length-1];
+function cmTop(m){
+  if(m.reparto)return "Reparto: "+Object.entries(m.reparto).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${CCN[k]||k} ${nf(v,1)} M€`).join(" · ");
+  if((m.exposicion||[]).length&&ATLAS){const s=toCCAA(combScore(m));const top=Object.entries(s).filter(([k])=>k!=="C18"&&k!=="C19").sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k])=>CCN[k]);if(top.length)return "Donde más se notará: "+ylist(top)+(m.zonas_txt?". Zona afectada: "+m.zonas_txt:"");}
+  if(m.zonas_txt)return "Zona afectada: "+m.zonas_txt;
+  return "Ámbito estatal, sin reparto territorial.";
+}
+let cmSel=null;
+function cmcard(m,k){
+  return `<article class="pcard cmc cm-${esc(m.estado)} rv rv-item" style="--i:${k%8}" id="m-${esc(m.id)}">
+   <button class="pc-h" type="button" data-acc aria-expanded="false">
+    <span class="pc-top"><span class="party">${esc(m.forma)}</span><span class="st st-cm-${esc(m.estado)}">${esc(CM_EST[m.estado]||m.estado)}${m.estado==="pendiente"&&m.estado_fecha?" · "+esc(fdate(m.estado_fecha).replace(/ de 2026$/,"")):""}</span></span>
+    <span class="cm-cifra">${esc(m.cifra)}</span>
+    <span class="pc-t">${esc(m.titulo)}</span>
+    <span class="pc-m">${esc(m.cifra_txt||"")}</span>
+    <span class="pc-plus" aria-hidden="true"></span>
+   </button>
+   <div class="pc-body"><div><div class="pc-in">
+    <p style="margin:0">${esc(m.que||"")}</p>
+    <dl class="cm-dl"><div><dt>A quién</dt><dd>${esc(m.quien||"")}</dd></div><div><dt>Dónde</dt><dd>${esc(cmTop(m))}</dd></div><div><dt>Qué vigilar</dt><dd>${esc(m.vigilar||"")}</dd></div></dl>
+    <div class="pc-links">${hasMap(m)?`<a href="#/consejo" data-map="${esc(m.id)}">Ver en el mapa →</a>`:""}${(m.estado_fuente)?`<a href="${esc(m.estado_fuente)}" target="_blank" rel="noopener">Votación ↗</a>`:""}</div>
+   </div></div></div>
+  </article>`;
+}
+function cmDetalle(f){
+  const x=CM().consejos.find(c=>c.fecha===f);if(!x)return "";const p=dparts(x.fecha);
+  return `<div class="sec-head row"><div><div class="eyebrow">Consejo de Ministros · ${esc(p.w)} ${p.d} de ${esc(MESES[new Date(x.fecha+"T12:00").getMonth()])}</div><h2>${esc(x.titulo)}</h2></div>
+    <span class="more">${(x.fuentes||[]).map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener">${/lamoncloa/.test(u)?"La Moncloa":"Fuente "+(i+1)} ↗</a>`).join(" · ")}</span></div>
+   ${x.nota?`<p class="notice">${esc(x.nota)}</p>`:""}
+   <div class="pgrid">${x.medidas.map(cmcard).join("")}</div>`;
+}
+function tmCard(x,i,n){
+  const p=dparts(x.fecha);const nR=new Set(x.medidas.filter(m=>m.forma==="Real Decreto-ley").map(m=>m.decreto||m.id)).size;
+  const pend=x.medidas.some(m=>m.estado==="pendiente"),der=x.medidas.some(m=>m.estado==="derogado");
+  const stamp=x.fecha>="2026-11-30"?"En funciones":pend?"Pendiente 22-D":x.fecha==="2026-10-06"?"Día 1":der?"Uno derogado":"";
+  const dias=Math.round((new Date(x.fecha+"T12:00")-new Date("2026-10-06T12:00"))/864e5);
+  return `<article class="tm-card" data-i="${i}" aria-label="Consejo de Ministros del ${p.d} de ${esc(p.m)}">
+    <div class="tm-photo"><svg class="tm-map" data-f="${esc(x.fecha)}" viewBox="0 0 300 190" aria-hidden="true"></svg>${stamp?`<span class="tm-stamp">${esc(stamp)}</span>`:""}<span class="tm-day">Día ${dias+1}</span></div>
+    <div class="tm-body">
+      <div class="tm-date"><b>${p.d}</b><span>${esc(p.m)} ${p.y}</span><em>${esc(p.w)}</em></div>
+      <h3>${esc(x.titulo)}</h3>
+      <ul class="tm-list">${x.medidas.slice(0,3).map(m=>`<li><b>${esc(m.cifra)}</b><span>${esc(m.titulo)}</span></li>`).join("")}</ul>
+      <div class="tm-foot"><span>${x.medidas.length} medidas${nR?` · ${nR} decreto${nR>1?"s":""}-ley`:""}</span><button class="btn pri sm" type="button" data-open="${esc(x.fecha)}">Ver las medidas <span class="ar">→</span></button></div>
+    </div>
+  </article>`;
+}
+function cmPage(){
+  const C=CM();
+  if(!C)return `<div class="page"><header><h1>Consejo de Ministros</h1></header>${atlasMissing()}</div>`;
+  const cons=C.consejos.slice().sort((a,b)=>b.fecha.localeCompare(a.fecha));const all=CMLIST();
+  if(!cmSel||!cons.some(c=>c.fecha===cmSel))cmSel=cons[0].fecha;
+  const n=e=>all.filter(m=>m.estado===e).length;const nR=all.filter(m=>m.forma==="Real Decreto-ley").length;
+  return `<div class="page">
+   <header><div class="eyebrow">Consejo de Ministros · desde la convocatoria</div><h1>Lo que ha aprobado el Gobierno</h1>
+    <p class="lede">Del 6 de octubre a hoy. Baja para viajar hacia atrás, Consejo a Consejo.</p>
+    <div class="cm-stats">
+      <div><b>${cnt(cons.length,0)}</b><span>Consejos de Ministros</span></div>
+      <div><b>${cnt(all.length,0)}</b><span>medidas con efecto en hogares, empresas o territorios</span></div>
+      <div><b>${cnt(n("convalidado"),0)}</b><span>medidas ya convalidadas por el Congreso</span></div>
+      <div class="amber"><b>${cnt(n("pendiente"),0)}</b><span>medidas en el aire hasta el 22 de diciembre</span></div>
+    </div></header>
+   <section class="tm${REDUCE()?" static":""}" id="tm" style="--n:${cons.length+1}">
+    <div class="tm-stage">
+     <div class="tm-cards">${cons.map((x,i)=>tmCard(x,i,cons.length)).join("")}
+      <article class="tm-card tm-end" data-i="${cons.length}"><div class="tm-body"><div class="tm-date"><b>6</b><span>oct 2026</span><em>la convocatoria</em></div><h3>El BOE publica la disolución de las Cortes</h3><p>Elecciones generales el 29 de noviembre. Desde aquí, cada Consejo de Ministros ha aprobado medidas que seguirán vigentes con el próximo Gobierno.</p><div class="tm-foot"><button class="btn pri sm" type="button" data-goto="mapa">Dónde se notará todo esto <span class="ar">↓</span></button></div></div></article>
+     </div>
+     <div class="tm-fog" aria-hidden="true"></div>
+     <nav class="tm-rail" aria-label="Viajar a una fecha"><span class="tm-now">Hoy</span>${cons.map((x,i)=>{const p=dparts(x.fecha);return `<button type="button" data-go="${i}" aria-label="${p.d} de ${esc(p.m)}"><i></i><span>${p.d} ${esc(p.m)}</span></button>`}).join("")}<button type="button" data-go="${cons.length}" aria-label="6 de octubre, convocatoria"><i></i><span>Convocatoria</span></button></nav>
+     <div class="tm-hint" aria-hidden="true">Baja para viajar al pasado</div>
+    </div>
+   </section>
+   <section class="sec" id="cm-detalle">${cmDetalle(cmSel)}</section>
+   <section class="sec" id="cm-mapa"><div class="sec-head rv"><div class="eyebrow">Impacto</div><h2>¿Dónde se notará?</h2><p>Elige una medida o mira el balance de todas. Toca una comunidad para ver sus provincias.</p></div>
+     ${impactTool(istate.src==="cm"?null:"__balance",null,"cm")}</section>
+   <section class="sec"><div class="sec-head rv"><div class="eyebrow">Cómo están</div><h2>El estado de cada medida</h2><p>${esc(C.periodo.balance_convalidacion)} <a href="${esc(C.periodo.fuente_balance)}" target="_blank" rel="noopener">Fuente ↗</a></p></div>
+     <div class="tally cm-tally rv">${["convalidado","pendiente","derogado","aprobado","en_tramite"].map(e=>`<div><b>${cnt(n(e),0)}</b><span>${esc(CM_EST[e])}</span></div>`).join("")}</div>
+     <p class="notice">Los decretos-ley entran en vigor al publicarse en el BOE y el Congreso tiene 30 días para convalidarlos. Los reales decretos y acuerdos no necesitan convalidación.</p>
+   </section>
+  </div>`;
+}
+/* motor del scroll */
+let TMH=null;
+function tmSetup(){
+  if(TMH){removeEventListener("scroll",TMH);removeEventListener("resize",TMH);TMH=null}
+  const tm=$("#tm");if(!tm||tm.classList.contains("static"))return;
+  const cards=[...tm.querySelectorAll(".tm-card")];const N=cards.length;const rail=[...tm.querySelectorAll("[data-go]")];
+  let raf=0,last=-1;
+  const update=()=>{raf=0;const r=tm.getBoundingClientRect();const total=Math.max(1,tm.offsetHeight-innerHeight);const p=Math.min(N-1,Math.max(0,-r.top/total*(N-1)));
+    if(Math.abs(p-last)<.001)return;last=p;
+    cards.forEach((c,i)=>{const d=i-p;
+      let tr,op,bl=0;const rot=(i%2?1:-1)*1.6*Math.min(1,Math.max(0,d));
+      if(d<0){tr=`translate3d(0,${d*-6}vh,${-d*760}px)`;op=1+d*2.2}
+      else{tr=`translate3d(0,${-d*10}vh,${-d*430}px) rotate(${rot}deg)`;op=1-d*.26;bl=Math.min(7,d*1.9)}
+      if(d<-1||d>5||op<=0.01){c.style.visibility="hidden";c.inert=true;c.classList.remove("front");return}
+      c.style.visibility="visible";
+      c.style.transform=tr;c.style.opacity=Math.max(0,Math.min(1,op)).toFixed(3);c.style.filter=bl>.05?`blur(${bl.toFixed(2)}px)`:"none";c.style.zIndex=String(100-i);
+      const fr=Math.abs(d)<.5;c.classList.toggle("front",fr);c.inert=!fr;c.style.pointerEvents=fr?"auto":"none";});
+    const a=Math.round(p);rail.forEach((b,i)=>{b.classList.toggle("on",i===a);b.setAttribute("aria-current",i===a?"step":"false")});
+    const rl=tm.querySelector(".tm-rail");if(rl&&rl.scrollWidth>rl.clientWidth&&rail[a])rl.scrollLeft=rail[a].offsetLeft-rl.clientWidth/2+rail[a].offsetWidth/2;
+    tm.style.setProperty("--p",(p/(N-1)).toFixed(4));
+  };
+  TMH=()=>{if(!raf)raf=requestAnimationFrame(update)};
+  addEventListener("scroll",TMH,{passive:true});addEventListener("resize",TMH);update();
+  rail.forEach(b=>b.onclick=()=>{const i=+b.dataset.go;const total=tm.offsetHeight-innerHeight;window.scrollTo({top:tm.getBoundingClientRect().top+scrollY+i/(N-1)*total+2,behavior:REDUCE()?"auto":"smooth"})});
+}
+function cmShow(f){
+  cmSel=f;const el=$("#cm-detalle");if(!el)return;el.innerHTML=cmDetalle(f);reveal(false);
+  el.scrollIntoView({behavior:REDUCE()?"auto":"smooth",block:"start"});
+}
+/* fotos: mini mapas de cada Consejo */
+function drawMinis(){
+  const svgs=[...document.querySelectorAll("svg.tm-map")];if(!svgs.length||!TOPO||!ATLAS)return;
+  const provs=topojson.feature(TOPO,TOPO.objects.provinces).features.filter(f=>!/Gibraltar/.test(f.properties.name));
+  const proj=d3.geoConicConformalSpain().fitSize([292,182],topojson.feature(TOPO,TOPO.objects.provinces));const path=d3.geoPath(proj);
+  const P=provs.map(f=>["P"+f.id,path(f)]);const box=proj.getCompositionBorders();
+  const R=ramp();const zero=getComputedStyle(document.documentElement).getPropertyValue("--zero").trim();
+  for(const s of svgs){
+    const x=CM().consejos.find(c=>c.fecha===s.dataset.f);if(!x)continue;
+    const ex=x.medidas.filter(m=>m.estado!=="derogado"&&(m.exposicion||[]).length).map(combScore).filter(o=>Object.keys(o).length);
+    let score=ex.length?pctl(avgScores(ex),"alto"):{};
+    const zon=new Set();x.medidas.forEach(m=>{(m.zonas||[]).concat(Object.keys(m.reparto||{})).forEach(z=>{if(z[0]==="C"){for(const [pv,cc] of Object.entries(ATLAS.prov_ccaa))if(cc===z)zon.add(pv)}else zon.add(z)})});
+    const col=k=>score[k]!=null?R[Math.min(5,Math.floor(score[k]/100*6))]:zon.has(k)?R[4]:zero;
+    s.innerHTML=`<g transform="translate(4,4)">${P.map(([k,d])=>`<path d="${d}" fill="${col(k)}" class="${zon.has(k)?"z":""}"/>`).join("")}<path d="${box}" fill="none" class="bx"/></g>`;
+  }
+}
+function impRedraw(){
+  const el=$("#imp");if(!el)return;const m=el.dataset.mode;
+  el.outerHTML=impactTool(null,m==="full"?null:m,el.dataset.src);MAP=null;
+  const n=$("#imp");if(n)n.classList.add("in");
+  if(ATLAS)loadLibs().then(drawImpact);
+}
+
 /* ---------- mapa de impacto con zoom ---------- */
 const istate={c:null,i:null,x:"",sel:null,z:null};
 let TOPO=null,LIBS=null,MAP=null;
@@ -569,32 +805,52 @@ function pctl(vals,sentido){
   for(const k of ks){const v=vals[k];const lo=sorted.findIndex(x=>x>=v);let hi=lo;while(hi+1<n&&sorted[hi+1]===v)hi++;let q=n>1?((lo+hi)/2)/(n-1)*100:50;if(sentido==="bajo")q=100-q;out[k]=q}
   return out;
 }
+const IMP_ZONA="__zonas";
+function combScore(c){
+  const parts=(c.exposicion||[]).map(e=>{const i=IND(e.indicador);if(!i)return null;return pctl(valuesAt(i,"P").out,e.sentido)}).filter(Boolean);
+  const score={};if(!parts.length)return score;
+  for(const k of Object.keys(ATLAS.prov_ccaa||{})){const xs=parts.map(p=>p[k]).filter(v=>v!=null);if(xs.length)score[k]=xs.reduce((a,b)=>a+b,0)/xs.length}
+  return score;
+}
+function avgScores(list){const acc={};list.forEach(s=>{for(const [k,v] of Object.entries(s))(acc[k]=acc[k]||[]).push(v)});const out={};for(const [k,v] of Object.entries(acc))out[k]=v.reduce((a,b)=>a+b,0)/v.length;return out}
+function toCCAA(score){const acc={};for(const [k,v] of Object.entries(score)){const c=k[0]==="C"?k:P2C(k);if(c)(acc[c]=acc[c]||[]).push(v)}const out={};for(const [k,v] of Object.entries(acc))out[k]=v.reduce((a,b)=>a+b,0)/v.length;return out}
+function balanceScore(list){const xs=list.filter(m=>m.estado!=="derogado"&&(m.exposicion||[]).length).map(combScore).filter(s=>Object.keys(s).length);return xs.length?pctl(avgScores(xs),"alto"):{}}
+function zonaData(c){
+  if(c.reparto){const ks=Object.keys(c.reparto);const sc=pctl(c.reparto,"alto");const score={},raw={};for(const k of ks){score[k]=ks.length>1?35+sc[k]*.65:100;raw[k]=c.reparto[k]}
+    return {lvl:"C",score,raw,ind:{nombre:"Dinero por territorio",unidad:"M€"},dec:1,titulo:"Dinero por territorio",lectura:"Millones de euros que la medida reparte a cada territorio.",periodo:"",zona:true}}
+  const score={};for(const z of c.zonas||[]){if(z[0]==="C"){for(const [pv,cc] of Object.entries(ATLAS.prov_ccaa||{}))if(cc===z)score[pv]=100}else score[z]=100}
+  return {lvl:"P",score,raw:null,ind:null,titulo:"Territorios afectados",lectura:"Territorios afectados"+(c.zonas_txt?": "+c.zonas_txt:"")+".",periodo:"",zona:true};
+}
 function impactData(c,iid){
   const ex=c.exposicion||[];
+  if(c.balance){const score=balanceScore(CMLIST());return {lvl:"P",score,raw:null,ind:null,titulo:"Dónde se notará más lo aprobado",lectura:`Cada provincia, de 0 a 100, según el promedio de los datos de impacto de las ${CMLIST().filter(m=>m.estado!=="derogado"&&(m.exposicion||[]).length).length} medidas con efecto medible. 100 es donde más se concentra el efecto.`,periodo:""}}
+  if(iid===IMP_ZONA)return zonaData(c);
   if(iid===IMP_COMB){
-    const lvl="P";const parts=ex.map(e=>{const i=IND(e.indicador);if(!i)return null;return pctl(valuesAt(i,lvl).out,e.sentido)}).filter(Boolean);
-    const score={};for(const k of Object.keys(ATLAS.prov_ccaa||{})){const xs=parts.map(p=>p[k]).filter(v=>v!=null);if(xs.length)score[k]=xs.reduce((a,b)=>a+b,0)/xs.length}
-    return {lvl,score,raw:null,ind:null,lectura:"Media de todos los datos de impacto de esta promesa, de 0 a 100.",periodo:""};
+    return {lvl:"P",score:combScore(c),raw:null,ind:null,lectura:"Media de todos los datos de impacto de esta "+(c.forma?"medida":"promesa")+", de 0 a 100.",periodo:""};
   }
   const e=ex.find(x=>x.indicador===iid)||{indicador:iid,sentido:"alto",lectura:""};const i=IND(iid);if(!i)return null;
   const lvl=levelOf(i);const {p,out}=valuesAt(i,lvl);
   return {lvl,score:pctl(out,e.sentido),raw:out,ind:i,lectura:e.lectura,periodo:p};
 }
-function impactTool(cid,mode){
+function impactTool(cid,mode,src){
   const embedded=mode==="embedded",home=mode==="home",full=!mode;
-  istate.c=cid||istate.c||(home?(COMP().find(c=>c.coincide&&(c.exposicion||[]).length>2)||COMP().find(c=>(c.exposicion||[]).length)).id:COMP().find(c=>(c.exposicion||[]).length)?.id);
-  const c=COMPBYID(istate.c);
+  src=src||(cid&&IMPITEM(cid)&&!COMPBYID(cid)?"cm":"comp");istate.src=src;
+  if(cid)istate.c=cid;
+  if(!istate.c||!IMPITEM(istate.c)||(src==="cm")!==(!COMPBYID(istate.c)))istate.c=src==="cm"?"__balance":(home?(COMP().find(c=>c.coincide&&(c.exposicion||[]).length>2)||COMP().find(c=>(c.exposicion||[]).length)).id:COMP().find(c=>(c.exposicion||[]).length)?.id);
+  const c=IMPITEM(istate.c);
   const opts=(c.exposicion||[]).filter(e=>IND(e.indicador));
-  if(!opts.some(e=>e.indicador===istate.i)&&istate.i!==IMP_COMB)istate.i=opts.length>1?IMP_COMB:opts[0]?.indicador;
-  if(istate.i===IMP_COMB&&opts.length<2)istate.i=opts[0]?.indicador;
+  const valid=c.balance?["__bal"]:[...((c.zonas||c.reparto)?[IMP_ZONA]:[]),...(opts.length>1?[IMP_COMB]:[]),...opts.map(e=>e.indicador)];
+  if(!valid.includes(istate.i))istate.i=valid[0];
   const allInd=ATLAS?ATLAS.indicadores.filter(i=>i.nivel!=="nacional"):[];
-  const selC=`<div class="fld"><label for="imp-c">Promesa</label><select id="imp-c">${["PP","Vox"].map(pt=>`<optgroup label="${pt}">${COMP().filter(x=>x.partido===pt&&(x.exposicion||[]).length).map(x=>`<option value="${esc(x.id)}" ${x.id===istate.c?"selected":""}>${esc(x.titulo)}</option>`).join("")}</optgroup>`).join("")}</select></div>`;
-  const selI=`<div class="fld"><label for="imp-i">Medido con</label><select id="imp-i">${opts.length>1?`<option value="${IMP_COMB}" ${istate.i===IMP_COMB?"selected":""}>Índice combinado</option>`:""}${opts.map(e=>`<option value="${esc(e.indicador)}" ${e.indicador===istate.i?"selected":""}>${esc(IND(e.indicador).nombre)}</option>`).join("")}</select></div>`;
-  return `<div class="imp ${home?"home":""} rv" id="imp" data-mode="${mode||"full"}">
+  const selC=src==="cm"?`<div class="fld"><label for="imp-c">Medida</label><select id="imp-c"><option value="__balance" ${c.balance?"selected":""}>Todo lo aprobado (balance)</option>${CM().consejos.slice().sort((a,b)=>b.fecha.localeCompare(a.fecha)).map(x=>`<optgroup label="${esc(fdate(x.fecha))}">${x.medidas.filter(hasMap).map(m=>`<option value="${esc(m.id)}" ${m.id===istate.c?"selected":""}>${esc(m.titulo)}</option>`).join("")}</optgroup>`).join("")}</select></div>`:`<div class="fld"><label for="imp-c">Promesa</label><select id="imp-c">${["PP","Vox"].map(pt=>`<optgroup label="${pt}">${COMP().filter(x=>x.partido===pt&&(x.exposicion||[]).length).map(x=>`<option value="${esc(x.id)}" ${x.id===istate.c?"selected":""}>${esc(x.titulo)}</option>`).join("")}</optgroup>`).join("")}</select></div>`;
+  const lab=v=>v===IMP_ZONA?(c.reparto?"Dinero por territorio":"Territorios afectados"):v===IMP_COMB?"Índice combinado":IND(v).nombre;
+  const selI=c.balance?"":`<div class="fld"><label for="imp-i">Medido con</label><select id="imp-i">${valid.map(v=>`<option value="${esc(v)}" ${v===istate.i?"selected":""}>${esc(lab(v))}</option>`).join("")}</select></div>`;
+  return `<div class="imp ${home?"home":""} rv" id="imp" data-mode="${mode||"full"}" data-src="${src}">
    <aside>
     ${embedded?"":selC}${selI}
     ${home?"":`<div class="box" id="imp-info"></div>`}
-    ${full?`<div class="box"><p class="lbl3">Recomendaciones clave</p><ul class="bul">${(c.recomendaciones||[]).map(r=>`<li>${esn(r)}</li>`).join("")}</ul><p style="font-size:14px;margin-top:4px"><a href="#/compromiso/${esc(c.id)}">Ficha de la promesa →</a></p></div>`:""}
+    ${full&&src==="cm"?(c.balance?`<div class="box"><p class="lbl3">Cómo se calcula</p><p>Cruza cada medida con los datos del atlas que miden a quién afecta: alquiler, renta, pobreza, paro, natalidad, energía… Las medidas sin dato territorial no entran.</p></div>`:`<div class="box"><p class="lbl3">${esc(c.forma)} · ${esc(fdate(c.fecha))}</p><p style="font-family:var(--f-mono);font-size:26px;line-height:1.1">${esc(c.cifra)}</p><p>${esc(c.cifra_txt||"")}</p><p><span class="st st-cm-${esc(c.estado)}">${esc(CM_EST[c.estado]||c.estado)}</span></p><p class="lbl3">Qué vigilar</p><p>${esc(c.vigilar||"")}</p></div>`):""}
+    ${full&&src!=="cm"?`<div class="box"><p class="lbl3">Recomendaciones clave</p><ul class="bul">${(c.recomendaciones||[]).map(r=>`<li>${esn(r)}</li>`).join("")}</ul><p style="font-size:14px;margin-top:4px"><a href="#/compromiso/${esc(c.id)}">Ficha de la promesa →</a></p></div>`:""}
     ${embedded?`<p style="font-size:14px"><a href="#/impacto/${esc(c.id)}">Abrir con correlaciones →</a></p>`:""}
    </aside>
    <div style="display:grid;gap:14px;min-width:0">
@@ -670,7 +926,7 @@ function paintLabels(){
   const lab=MAP.gl.selectAll("text").data(fs).join("text").attr("class","lb").attr("font-size",fz).attr("stroke-width",fz/6)
     .attr("x",f=>MAP.path.centroid(f)[0]).attr("y",f=>MAP.path.centroid(f)[1]);
   lab.append("tspan").attr("x",f=>MAP.path.centroid(f)[0]).attr("dy","-.15em").text(f=>f.properties.name.replace(/\/.*$/,"").replace(/^(Illes|Islas) /,""));
-  lab.append("tspan").attr("class","v").attr("x",f=>MAP.path.centroid(f)[0]).attr("dy","1.15em").attr("font-size",fz*.9).text(f=>{const k=MAP.key("P"+f.id);const s=D.score[k];return s==null?"–":D.raw&&D.raw[k]!=null?nf(D.raw[k],MAP.dec)+(isPct(D.ind)?" %":""):Math.round(s)+"/100"});
+  lab.append("tspan").attr("class","v").attr("x",f=>MAP.path.centroid(f)[0]).attr("dy","1.15em").attr("font-size",fz*.9).text(f=>{const k=MAP.key("P"+f.id);const s=D.score[k];return s==null?"–":D.zona&&!D.raw?"Afectada":D.raw&&D.raw[k]!=null?nf(D.raw[k],MAP.dec)+(isPct(D.ind)?" %":""):Math.round(s)+"/100"});
 }
 function paintSel(){MAP.gp.selectAll("path").classed("sel",f=>"P"+f.id===istate.sel);document.querySelectorAll("#imp-zp li").forEach(li=>li.classList.toggle("sel",li.dataset.k===istate.sel))}
 function paintPanel(){
@@ -691,17 +947,17 @@ function paintPanel(){
 }
 function drawImpact(){
   const root=document.getElementById("imp");if(!root||!ATLAS||!TOPO)return;
-  const c=COMPBYID(istate.c);const D=impactData(c,istate.i);if(!D)return;
+  const c=IMPITEM(istate.c);if(!c)return;const D=impactData(c,istate.i);if(!D)return;
   const fresh=!(MAP&&MAP.el===document.getElementById("imp-map"));
   buildMap();
-  MAP.D=D;MAP.dec=D.ind?decs(D.ind):0;const unit=D.ind?(D.ind.unidad||""):"";
+  MAP.D=D;MAP.dec=D.dec!=null?D.dec:(D.ind&&D.ind.valores?decs(D.ind):0);const unit=D.ind?(D.ind.unidad||""):"";
   MAP.key=k=>D.lvl==="P"?k:P2C(k);
   const pname=k=>{const f=MAP.provs.find(f=>"P"+f.id===k);return f?f.properties.name:k};
   const name=k=>k[0]==="P"?pname(k):(MAP.CN.get(k)||k);
   MAP.lab=k=>{const kk=MAP.key(k);return `<b>${esc(pname(k))}</b>${D.lvl==="C"?` · ${esc(MAP.CN.get(kk)||"")}`:""}<br>Impacto: <b>${D.score[kk]==null?"sin dato":Math.round(D.score[kk])+" / 100"}</b>${D.raw&&D.raw[kk]!=null?`<br>${nf(D.raw[kk],MAP.dec)} ${esc(unit)}`:""}`};
-  $("#imp-t").textContent=D.ind?D.ind.nombre:"Índice combinado de impacto";
+  $("#imp-t").textContent=D.titulo||(D.ind?D.ind.nombre:"Índice combinado de impacto");
   $("#imp-n").textContent=D.periodo?fper(D.periodo):"";
-  const info=$("#imp-info");if(info)info.innerHTML=`<p class="lbl3">Cómo se lee</p><p>${esc(D.lectura)}</p>${D.ind?`<p style="font-family:var(--f-mono);font-size:11.5px;color:var(--faint)">${esc(D.ind.operacion||"")} · <a href="${esc(D.ind.url)}" target="_blank" rel="noopener" style="color:var(--faint)">datos</a></p>`:""}`;
+  const info=$("#imp-info");if(info)info.innerHTML=`<p class="lbl3">Cómo se lee</p><p>${esc(D.lectura)}</p>${D.ind&&D.ind.url?`<p style="font-family:var(--f-mono);font-size:11.5px;color:var(--faint)">${esc(D.ind.operacion||"")} · <a href="${esc(D.ind.url)}" target="_blank" rel="noopener" style="color:var(--faint)">datos</a></p>`:""}`;
   const R=ramp();const zero=getComputedStyle(document.documentElement).getPropertyValue("--zero");
   const col=q=>q==null?zero:R[Math.min(5,Math.floor(q/100*6))];
   const sel=MAP.gp.selectAll("path").attr("aria-label",f=>{const s=D.score[MAP.key("P"+f.id)];return `${f.properties.name}: impacto ${s==null?"sin dato":Math.round(s)}`});
@@ -709,10 +965,12 @@ function drawImpact(){
   if(fresh&&!reduce){sel.attr("fill",zero).transition().duration(700).delay(f=>{const c=MAP.path.centroid(f);return Math.max(0,c[0])*.7}).attr("fill",f=>col(D.score[MAP.key("P"+f.id)]))}
   else if(reduce)sel.attr("fill",f=>col(D.score[MAP.key("P"+f.id)]));
   else sel.transition().duration(550).attr("fill",f=>col(D.score[MAP.key("P"+f.id)]));
-  $("#imp-leg").innerHTML=`<span>Menos impacto</span>${R.map(c=>`<i style="background:${c}"></i>`).join("")}<span>Más impacto</span>`;
+  $("#imp-leg").innerHTML=D.zona&&!D.raw?`<i style="background:${R[5]}"></i><span>Territorio afectado</span>`:D.zona?`<span>Menos dinero</span>${R.slice(2).map(c=>`<i style="background:${c}"></i>`).join("")}<span>Más dinero</span>`:`<span>Menos impacto</span>${R.map(c=>`<i style="background:${c}"></i>`).join("")}<span>Más impacto</span>`;
   const ranked=Object.entries(D.score).filter(([k])=>k[0]===D.lvl&&(k[0]==="C"?MAP.CN.has(k):MAP.provs.some(f=>"P"+f.id===k))).sort((a,b)=>b[1]-a[1]);
   const li=([k,q])=>`<li data-z="${k}">${esc(name(k))}<span>${D.raw&&D.raw[k]!=null?nf(D.raw[k],MAP.dec)+" "+esc(unit):Math.round(q)+"/100"}</span></li>`;
-  $("#imp-tops").innerHTML=`<div><p class="lbl3">Donde más se notaría</p><ol>${ranked.slice(0,5).map(li).join("")}</ol></div><div><p class="lbl3">Donde menos</p><ol>${ranked.slice(-5).reverse().map(li).join("")}</ol></div>`;
+  if(D.zona&&!D.raw){const cs=[...new Set(ranked.map(([k])=>P2C(k)))].filter(Boolean);$("#imp-tops").innerHTML=`<div style="grid-column:1/-1"><p class="lbl3">Territorios afectados</p><p style="margin:6px 0 0">${esc(c.zonas_txt||cs.map(k=>MAP.CN.get(k)).join(", "))}</p></div>`}
+  else if(D.zona){$("#imp-tops").innerHTML=`<div style="grid-column:1/-1"><p class="lbl3">Reparto</p><ol>${ranked.map(li).join("")}</ol></div>`}
+  else $("#imp-tops").innerHTML=`<div><p class="lbl3">Donde más se ${istate.src==="cm"?"notará":"notaría"}</p><ol>${ranked.slice(0,5).map(li).join("")}</ol></div><div><p class="lbl3">Donde menos</p><ol>${ranked.slice(-5).reverse().map(li).join("")}</ol></div>`;
   $("#imp-tops").querySelectorAll("li").forEach(x=>x.onclick=()=>{const k=x.dataset.z;const cc=k[0]==="C"?k:P2C(k);if(k[0]==="P")istate.sel=k;zoomTo(cc);$("#imp-card").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"})});
   if(istate.z){paintPanel();if(!fresh)paintLabels()}
   drawCorr(D,name);
@@ -766,6 +1024,7 @@ function metodo(){
   return `<div class="page"><header><div class="eyebrow">Método</div><h1>Cómo evaluamos al Gobierno</h1></header>
    <section class="sec prose rv">
     <p><b>Promesas.</b> Las medidas económicas de los programas del PP (10 de noviembre de 2026) y de Vox (5 de noviembre). Cada una tiene un estado: prometida, anunciada, en trámite, aprobada (en el BOE), en vigor o descartada.</p>
+    <p><b>Consejo de Ministros.</b> Desde la convocatoria de las elecciones (6 de octubre de 2026) recogemos las medidas aprobadas con efecto directo en hogares, trabajadores, empresas o territorios, con su estado: aprobada, convalidada o derogada por el Congreso, o pendiente de convalidar. Cada una se cruza con los datos del atlas que miden a quién afecta.</p>
     <p><b>Punto de partida.</b> El último dato publicado antes de que gobierne el nuevo Ejecutivo. Todo cambio se mide contra esa foto.</p>
     <p><b>Datos.</b> Solo estadísticas oficiales y públicas: INE, Eurostat, Seguridad Social, SEPE, Ministerio de Vivienda, Sanidad, IMSERSO, Hacienda, Agencia Tributaria, Banco de España y AIReF.</p>
     <p><b>Mapa del impacto.</b> Cada dato se ordena de 0 a 100 entre provincias o comunidades según dónde se notaría más la promesa. El índice combinado es la media.</p>
@@ -803,14 +1062,17 @@ function render(keepScroll){
   const newPage=r!==lastRoute;lastRoute=r;
   if(newPage){istate.z=null;istate.sel=null}
   const main=$("#main");
-  main.innerHTML=(a==="portada"?cover():a==="compromisos"?compromisos():a==="compromiso"?compromiso(b):a==="impacto"?impacto(b):a==="datos"?datos():a==="metodo"?metodo():cover())+footer();
+  main.innerHTML=(a==="portada"?cover():a==="consejo"?cmPage():a==="compromisos"?compromisos():a==="compromiso"?compromiso(b):a==="impacto"?impacto(b):a==="datos"?datos():a==="metodo"?metodo():cover())+footer();
   MAP=null;
   document.querySelectorAll(".nav a").forEach(x=>x.setAttribute("aria-current",x.dataset.r===(a==="compromiso"?"compromisos":a)?"page":"false"));
   const c=a==="compromiso"&&COMP().find(x=>x.id===b);
-  document.title=(c?c.titulo+" · ":{compromisos:"Promesas · ",impacto:"Mapa del impacto · ",datos:"El país en datos · ",metodo:"Método · "}[a]||"")+"La Cuenta Pendiente";
+  document.title=(c?c.titulo+" · ":{consejo:"Consejo de Ministros · ",compromisos:"Promesas · ",impacto:"Mapa del impacto · ",datos:"El país en datos · ",metodo:"Método · "}[a]||"")+"La Cuenta Pendiente";
   if(newPage&&!REDUCE()){main.classList.remove("pg-in");void main.offsetWidth;main.classList.add("pg-in")}
   if(!keepScroll)window.scrollTo(0,0);
   reveal(!newPage);onScroll();
+  document.documentElement.style.setProperty("--barh",($(".bar").offsetHeight||58)+"px");
+  tmSetup();
+  if(document.querySelector("svg.tm-map")&&ATLAS)loadLibs().then(drawMinis).catch(()=>{});
   if(document.getElementById("imp")&&ATLAS)loadLibs().then(drawImpact).catch(()=>{const t=document.getElementById("imp-t");if(t)t.textContent="No se pudo cargar el mapa."});
 }
 function footer(){
@@ -819,18 +1081,21 @@ function footer(){
    <div><a href="#/metodo">Método</a></div></footer>`;
 }
 $("#main").addEventListener("click",e=>{
+  const op=e.target.closest("[data-open]");if(op){cmShow(op.dataset.open);return}
+  const mp=e.target.closest("[data-map]");if(mp){e.preventDefault();istate.c=mp.dataset.map;istate.i=null;impRedraw();const s=$("#cm-mapa");if(s)s.scrollIntoView({behavior:REDUCE()?"auto":"smooth",block:"start"});return}
+  const gt=e.target.closest("[data-goto]");if(gt){e.preventDefault();const s=$("#cm-mapa");if(s)s.scrollIntoView({behavior:REDUCE()?"auto":"smooth",block:"start"});return}
   const acc=e.target.closest("[data-acc]");if(acc){const card=acc.parentElement;const o=!card.classList.contains("open");card.classList.toggle("open",o);acc.setAttribute("aria-expanded",o);return}
   const f=e.target.closest("[data-f]");if(f){cstate[f.dataset.f]=f.dataset.v;if(location.hash.includes("?"))history.replaceState(null,"","#/compromisos");render(true);return}
   const fd=e.target.closest("[data-fd]");if(fd){dstate.area=fd.dataset.fd;render(true);return}
 });
 $("#main").addEventListener("change",e=>{
-  if(e.target.id==="imp-c"){istate.c=e.target.value;istate.i=null;if(route().startsWith("impacto"))history.replaceState(null,"","#/impacto/"+istate.c);lastRoute=route();render(true);return}
+  if(e.target.id==="imp-c"){istate.c=e.target.value;istate.i=null;if(route().startsWith("impacto"))history.replaceState(null,"","#/impacto/"+istate.c);lastRoute=route();impRedraw();return}
   if(e.target.id==="imp-i"){istate.i=e.target.value;drawImpact();return}
   if(e.target.id==="imp-x"){istate.x=e.target.value;drawImpact();return}
 });
 addEventListener("keydown",e=>{if(e.key==="Escape"&&istate.z&&MAP)zoomTo(null)});
 window.addEventListener("hashchange",()=>render(false));
-$("#theme").onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("lcp-theme",r.dataset.theme)}catch(e){};if(MAP)drawImpact()};
+$("#theme").onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark";try{localStorage.setItem("lcp-theme",r.dataset.theme)}catch(e){};if(MAP)drawImpact();if(TOPO)drawMinis()};
 try{const t=localStorage.getItem("lcp-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}
 if("IntersectionObserver" in window&&!REDUCE())document.documentElement.classList.add("motion");
 render(true);

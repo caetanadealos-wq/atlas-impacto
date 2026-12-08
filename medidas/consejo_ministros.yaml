@@ -1,0 +1,529 @@
+# Medidas aprobadas en el Consejo de Ministros desde la convocatoria de las elecciones (6 de octubre de 2026).
+# Solo las que tienen efecto directo en hogares, trabajadores, empresas o territorios.
+# estado: convalidado | derogado | pendiente | aprobado | en_tramite
+# exposicion: datos del atlas que indican dónde se notará más (sentido alto = más impacto donde el dato es más alto).
+# decreto: agrupa medidas que van en el mismo real decreto-ley.
+# reparto: dinero por territorio (millones de euros) cuando la medida lo fija; zonas: territorios afectados sin cifra.
+
+periodo:
+  desde: "2026-10-06"
+  convocatoria: "Real Decreto de disolución de las Cortes y convocatoria de elecciones, BOE del 6 de octubre de 2026"
+  fuente_convocatoria: https://orain.eus/es/politica/2026/10/06/el-boe-publica-el-decreto-convoca-las-elecciones-del-29n/
+  balance_convalidacion: "Desde el 5 de octubre la Diputación Permanente ha debatido 14 decretos-ley: convalidó 13 y rechazó uno, el de los alquileres indefinidos. Otros cuatro se votarán el 22 de diciembre."
+  fuente_balance: https://www.democrata.es/politica/congreso-y-senado/el-congreso-se-dispone-a-avalar-los-ultimos-decretos-del-gobierno-en-la-vispera-de-la-nueva-camara/
+
+consejos:
+- fecha: "2026-10-06"
+  titulo: El primer Consejo tras la convocatoria
+  nota: Un día después de anunciar las elecciones, el Gobierno vuelve a aprobar los decretos de vivienda que el Congreso había tumbado.
+  fuentes:
+  - https://www.lamoncloa.gob.es/consejodeministros/resumenes/Paginas/2026/061026-rueda-prensa-ministros.aspx
+  - https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2026/20261006-referencia-rueda-de-prensa-ministros.aspx
+  medidas:
+  - id: cm-1006-vivienda
+    titulo: Decreto de vivienda
+    forma: Real Decreto-ley
+    tema: vivienda
+    cifra: "10.000 M€"
+    cifra_txt: línea ICO de préstamos sin interés de hasta 50.000 euros para la primera vivienda
+    que: Deducción en el IRPF por el alquiler, prórroga de hasta dos años para inquilinos al corriente de pago, límite a las subidas, escudo antidesahucios hasta 2030 y freno a la compra de viviendas por fondos.
+    quien: Inquilinos, compradores de primera vivienda y pequeños propietarios
+    estado: convalidado
+    estado_fecha: "2026-11-12"
+    estado_fuente: https://www.articulo14.es/economia/diputacion-permanente-congreso-valida-decreto-vivienda-20261112.html
+    vigilar: Si el precio del alquiler frena en las provincias donde más sube y si la línea ICO llega a jóvenes con rentas bajas.
+    exposicion:
+    - {indicador: hogares_alquiler, sentido: alto, lectura: Más hogares de alquiler, más inquilinos protegidos por la prórroga y la deducción.}
+    - {indicador: alquiler, sentido: alto, lectura: Donde más sube el alquiler, más pesa el límite a las subidas.}
+    - {indicador: jovenes_pct, sentido: alto, lectura: La línea ICO para la primera vivienda se dirige sobre todo a jóvenes.}
+  - id: cm-1006-indefinidos
+    titulo: Prórroga automática de los alquileres
+    forma: Real Decreto-ley
+    tema: vivienda
+    cifra: "2 años"
+    cifra_txt: de prórroga automática al acabar el contrato, salvo excepciones
+    que: Los contratos de alquiler se renovarían solos al vencer. El Gobierno reconoció que no tenía mayoría para convalidarlo.
+    quien: Inquilinos y propietarios
+    estado: derogado
+    estado_fecha: "2026-11-12"
+    estado_fuente: https://www.articulo14.es/economia/diputacion-permanente-congreso-valida-decreto-vivienda-20261112.html
+    vigilar: Sin efecto. La Diputación Permanente lo rechazó.
+    exposicion:
+    - {indicador: hogares_alquiler, sentido: alto, lectura: Habría afectado más donde más hogares viven de alquiler.}
+  - id: cm-1006-seguro-agrario
+    titulo: Más dinero para el seguro agrario
+    forma: Acuerdo
+    tema: campo
+    cifra: "57,6 M€"
+    cifra_txt: más para subvencionar el seguro agrario en 2026, hasta 372,6 millones (+18,2 %)
+    que: Incluye ayudas extra para las explotaciones dañadas por las borrascas de enero y febrero.
+    quien: Agricultores y ganaderos asegurados
+    estado: aprobado
+    vigilar: Que las ayudas por las borrascas lleguen antes de la próxima campaña.
+    zonas: [C01, C11]
+    zonas_txt: Andalucía y Extremadura, por las borrascas
+
+- fecha: "2026-10-13"
+  titulo: Ceuta, jóvenes y la red eléctrica
+  fuentes:
+  - https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2026/20261013-referencia-rueda-de-prensa-ministros.aspx
+  medidas:
+  - id: cm-1013-ceuta
+    titulo: Apoyo financiero a Ceuta
+    forma: Real Decreto-ley
+    tema: territorios
+    cifra: "45,3 M€"
+    cifra_txt: para los servicios esenciales de la ciudad
+    que: 40,6 millones para gasto corriente y 4,6 para inversión, en plena crisis migratoria.
+    quien: Ciudad Autónoma de Ceuta
+    estado: convalidado
+    vigilar: Si el dinero cubre el gasto extra de la crisis migratoria o hace falta otro decreto.
+    reparto: {C18: 45.3}
+  - id: cm-1013-autoconsumo
+    titulo: Comunidades energéticas y autoconsumo, en camino
+    forma: Acuerdo de tramitación urgente
+    tema: energia
+    cifra: "3"
+    cifra_txt: "reales decretos en tramitación urgente: conexión a la red, comunidades energéticas y autoconsumo"
+    que: El Gobierno acelera tres normas que regularán las comunidades de energía de vecinos y empresas y el autoconsumo con almacenamiento.
+    quien: Consumidores, comunidades de vecinos y pymes
+    estado: en_tramite
+    vigilar: Cuántas comunidades energéticas se crean y si baja el peso de la factura en los hogares.
+    exposicion:
+    - {indicador: peso_energia, sentido: alto, lectura: Donde la luz y el gas pesan más en el gasto, más ayuda el autoconsumo.}
+  - id: cm-1013-juventud
+    titulo: II Plan de Acción de Juventud
+    forma: Acuerdo
+    tema: empleo
+    cifra: "2025-2028"
+    cifra_txt: periodo del plan
+    que: Medidas de empleo, vivienda y protección para jóvenes y menores.
+    quien: Jóvenes
+    estado: aprobado
+    vigilar: Si baja el paro de los menores de 25 donde está más alto.
+    exposicion:
+    - {indicador: paro_juvenil, sentido: alto, lectura: Más paro juvenil, más margen para el plan.}
+    - {indicador: jovenes_pct, sentido: alto, lectura: Más jóvenes sobre la población.}
+  - id: cm-1013-contratacion
+    titulo: Contratar parados para reconstruir tras las borrascas
+    forma: Acuerdo de tramitación urgente
+    tema: empleo
+    cifra: "2"
+    cifra_txt: comunidades con ayudas a ayuntamientos que contraten a parados
+    que: Tramitación urgente de un real decreto para que el SEPE pague a los ayuntamientos la contratación de parados en las obras de reparación.
+    quien: Personas en paro y ayuntamientos
+    estado: en_tramite
+    vigilar: Cuántos contratos se firman y si bajan las cifras de paro en esas provincias.
+    zonas: [C01, C11]
+    zonas_txt: Andalucía y Extremadura
+    exposicion:
+    - {indicador: paro, sentido: alto, lectura: Más paro, más personas que pueden acogerse.}
+
+- fecha: "2026-10-20"
+  titulo: Más protección de la Seguridad Social
+  fuentes:
+  - https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2026/20261020-referencia-rueda-de-prensa-ministros-aspx.aspx
+  - https://www.democrata.es/actualidad/consejo-ministros-20-octubre-2026/
+  medidas:
+  - id: cm-1020-seguridad-social
+    titulo: Mejora de la acción protectora de la Seguridad Social
+    forma: Real Decreto-ley
+    tema: familias
+    cifra: "300 €"
+    cifra_txt: al mes de anticipo de pensión de alimentos impagada (antes 100)
+    que: Baja por menopausia y para víctimas de violencia de género, pensión de viudedad sin registro para parejas con hijos y cuidado de menores con cáncer más allá de los 26 años.
+    quien: Familias monoparentales, víctimas de violencia de género y parejas de hecho
+    estado: convalidado
+    vigilar: Cuántas familias cobran el anticipo y si baja la pobreza en hogares con un solo adulto.
+    exposicion:
+    - {indicador: pobreza, sentido: alto, lectura: Más riesgo de pobreza, más familias que dependen de estas prestaciones.}
+    - {indicador: fin_de_mes, sentido: alto, lectura: Más hogares que no llegan a fin de mes.}
+  - id: cm-1020-tensionadas
+    titulo: Ayudas a zonas con el alquiler tensionado
+    forma: Real Decreto
+    tema: vivienda
+    cifra: "180 M€"
+    cifra_txt: para 317 municipios de cinco comunidades
+    que: Para alquiler asequible, compra de viviendas y suelo, urbanización y seguros de impago.
+    quien: Comunidades con zonas declaradas tensionadas
+    estado: aprobado
+    vigilar: Si los 317 municipios frenan la subida del alquiler frente al resto.
+    reparto: {C09: 119.4, C16: 31.0, C15: 13.3, C12: 10.2, C03: 5.9}
+    exposicion:
+    - {indicador: alquiler, sentido: alto, lectura: Donde más sube el alquiler.}
+  - id: cm-1020-universitaria
+    titulo: Vivienda para universitarios
+    forma: Real Decreto
+    tema: vivienda
+    cifra: "45 M€"
+    cifra_txt: para unas 2.000 plazas de alojamiento
+    que: Residencias para estudiantes y personal universitario en una primera fase.
+    quien: Estudiantes y personal de universidades
+    estado: aprobado
+    vigilar: Cuántas plazas están listas para el curso 2027-2028.
+    zonas: [C08, C01, C13, C09, C07, C10]
+    zonas_txt: Castilla-La Mancha, Andalucía, Madrid, Cataluña, Castilla y León y Comunitat Valenciana
+  - id: cm-1020-incendios
+    titulo: Ayudas al campo por los incendios de 2026
+    forma: Real Decreto
+    tema: campo
+    cifra: "9 M€"
+    cifra_txt: en ayudas directas, hasta 3.500 euros por hectárea de frutales
+    que: Subvención del seguro agrario de hasta el 70 % de la prima.
+    quien: Agricultores y ganaderos asegurados
+    estado: aprobado
+    vigilar: Plazo de pago de las ayudas.
+
+- fecha: "2026-10-27"
+  titulo: La DANA "Adam" y las pensiones
+  fuentes:
+  - https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2026/20261027-referencia-rueda-de-prensa-ministros.aspx
+  medidas:
+  - id: cm-1027-zona-catastrofica
+    titulo: Zona afectada gravemente por la DANA "Adam"
+    forma: Acuerdo
+    tema: emergencias
+    cifra: "45"
+    cifra_txt: territorios de nueve comunidades declarados zona de emergencia
+    que: Abre la puerta a ayudas a familias, empresas y ayuntamientos. La DANA dejó siete muertos.
+    quien: Vecinos, empresas y ayuntamientos afectados
+    estado: aprobado
+    vigilar: Tiempo que tardan en llegar las ayudas.
+  - id: cm-1027-pacto-toledo
+    titulo: Transferencia a la Seguridad Social
+    forma: Acuerdo
+    tema: pensiones
+    cifra: "2.090 M€"
+    cifra_txt: para cumplir las recomendaciones del Pacto de Toledo
+    que: Hacienda transfiere el dinero al Ministerio de Inclusión y Seguridad Social.
+    quien: Pensionistas
+    estado: aprobado
+    vigilar: Cuánto crece el déficit de la Seguridad Social.
+    exposicion:
+    - {indicador: mayores_pct, sentido: alto, lectura: Más mayores de 65, más peso de las pensiones.}
+  - id: cm-1027-transporte-islas
+    titulo: Transporte en Canarias, Baleares, Ceuta y Melilla
+    forma: Acuerdo
+    tema: transporte
+    cifra: "120 M€"
+    cifra_txt: del Fondo de Contingencia para subvenciones al transporte
+    que: Cubre las ayudas al transporte en los territorios no peninsulares.
+    quien: Residentes en las islas, Ceuta y Melilla
+    estado: aprobado
+    vigilar: Si se mantiene el descuento de residente en 2027.
+    zonas: [C05, C04, C18, C19]
+    zonas_txt: Canarias, Illes Balears, Ceuta y Melilla
+
+- fecha: "2026-11-03"
+  titulo: Urda, gafas para niños y Granada
+  fuentes:
+  - https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2026/20261103-referencia-rueda-de-prensa-ministros.aspx
+  medidas:
+  - id: cm-1103-urda
+    titulo: Ayudas a las víctimas del accidente de Urda
+    forma: Real Decreto-ley
+    tema: emergencias
+    cifra: "30 M€"
+    cifra_txt: 15 millones de ayudas urgentes y 15 de anticipos de seguros
+    que: También limita el precio del transporte alternativo mientras está cortada la alta velocidad Madrid-Andalucía.
+    quien: Víctimas y familias
+    estado: convalidado
+    vigilar: Cuándo se reabre la línea Madrid-Andalucía.
+    zonas: [P45]
+    zonas_txt: Toledo
+  - id: cm-1103-plan-veo
+    titulo: Plan Veo, gafas para menores
+    forma: Real Decreto
+    tema: familias
+    cifra: "100 €"
+    cifra_txt: por menor de hasta 16 años; 71,2 millones en 2026
+    que: Ayuda para gafas y lentillas de niños y adolescentes.
+    quien: Menores de 16 años
+    estado: aprobado
+    vigilar: Cuántas familias la piden donde la renta es más baja.
+    exposicion:
+    - {indicador: renta_hogar, sentido: bajo, lectura: Menos renta por hogar, más peso tienen 100 euros.}
+    - {indicador: natalidad, sentido: alto, lectura: Más niños por adulto.}
+  - id: cm-1103-granada
+    titulo: Peritajes por los terremotos de Granada
+    forma: Acuerdo
+    tema: emergencias
+    cifra: "72.000"
+    cifra_txt: reclamaciones al Consorcio de Compensación de Seguros
+    que: 4,1 millones para tasar los daños, sobre todo en viviendas.
+    quien: Propietarios y comunidades de vecinos
+    estado: aprobado
+    vigilar: Tiempo de pago de las indemnizaciones.
+    zonas: [P18]
+    zonas_txt: Granada
+  - id: cm-1103-formacion
+    titulo: Formación para el empleo
+    forma: Acuerdo
+    tema: empleo
+    cifra: "111,7 M€"
+    cifra_txt: más para la formación de trabajadores en las empresas
+    que: Suplemento de crédito al Servicio Público de Empleo Estatal.
+    quien: Trabajadores en activo
+    estado: aprobado
+    vigilar: Si llega a las provincias con más paro.
+    exposicion:
+    - {indicador: paro, sentido: alto, lectura: Más paro, más necesidad de formación.}
+
+- fecha: "2026-11-10"
+  titulo: Familias vulnerables y la DANA
+  fuentes:
+  - https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2026/20261110-referencia-rueda-de-prensa-ministros.aspx
+  medidas:
+  - id: cm-1110-familias
+    titulo: Ayudas a familias vulnerables y monoparentales
+    forma: Real Decreto-ley
+    tema: familias
+    cifra: "820 M€"
+    cifra_txt: al año para más de 760.000 familias, unos tres millones de personas
+    que: Crea un título oficial de familia monoparental válido en toda España.
+    quien: Familias monoparentales y vulnerables
+    estado: convalidado
+    vigilar: Si baja el riesgo de pobreza infantil donde es más alto.
+    exposicion:
+    - {indicador: pobreza, sentido: alto, lectura: Más riesgo de pobreza o exclusión.}
+    - {indicador: fin_de_mes, sentido: alto, lectura: Más hogares que no llegan a fin de mes.}
+    - {indicador: renta_hogar, sentido: bajo, lectura: Menos renta por hogar.}
+  - id: cm-1110-dana
+    titulo: Medidas urgentes por la DANA "Adam"
+    forma: Real Decreto-ley
+    tema: emergencias
+    cifra: "182,2 M€"
+    cifra_txt: con 5.000 euros por autónomo y 10.000 por pyme afectada
+    que: Ayudas directas a negocios, agricultores asegurados y ayuntamientos.
+    quien: Autónomos, pymes, agricultores y vecinos afectados
+    estado: convalidado
+    vigilar: Cuántas ayudas se han pagado a los tres meses.
+    zonas: [P46, P03, P07]
+    zonas_txt: Sur de Valencia, norte de Alicante e Illes Balears, entre otras zonas
+  - id: cm-1110-agua
+    titulo: Desaladoras y obras de agua
+    forma: Acuerdo
+    tema: agua
+    cifra: "1.263 M€"
+    cifra_txt: en ampliaciones de capital de Acuamed, más 206 millones de subvenciones
+    que: Desaladoras y obras hidráulicas en el Mediterráneo y Canarias.
+    quien: Vecinos y regantes de zonas con escasez de agua
+    estado: aprobado
+    vigilar: Plazos de las desaladoras y precio del agua.
+    zonas: [P38, P17, P08, P03, P30]
+    zonas_txt: Tenerife, Girona, Barcelona, Torrevieja y Águilas
+
+- fecha: "2026-11-17"
+  titulo: El salario mínimo de 2027
+  fuentes:
+  - https://www.democrata.es/actualidad/consejo-ministros-17-noviembre-2026/
+  medidas:
+  - id: cm-1117-smi
+    titulo: Salario mínimo de 2027
+    forma: Real Decreto
+    tema: empleo
+    cifra: "1.286 €"
+    cifra_txt: al mes en 14 pagas (18.004 al año), un 5,3 % más
+    que: Desde el 1 de enero. 10,06 euros la hora para empleadas de hogar.
+    quien: Trabajadores con el sueldo más bajo
+    estado: aprobado
+    vigilar: Si sube el empleo o el paro en las provincias con sueldos más bajos.
+    exposicion:
+    - {indicador: renta_hogar, sentido: bajo, lectura: Menos renta, más trabajadores cerca del salario mínimo.}
+    - {indicador: pib_pc, sentido: bajo, lectura: Menos PIB por habitante, más pesa la subida en los costes de las empresas.}
+    - {indicador: paro, sentido: alto, lectura: Más paro, más riesgo de que la subida frene contrataciones.}
+  - id: cm-1117-irpf-smi
+    decreto: rdl-1117-financiacion
+    titulo: Sin IRPF para quien cobra el salario mínimo
+    forma: Real Decreto-ley
+    tema: impuestos
+    cifra: "2,7 M"
+    cifra_txt: de contribuyentes beneficiados, según el Gobierno
+    que: Deducción decreciente hasta 23.172 euros de renta.
+    quien: Asalariados con sueldos bajos
+    estado: convalidado
+    vigilar: Recaudación del IRPF en 2027.
+    exposicion:
+    - {indicador: renta_hogar, sentido: bajo, lectura: Menos renta, más contribuyentes con la deducción.}
+  - id: cm-1117-financiacion
+    decreto: rdl-1117-financiacion
+    titulo: Entregas a cuenta a comunidades y ayuntamientos
+    forma: Real Decreto-ley
+    tema: territorios
+    cifra: "170.529 M€"
+    cifra_txt: para las comunidades en 2027, un 8,1 % más; 31.826 para los ayuntamientos
+    que: Con la liquidación de 2025, las comunidades recibirán 185.593 millones.
+    quien: Comunidades autónomas y ayuntamientos
+    estado: convalidado
+    vigilar: Si las comunidades lo usan para sanidad y educación o para bajar deuda.
+  - id: cm-1117-funcionarios
+    titulo: Subida del sueldo de los empleados públicos
+    forma: Real Decreto-ley
+    tema: empleo
+    cifra: "4,5 %"
+    cifra_txt: en 2027 para unos 546.000 empleados del Estado
+    que: Más un 0,5 % según la inflación definitiva.
+    quien: Empleados públicos
+    estado: convalidado
+    vigilar: Coste para el presupuesto prorrogado.
+  - id: cm-1117-transparencia
+    titulo: Transparencia salarial
+    forma: Real Decreto-ley
+    tema: empleo
+    cifra: "6 meses"
+    cifra_txt: máximo del periodo de prueba
+    que: Las ofertas de empleo deberán decir el sueldo y no se podrá preguntar por el salario anterior.
+    quien: Trabajadores y personas que buscan empleo
+    estado: convalidado
+    vigilar: Si se reduce la brecha salarial entre hombres y mujeres.
+    exposicion:
+    - {indicador: paro_juvenil, sentido: alto, lectura: Más jóvenes buscando su primer empleo.}
+  - id: cm-1117-telecos
+    titulo: Internet de 100 megas como servicio universal
+    forma: Real Decreto
+    tema: digital
+    cifra: "100 Mbps"
+    cifra_txt: velocidad mínima garantizada (antes 10)
+    que: Tarifa asequible o un 25 % de descuento para hogares con ingreso mínimo vital.
+    quien: Hogares sin buena conexión y familias con ingreso mínimo vital
+    estado: aprobado
+    vigilar: Cuántos hogares piden la tarifa social.
+    exposicion:
+    - {indicador: pobreza, sentido: alto, lectura: Más hogares que pueden pedir la tarifa social.}
+
+- fecha: "2026-11-20"
+  titulo: El precio del CO2 en casas y coches
+  fuentes:
+  - https://www.democrata.es/actualidad/consejo-ministros-20-noviembre-2026/
+  medidas:
+  - id: cm-1120-ets2
+    titulo: Mercado de CO2 para calefacción y carburantes
+    forma: Real Decreto-ley
+    tema: energia
+    cifra: "6.800 M€"
+    cifra_txt: del Fondo Social para el Clima a los que podría optar España hasta 2032
+    que: Desde 2028 los proveedores de combustibles pagarán por el CO2 de edificios y transporte por carretera.
+    quien: Hogares y transportistas, a través del precio del combustible
+    estado: convalidado
+    vigilar: Cuánto sube la factura de calefacción y carburantes y a quién llega el Fondo Social.
+    exposicion:
+    - {indicador: peso_energia, sentido: alto, lectura: Donde la energía pesa más en el gasto.}
+    - {indicador: renta_hogar, sentido: bajo, lectura: Menos renta, menos margen para pagar más.}
+
+- fecha: "2026-11-24"
+  titulo: El último Consejo antes de votar
+  nota: Cinco días antes de las elecciones. Los cuatro decretos-ley se votan el 22 de diciembre; si no se convalidan, decaen.
+  fuentes:
+  - https://www.eldiario.es/economia/ultimo-consejo-ministros-elecciones-da-luz-verde-gran-paquete-permisos-ayudas-impuesto-banca_1_13688755.html
+  - https://bilbaohiria.com/actualidad/consejo-ministros-10-medidas-aprobadas-24-noviembre/
+  - https://www.que.es/2026/12/07/impuesto-banca-convalidacion-congreso/
+  medidas:
+  - id: cm-1124-permisos
+    titulo: Permisos de nacimiento y duelo
+    forma: Real Decreto-ley
+    tema: familias
+    cifra: "20 semanas"
+    cifra_txt: de permiso por nacimiento para cada progenitor (34 en familias monoparentales)
+    que: Diez días por la muerte de un familiar cercano y un día para acompañar a quien recibe la eutanasia.
+    quien: Trabajadores que tienen hijos o pierden a un familiar
+    estado: pendiente
+    estado_fecha: "2026-12-22"
+    vigilar: Si se convalida el 22 de diciembre y si cambia la natalidad.
+    exposicion:
+    - {indicador: natalidad, sentido: alto, lectura: Más nacimientos por adulto, más permisos.}
+    - {indicador: jovenes_pct, sentido: alto, lectura: Más población en edad de tener hijos.}
+  - id: cm-1124-banca
+    decreto: rdl-1124-banca
+    titulo: Prórroga del impuesto a la banca
+    forma: Real Decreto-ley
+    tema: impuestos
+    cifra: "1.400 M€"
+    cifra_txt: previstos en 2027, para vivienda asequible
+    que: El reparto entre comunidades se liga a acuerdos de vivienda, no al PIB.
+    quien: Bancos; comunidades que firmen acuerdos de vivienda
+    estado: pendiente
+    estado_fecha: "2026-12-22"
+    vigilar: Si se convalida y qué comunidades firman los acuerdos.
+    exposicion:
+    - {indicador: hogares_alquiler, sentido: alto, lectura: Más hogares de alquiler, más necesidad de vivienda asequible.}
+  - id: cm-1124-autonomos
+    decreto: rdl-1124-banca
+    titulo: Rebaja fiscal a los autónomos
+    forma: Real Decreto-ley
+    tema: impuestos
+    cifra: "465 M€"
+    cifra_txt: de rebaja; IVA anual para quien factura menos de 85.000 euros
+    que: Los gastos de difícil justificación pasan del 5 % al 10 % y Verifactu se retrasa a octubre de 2028.
+    quien: Autónomos
+    estado: pendiente
+    estado_fecha: "2026-12-22"
+    vigilar: Si se convalida junto al impuesto a la banca.
+    exposicion:
+    - {indicador: autonomos_pc, sentido: alto, lectura: Más empresas sin asalariados por adulto.}
+  - id: cm-1124-transporte
+    titulo: Ayudas al transporte público en 2027
+    forma: Real Decreto-ley
+    tema: transporte
+    cifra: "60 €"
+    cifra_txt: al mes el abono único (30 para jóvenes); 1.213 millones en total
+    que: Vale en Cercanías, Rodalies, algunos Avant y autobuses estatales.
+    quien: Usuarios del transporte público
+    estado: pendiente
+    estado_fecha: "2026-12-22"
+    vigilar: Viajeros en Cercanías y autobús en 2027.
+    exposicion:
+    - {indicador: jovenes_pct, sentido: alto, lectura: Más jóvenes, más abonos a 30 euros.}
+  - id: cm-1124-credito
+    titulo: Tope al interés del crédito al consumo
+    forma: Real Decreto-ley
+    tema: consumo
+    cifra: "22 %"
+    cifra_txt: TAE máxima de los préstamos al consumo
+    que: Si la deuda se vende a otra empresa, el deudor mantiene sus derechos.
+    quien: Hogares con préstamos al consumo
+    estado: pendiente
+    estado_fecha: "2026-12-22"
+    vigilar: Si se convalida y si baja el crédito a hogares con menos renta.
+    exposicion:
+    - {indicador: fin_de_mes, sentido: alto, lectura: Más hogares con dificultades, más uso del crédito rápido.}
+    - {indicador: pobreza, sentido: alto, lectura: Más riesgo de pobreza.}
+
+- fecha: "2026-12-01"
+  titulo: El primer Consejo en funciones
+  nota: Tras las elecciones, el Gobierno está en funciones y se limita a la gestión ordinaria y a las emergencias.
+  fuentes:
+  - https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2026/20261201-referencia-rueda-de-prensa-ministros.aspx
+  medidas:
+  - id: cm-1201-desastres
+    titulo: Subvenciones por desastres en 14 comunidades
+    forma: Acuerdo
+    tema: emergencias
+    cifra: "226,4 M€"
+    cifra_txt: en total para reparar daños en ayuntamientos y diputaciones
+    que: 24,4 millones nuevos comprometidos entre 2027 y 2031.
+    quien: Ayuntamientos y diputaciones
+    estado: aprobado
+    vigilar: Plazo de las obras.
+    zonas: [C01, C02, C05, C08, C07, C09, C15, C13, C10, C11, C12, C04, C17, C14]
+    zonas_txt: Andalucía, Aragón, Canarias, Castilla-La Mancha, Castilla y León, Cataluña, Navarra, Madrid, Comunitat Valenciana, Extremadura, Galicia, Illes Balears, La Rioja y Murcia
+  - id: cm-1201-canarias
+    titulo: Carreteras de Canarias
+    forma: Acuerdo
+    tema: transporte
+    cifra: "1.448 M€"
+    cifra_txt: del convenio de carreteras, con 218,6 millones en 2027
+    que: Reajuste de los pagos del convenio con el Gobierno canario.
+    quien: Gobierno de Canarias
+    estado: aprobado
+    vigilar: Obras ejecutadas en 2027.
+    reparto: {C05: 218.6}
+  - id: cm-1201-salud
+    titulo: Investigación en salud
+    forma: Acuerdo
+    tema: sanidad
+    cifra: "156,8 M€"
+    cifra_txt: para la Acción Estratégica en Salud de 2027
+    que: Ayudas a proyectos de investigación del Instituto de Salud Carlos III.
+    quien: Investigadores y hospitales
+    estado: aprobado
+    vigilar: Resolución de la convocatoria.

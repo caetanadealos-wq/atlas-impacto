@@ -679,3 +679,38 @@
   automatico: no
   medidas: [pp-09]
   pregunta: ¿Mejora la reserva y la seguridad del agua con el Pacto Nacional del Agua?
+
+- id: hogares_alquiler
+  nombre: Hogares que viven de alquiler a precio de mercado
+  area: vivienda
+  unidad: "% de los hogares"
+  frecuencia: anual
+  nivel: ccaa
+  mejor: neutro
+  fuente: ine
+  operacion: Encuesta de Condiciones de Vida (ECV)
+  tabla: 76845
+  filtro: '^.+\. Alquiler a precio de mercado\. Hogar\.\s*$'
+  ultimos: 8
+  automatico: si
+  tipo: exposicion
+  medidas: []
+  pregunta: ¿Dónde hay más hogares que pagan un alquiler?
+
+- id: fin_de_mes
+  nombre: Hogares que llegan a fin de mes con dificultad o mucha dificultad
+  area: hogares
+  unidad: "% de los hogares"
+  frecuencia: anual
+  nivel: ccaa
+  mejor: bajo
+  fuente: ine
+  operacion: Encuesta de Condiciones de Vida (ECV)
+  tabla: 9993
+  filtro: '^.+\. Con (?:mucha )?dificultad\. Hogar\.\s*$'
+  agregar: suma
+  ultimos: 8
+  automatico: si
+  tipo: exposicion
+  medidas: []
+  pregunta: ¿Dónde les cuesta más a las familias llegar a fin de mes?

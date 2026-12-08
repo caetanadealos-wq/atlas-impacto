@@ -205,6 +205,9 @@ def construir(indicadores, compromisos, config):
              "indicadores": bloques, "pendientes": pendientes, "compromisos": compromisos,
              "prov_ccaa": {"P" + k: "C" + v["ccaa"] for k, v in json.load(open(CAT / "territorios.json", encoding="utf-8"))["provincias"].items()},
              "fuentes": {f["id"]: {"nombre": f["nombre"], "web": f.get("web") or f.get("datos_abiertos")} for f in fuentes}}
+    cm = RAIZ / "medidas" / "consejo_ministros.yaml"
+    if cm.exists():
+        atlas["consejo"] = yaml.safe_load(open(cm, encoding="utf-8"))
     DOCS.mkdir(parents=True, exist_ok=True)
     json.dump(atlas, open(DOCS / "atlas.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     return atlas
