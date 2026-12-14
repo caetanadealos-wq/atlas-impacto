@@ -125,6 +125,139 @@ def bajar_eurostat(ind):
     return valores, url
 
 
+MESES_ES = {m: i + 1 for i, m in enumerate(["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+                                             "septiembre", "octubre", "noviembre", "diciembre"])}
+
+
+def num_es(v):
+    v = (v or "").strip().replace("\xa0", "")
+    if not v or v in ("-", ".", ".."):
+        return None
+    if v.startswith("<"):  # SEPE oculta valores pequeños ("<5"): cuenta la mitad
+        return 2.0
+    if "," in v and "." in v:
+        v = v.replace(".", "").replace(",", ".")
+    elif "," in v:
+        v = v.replace(",", ".")
+    try:
+        return float(v)
+    except ValueError:
+        return None
+
+
+def periodo_csv(v, fmt):
+    v = v.strip()
+    if fmt in ("yyyymm", "yyyymmdd"):
+        return f"{v[:4]}-{v[4:6]}"
+    if fmt == "mes_es":
+        m, y = v.split()
+        return f"{y}-{MESES_ES[norm(m)]:02d}"
+    if fmt == "curso":
+        return v[:4]
+    if fmt == "anyo":
+        return v[:4]
+    return v
+
+
+CSV_CACHE = {}
+
+
+def bajar_csv(ind, M):
+    """CSV de organismos (Seguridad Social, SEPE, Educación...). Suma filas por provincia y periodo,
+    construye comunidades y total nacional sumando provincias, y opcionalmente calcula un porcentaje."""
+    import csv, io
+    cfg = ind["csv"]
+    urls = cfg["urls"] if "urls" in cfg else [cfg["url"]]
+    T = json.load(open(CAT / "territorios.json", encoding="utf-8"))
+    p2c = {"P" + k: "C" + v["ccaa"] for k, v in T["provincias"].items()}
+    num, den = {}, {}
+    nac = set()
+    for u in urls:
+        req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (atlas-impacto)"})
+        for intento in range(5):
+            if u in CSV_CACHE:
+                raw = CSV_CACHE[u]
+                break
+            try:
+                raw = CSV_CACHE[u] = urllib.request.urlopen(req, timeout=300).read()
+                break
+            except Exception:
+                if intento == 4:
+                    raise
+                time.sleep(10 * (intento + 1))
+        txt = raw.decode(cfg.get("encoding", "utf-8-sig"), errors="replace").lstrip("\ufeff")
+        lines = txt.splitlines()[cfg.get("skip", 0):]
+        rd = csv.DictReader(lines, delimiter=cfg.get("sep", ","))
+        rd.fieldnames = [f.strip() for f in rd.fieldnames]
+        for row in rd:
+            row = {k.strip() if k else k: v for k, v in row.items()}
+            if cfg.get("filtro"):
+                if any(row.get(k, "").strip() != v for k, v in cfg["filtro"].items()):
+                    continue
+            pv = row.get(cfg["periodo"]["col"])
+            tv = row.get(cfg["territorio"]["col"])
+            if not pv or tv is None:
+                continue
+            per = periodo_csv(pv, cfg["periodo"]["formato"])
+            tipo = cfg["territorio"]["tipo"]
+            tv = re.sub(r"\s*\(\d+\)\s*$", "", tv.strip())
+            if norm(tv) in ("total nacional", "total", "espana", "nacional"):
+                cod = "ES"
+            elif tipo in ("num", "codprov"):
+                m = re.match(r"^(\d+)", tv)
+                if not m:
+                    continue
+                cod = "P%02d" % int(m.group(1))
+            else:
+                cs = territorio(tv, M)
+                cod = sorted(cs)[0] if cs else None
+                if not cod:
+                    print(f"   ! sin territorio: {tv}")
+                    continue
+            if cod == "ES":
+                nac.add(per)
+            def suma(cols):
+                vals = [num_es(row.get(c)) for c in cols]
+                vals = [x for x in vals if x is not None]
+                return sum(vals) if vals else None
+            n = suma(cfg["valor"])
+            if n is None:
+                continue
+            num.setdefault(cod, {}).setdefault(per, 0)
+            num[cod][per] += n
+            if cfg.get("den"):
+                d = suma(cfg["den"])
+                den.setdefault(cod, {}).setdefault(per, 0)
+                den[cod][per] += d or 0
+    # comunidades y total nacional a partir de provincias
+    for tabla in ([num, den] if cfg.get("den") else [num]):
+        for c, serie in list(tabla.items()):
+            if c[0] != "P":
+                continue
+            cc = p2c.get(c)
+            for per, v in serie.items():
+                if cc and cfg.get("ccaa", True):
+                    tabla.setdefault(cc, {}).setdefault(per, 0)
+                    tabla[cc][per] += v
+                if per not in nac:
+                    tabla.setdefault("ES", {}).setdefault(per, 0)
+                    tabla["ES"][per] += v
+    valores = {}
+    for c, serie in num.items():
+        for per, v in serie.items():
+            if cfg.get("den"):
+                d = den.get(c, {}).get(per)
+                if not d:
+                    continue
+                v = v / d * 100
+            valores.setdefault(c, {})[per] = round(v * ind.get("escala", 1), 3)
+    ult = sorted({p for s_ in valores.values() for p in s_})[-ind.get("ultimos", 36):]
+    valores = {c: {p: v for p, v in s_.items() if p in ult} for c, s_ in valores.items()}
+    if ind["nivel"] == "ccaa":
+        valores = {c: s_ for c, s_ in valores.items() if c[0] != "P"}
+    return valores, urls[-1]
+
+
 def fin_periodo(p):
     """Fecha (AAAA-MM) en que termina un periodo, para emparejar series de distinta frecuencia."""
     if "T" in p:
@@ -199,11 +332,13 @@ def construir(indicadores, compromisos, config):
                        | {"tabla": ind.get("tabla") or ind.get("dataset"), "url": s["url"], "descargado": s["descargado"],
                           "ultimo": ult, "punto_partida": base, "periodos": s["periodos"], "valores": s["valores"]})
     pendientes = [{k: i.get(k) for k in ("id", "nombre", "area", "frecuencia", "nivel", "fuente", "pregunta", "medidas")}
-                  for i in indicadores if not i.get("automatico")]
+                  for i in indicadores if not i.get("automatico") and not i.get("auxiliar")]
     fuentes = yaml.safe_load(open(CAT / "fuentes.yaml", encoding="utf-8"))
     atlas = {"generado": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "gobierno": config["gobierno"],
              "indicadores": bloques, "pendientes": pendientes, "compromisos": compromisos,
              "prov_ccaa": {"P" + k: "C" + v["ccaa"] for k, v in json.load(open(CAT / "territorios.json", encoding="utf-8"))["provincias"].items()},
+             "nombres": {**{"C" + k: v["nombre"] for k, v in json.load(open(CAT / "territorios.json", encoding="utf-8"))["ccaa"].items()},
+                         **{"P" + k: v["nombre"] for k, v in json.load(open(CAT / "territorios.json", encoding="utf-8"))["provincias"].items()}, "ES": "España"},
              "fuentes": {f["id"]: {"nombre": f["nombre"], "web": f.get("web") or f.get("datos_abiertos")} for f in fuentes}}
     cm = RAIZ / "medidas" / "consejo_ministros.yaml"
     if cm.exists():
@@ -233,6 +368,8 @@ def main(solo):
                         valores.setdefault("P" + k, {per: ind["estatico"]["rellenar"]})
             elif ind["fuente"] == "ine":
                 valores, url = bajar_ine(ind, M)
+            elif ind.get("csv"):
+                valores, url = bajar_csv(ind, M)
             elif ind["fuente"] == "eurostat":
                 valores, url = bajar_eurostat(ind)
             else:

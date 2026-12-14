@@ -1,19 +1,57 @@
-# Medidas aprobadas en el Consejo de Ministros desde la convocatoria de las elecciones (6 de octubre de 2026).
-# Solo las que tienen efecto directo en hogares, trabajadores, empresas o territorios.
-# estado: convalidado | derogado | pendiente | aprobado | en_tramite
-# exposicion: datos del atlas que indican dónde se notará más (sentido alto = más impacto donde el dato es más alto).
-# decreto: agrupa medidas que van en el mismo real decreto-ley.
-# reparto: dinero por territorio (millones de euros) cuando la medida lo fija; zonas: territorios afectados sin cifra.
-
 periodo:
-  desde: "2026-10-06"
-  convocatoria: "Real Decreto de disolución de las Cortes y convocatoria de elecciones, BOE del 6 de octubre de 2026"
+  desde: '2026-10-06'
+  convocatoria: Real Decreto de disolución de las Cortes y convocatoria de elecciones, BOE del 6 de octubre de 2026
   fuente_convocatoria: https://orain.eus/es/politica/2026/10/06/el-boe-publica-el-decreto-convoca-las-elecciones-del-29n/
-  balance_convalidacion: "Desde el 5 de octubre la Diputación Permanente ha debatido 14 decretos-ley: convalidó 13 y rechazó uno, el de los alquileres indefinidos. Otros cuatro se votarán el 22 de diciembre."
-  fuente_balance: https://www.democrata.es/politica/congreso-y-senado/el-congreso-se-dispone-a-avalar-los-ultimos-decretos-del-gobierno-en-la-vispera-de-la-nueva-camara/
-
+  balance_convalidacion: Desde la convocatoria se han aprobado 18 decretos-ley (del 28 al 45 de 2026). El Congreso convalidó 13 y derogó uno, el de los alquileres. Los cuatro del 24 de noviembre se votan
+    el 22 de diciembre.
+  fuente_balance: https://www.boe.es/boe/dias/2026/11/28/
+  evaluacion:
+    fecha: '2026-12-10'
+    metodo: 'Cada medida se clasifica según si ya produce efectos. Si está en vigor y se aplica, toca una evaluación de puesta en marcha: si el diseño se sostiene, si llega a quien debe y qué dicen los
+      primeros datos. Si aún no produce efectos (porque entra en vigor más adelante, está en tramitación o puede decaer en el Congreso), toca una evaluación previa: si el problema está bien identificado,
+      si el instrumento es coherente y si se podrá medir. Cada una se puntúa en tres criterios (pertinencia, diseño y evaluabilidad) y se cruza con los datos del atlas.'
+    conclusiones:
+    - titulo: 24 medidas ya se aplican, pero todavía no se pueden medir
+      cifra: '24'
+      texto: Están en vigor desde octubre o noviembre. Los datos que dirán si funcionan, como la EPA, la Encuesta de Condiciones de Vida o el índice del alquiler del INE, no recogerán sus efectos hasta
+        2027. Por ahora se puede juzgar si el diseño se sostiene y si llegan a quien deben.
+    - titulo: Lo que más dinero mueve empieza en 2027
+      cifra: 170.529 M€
+      texto: 'El salario mínimo, la financiación de las comunidades, la subida de los funcionarios y el mercado de CO2 aún no tienen efecto. Su evaluación es previa: hoy toca fijar el punto de partida y
+        prever dónde se notarán.'
+    - titulo: Cinco medidas dependen del 22 de diciembre
+      cifra: 22-D
+      texto: 'Los permisos de 20 semanas, el impuesto a la banca, la rebaja a los autónomos, el tope al crédito y los abonos de transporte están en vigor, pero decaen si el Congreso no los convalida. La
+        rebaja a los autónomos y el impuesto a la banca van en el mismo decreto: se salvan o caen juntos.'
+    - titulo: 'Vivienda: se ayuda a pagar más que a construir'
+      cifra: +11,9 %
+      texto: La deducción del alquiler, la línea ICO y los avales a jóvenes ayudan a pagar, pero no crean viviendas. Solo las ayudas a zonas tensionadas y las residencias universitarias añaden oferta, y
+        a pequeña escala. Con el precio de la vivienda subiendo un 11,9 % al año, parte de la ayuda puede acabar en el precio.
+    - titulo: Las mejor diseñadas se dirigen a un grupo concreto
+      cifra: '3'
+      texto: 'Familias monoparentales, mejoras de la Seguridad Social y permisos de nacimiento: el problema está medido, la población está definida y hay un indicador para seguirlas. Las más débiles son
+        las ayudas generales sin condición de renta, como el Plan Veo o los abonos de transporte.'
+    - titulo: Faltan datos para evaluar 18 medidas
+      cifra: '18'
+      texto: 'No hay un dato público, por territorio y periódico, que permita medir su efecto. Los más urgentes: la lista de espera de la dependencia por comunidad, los préstamos ICO concedidos, los títulos
+        de familia monoparental expedidos y las ayudas pagadas por la DANA.'
+    fases:
+      implantacion: 24
+      ex_ante: 15
+      sin_efecto: 1
+  contexto:
+    titulo: Decretar con las Cortes disueltas
+    parrafos:
+    - 'La convocatoria de elecciones abrió lo que Kingdon llama una ventana de oportunidad: problemas en la agenda (vivienda, salarios, cuidados), soluciones preparadas y un calendario político que empujaba
+      a decidir. Entre el 6 de octubre y el 24 de noviembre el Gobierno aprobó 18 decretos-ley, uno cada tres días.'
+    - La legitimación cambió de escenario. Con las Cortes disueltas, los decretos-ley los vota la Diputación Permanente, un órgano reducido que mantiene la proporción de los grupos. Convalidó 13 y derogó
+      uno; el de vivienda se salvó por un voto.
+    - Desde las elecciones del 29 de noviembre, el Gobierno está en funciones. La Ley del Gobierno limita su actividad al despacho ordinario de los asuntos públicos, salvo urgencia o interés general acreditados.
+      Por eso los Consejos del 1 y el 9 de diciembre se limitan a emergencias, avales y operaciones de deuda.
+    - 'La mayoría de las medidas las aplicarán otras administraciones. En 21 de las 40, la implementación es multinivel: el Estado paga o regula, pero ejecutan las comunidades, los ayuntamientos o agencias
+      como el SEPE, el ICO o el IMSERSO. Ahí está el principal riesgo de que el resultado se aleje de lo previsto.'
 consejos:
-- fecha: "2026-10-06"
+- fecha: '2026-10-06'
   titulo: El primer Consejo tras la convocatoria
   nota: Un día después de anunciar las elecciones, el Gobierno vuelve a aprobar los decretos de vivienda que el Congreso había tumbado.
   fuentes:
@@ -24,46 +62,214 @@ consejos:
     titulo: Decreto de vivienda
     forma: Real Decreto-ley
     tema: vivienda
-    cifra: "10.000 M€"
+    cifra: 10.000 M€
     cifra_txt: línea ICO de préstamos sin interés de hasta 50.000 euros para la primera vivienda
-    que: Deducción en el IRPF por el alquiler, prórroga de hasta dos años para inquilinos al corriente de pago, límite a las subidas, escudo antidesahucios hasta 2030 y freno a la compra de viviendas por fondos.
+    que: Deducción en el IRPF por el alquiler, prórroga de hasta dos años para inquilinos al corriente de pago, límite a las subidas, escudo antidesahucios hasta 2030 y freno a la compra de viviendas por
+      fondos.
     quien: Inquilinos, compradores de primera vivienda y pequeños propietarios
     estado: convalidado
-    estado_fecha: "2026-11-12"
-    estado_fuente: https://www.articulo14.es/economia/diputacion-permanente-congreso-valida-decreto-vivienda-20261112.html
+    estado_fecha: '2026-11-12'
+    estado_fuente: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23755
     vigilar: Si el precio del alquiler frena en las provincias donde más sube y si la línea ICO llega a jóvenes con rentas bajas.
     exposicion:
-    - {indicador: hogares_alquiler, sentido: alto, lectura: Más hogares de alquiler, más inquilinos protegidos por la prórroga y la deducción.}
-    - {indicador: alquiler, sentido: alto, lectura: Donde más sube el alquiler, más pesa el límite a las subidas.}
-    - {indicador: jovenes_pct, sentido: alto, lectura: La línea ICO para la primera vivienda se dirige sobre todo a jóvenes.}
+    - indicador: hogares_alquiler
+      sentido: alto
+      lectura: Más hogares de alquiler
+      más inquilinos protegidos por la prórroga y la deducción.: null
+    - indicador: alquiler
+      sentido: alto
+      lectura: Donde más sube el alquiler
+      más pesa el límite a las subidas.: null
+    - indicador: jovenes_pct
+      sentido: alto
+      lectura: La línea ICO para la primera vivienda se dirige sobre todo a jóvenes.
+    norma: Real Decreto-ley 29/2026
+    boe: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20823
+    publicado: '2026-10-07'
+    vigor: '2026-10-08'
+    evaluacion:
+      fase: implantacion
+      problema: 'El alquiler sube por encima de los salarios: los precios de la vivienda crecen un 11,9 % anual y el 16,7 % de los hogares paga un alquiler de mercado.'
+      objetivo: Proteger a los inquilinos actuales y abaratar el acceso a la primera vivienda.
+      instrumento: 'Mixto: regulación (prórrogas, límites, antidesahucios), beneficio fiscal (deducción del 10 % del alquiler) y crédito público (línea ICO).'
+      logica: Si el inquilino puede quedarse más tiempo y deduce parte de la renta, baja su esfuerzo; si el comprador joven accede a crédito sin interés, compra antes y sale del alquiler.
+      criterios:
+        pertinencia: alta
+        diseno: media
+        evaluabilidad: media
+      riesgos:
+      - La deducción puede trasladarse al precio si la oferta no crece.
+      - La línea ICO empuja la demanda de compra en un mercado sin oferta suficiente.
+      - Los límites pueden retirar viviendas del alquiler de larga duración.
+      indicadores:
+      - alquiler
+      - precio_vivienda
+      - hogares_alquiler
+      - compraventas_pc
+      - hipotecas_pc
+      - retrasos_vivienda
+      - ejecuciones_pc
+      pendientes:
+      - Préstamos ICO concedidos y a qué edades y rentas
+      - Desahucios suspendidos (CGPJ)
+      primera_lectura: Marzo de 2027, con las compraventas e hipotecas de enero; el índice de alquiler del INE de 2026 no llega hasta finales de 2027.
+      juicio: 'Es la medida más ambiciosa del periodo y ataca un problema que los datos confirman. El riesgo está en el diseño: dos de sus tres palancas (deducción y crédito) aumentan la demanda sin tocar
+        la oferta. Su éxito se juzgará por el precio del alquiler y no por el número de beneficiarios.'
+      primeros_datos: En vigor desde el 8 de octubre y convalidado por un voto el 12 de noviembre. Aún no hay datos de uso de la línea ICO ni de la deducción, que se aplicará en la renta de 2026.
+    marco:
+      ciclo: implementacion
+      lowi: regulatoria
+      wilson: grupos
+      hood:
+      - autoridad
+      - tesoro
+      nivel: multinivel
+      cambio: profundo
+      consenso: bajo
+      prevision: difícil
+      prevision_txt: 'Cambio profundo con poco consenso: el escenario más difícil para implementar.'
+      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días hábiles para convalidarlo o derogarlo. Con las Cortes disueltas, vota la
+        Diputación Permanente.'
+      relacion: conflicto
+      actores:
+        gubernamentales:
+        - Ministerio de Vivienda
+        - Hacienda (deducción)
+        - ICO
+        - Comunidades autónomas
+        - Juzgados (desahucios)
+        no_gubernamentales:
+        - Inquilinos
+        - Pequeños propietarios
+        - Fondos y grandes tenedores
+        - Bancos
+        - Sindicatos de inquilinos
+        internacionales: []
   - id: cm-1006-indefinidos
     titulo: Prórroga automática de los alquileres
     forma: Real Decreto-ley
     tema: vivienda
-    cifra: "2 años"
+    cifra: 2 años
     cifra_txt: de prórroga automática al acabar el contrato, salvo excepciones
     que: Los contratos de alquiler se renovarían solos al vencer. El Gobierno reconoció que no tenía mayoría para convalidarlo.
     quien: Inquilinos y propietarios
     estado: derogado
-    estado_fecha: "2026-11-12"
-    estado_fuente: https://www.articulo14.es/economia/diputacion-permanente-congreso-valida-decreto-vivienda-20261112.html
+    estado_fecha: '2026-11-12'
+    estado_fuente: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23754
     vigilar: Sin efecto. La Diputación Permanente lo rechazó.
     exposicion:
-    - {indicador: hogares_alquiler, sentido: alto, lectura: Habría afectado más donde más hogares viven de alquiler.}
+    - indicador: hogares_alquiler
+      sentido: alto
+      lectura: Habría afectado más donde más hogares viven de alquiler.
+    norma: Real Decreto-ley 28/2026
+    boe: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20822
+    publicado: '2026-10-07'
+    vigor: '2026-11-15'
+    evaluacion:
+      fase: sin_efecto
+      problema: La inestabilidad de los contratos de alquiler.
+      objetivo: Prorrogar de forma automática los contratos al vencer.
+      instrumento: Regulación del contrato de arrendamiento.
+      logica: Si el contrato se renueva solo, el inquilino no afronta subidas ni mudanzas forzosas.
+      criterios:
+        pertinencia: alta
+        diseno: baja
+        evaluabilidad: baja
+      riesgos:
+      - Retirada de viviendas del mercado de alquiler.
+      - Inseguridad jurídica para los propietarios pequeños.
+      indicadores:
+      - hogares_alquiler
+      - retrasos_vivienda
+      pendientes: []
+      primera_lectura: No procede.
+      juicio: Iba a entrar en vigor el 15 de noviembre, pero el Congreso lo derogó el 12. No llegó a aplicarse un solo día, así que no hay nada que evaluar más allá del diseño.
+    marco:
+      ciclo: terminacion
+      lowi: regulatoria
+      wilson: grupos
+      hood:
+      - autoridad
+      nivel: central
+      cambio: profundo
+      consenso: bajo
+      prevision: difícil
+      prevision_txt: 'Cambio profundo con poco consenso: el escenario más difícil para implementar.'
+      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días hábiles para convalidarlo o derogarlo. Con las Cortes disueltas, vota la
+        Diputación Permanente.'
+      relacion: conflicto
+      actores:
+        gubernamentales:
+        - Ministerio de Vivienda
+        - Congreso
+        no_gubernamentales:
+        - Inquilinos
+        - Propietarios
+        - Asociaciones de propietarios
+        internacionales: []
   - id: cm-1006-seguro-agrario
     titulo: Más dinero para el seguro agrario
     forma: Acuerdo
     tema: campo
-    cifra: "57,6 M€"
+    cifra: 57,6 M€
     cifra_txt: más para subvencionar el seguro agrario en 2026, hasta 372,6 millones (+18,2 %)
     que: Incluye ayudas extra para las explotaciones dañadas por las borrascas de enero y febrero.
     quien: Agricultores y ganaderos asegurados
     estado: aprobado
     vigilar: Que las ayudas por las borrascas lleguen antes de la próxima campaña.
-    zonas: [C01, C11]
+    zonas:
+    - C01
+    - C11
     zonas_txt: Andalucía y Extremadura, por las borrascas
-
-- fecha: "2026-10-13"
+    evaluacion:
+      fase: implantacion
+      problema: Borrascas e incendios han dañado cosechas y el seguro agrario es caro para muchos productores.
+      objetivo: Abaratar la prima para que más explotaciones se aseguren.
+      instrumento: 'Gasto: subvención de la prima.'
+      logica: Si la prima baja, más agricultores se aseguran y el Estado paga menos ayudas de emergencia después.
+      criterios:
+        pertinencia: alta
+        diseno: alta
+        evaluabilidad: baja
+      riesgos:
+      - Que las ayudas lleguen después de la campaña y no cambien la decisión de asegurarse.
+      indicadores:
+      - afiliados_agrarios_pct
+      - empleo_agrario
+      pendientes:
+      - Superficie y explotaciones aseguradas por provincia (Agroseguro, ENESA)
+      primera_lectura: Con el informe anual de Agroseguro sobre la campaña 2026.
+      juicio: 'Medida bien diseñada y con lógica de prevención: subvencionar el seguro sale más barato que pagar daños sin cubrir. Falta un dato territorial público para medir su efecto.'
+    marco:
+      ciclo: implementacion
+      lowi: distributiva
+      wilson: clientelar
+      hood:
+      - tesoro
+      nivel: central
+      cambio: marginal
+      consenso: sin_votacion
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: Acuerdo del Consejo de Ministros. Sin votación parlamentaria.
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Ministerio de Agricultura (ENESA)
+        - Agroseguro
+        no_gubernamentales:
+        - Agricultores y ganaderos
+        - Organizaciones agrarias
+        - Aseguradoras
+        internacionales: []
+    exposicion:
+    - indicador: afiliados_agrarios_pct
+      sentido: alto
+      lectura: Donde más gente trabaja en el campo, más explotaciones pueden asegurar sus cosechas.
+    - indicador: empleo_agrario
+      sentido: alto
+      lectura: Más peso de la agricultura en el empleo, más depende la provincia del seguro agrario.
+- fecha: '2026-10-13'
   titulo: Ceuta, jóvenes y la red eléctrica
   fuentes:
   - https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2026/20261013-referencia-rueda-de-prensa-ministros.aspx
@@ -72,54 +278,251 @@ consejos:
     titulo: Apoyo financiero a Ceuta
     forma: Real Decreto-ley
     tema: territorios
-    cifra: "45,3 M€"
+    cifra: 45,3 M€
     cifra_txt: para los servicios esenciales de la ciudad
     que: 40,6 millones para gasto corriente y 4,6 para inversión, en plena crisis migratoria.
     quien: Ciudad Autónoma de Ceuta
     estado: convalidado
     vigilar: Si el dinero cubre el gasto extra de la crisis migratoria o hace falta otro decreto.
-    reparto: {C18: 45.3}
+    reparto:
+      C18: 45.3
+    norma: Real Decreto-ley 30/2026
+    boe: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21318
+    publicado: '2026-10-14'
+    vigor: '2026-10-15'
+    estado_fecha: '2026-11-18'
+    estado_fuente: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24291
+    evaluacion:
+      fase: implantacion
+      problema: Ceuta afronta una crisis migratoria con miles de llegadas y un presupuesto municipal insuficiente.
+      objetivo: Garantizar los servicios esenciales de la ciudad.
+      instrumento: Transferencia financiera extraordinaria.
+      logica: Si la ciudad recibe liquidez, mantiene los servicios mientras dura la crisis.
+      criterios:
+        pertinencia: alta
+        diseno: media
+        evaluabilidad: baja
+      riesgos:
+      - Que sea un parche sin financiación estable para una crisis que continúa.
+      indicadores: []
+      pendientes:
+      - Gasto de la ciudad en servicios de acogida
+      - Plazas de acogida ocupadas
+      primera_lectura: Con la liquidación del presupuesto de Ceuta de 2026.
+      juicio: Respuesta de emergencia razonable. No resuelve la financiación estructural de la ciudad, y los datos del 7 de diciembre (3.974 plazas de acogida ocupadas y 3.896 menores atendidos) indican
+        que la presión sigue.
+    marco:
+      ciclo: implementacion
+      lowi: distributiva
+      wilson: clientelar
+      hood:
+      - tesoro
+      nivel: multinivel
+      cambio: marginal
+      consenso: suficiente
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días hábiles para convalidarlo o derogarlo. Con las Cortes disueltas, vota la
+        Diputación Permanente.'
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Hacienda
+        - Ciudad de Ceuta
+        - Interior
+        no_gubernamentales:
+        - Vecinos de Ceuta
+        - ONG de acogida
+        internacionales:
+        - Marruecos
+        - Unión Europea
   - id: cm-1013-autoconsumo
-    titulo: Comunidades energéticas y autoconsumo, en camino
-    forma: Acuerdo de tramitación urgente
+    titulo: Comunidades energéticas y autoconsumo
+    forma: Real Decreto
     tema: energia
-    cifra: "3"
-    cifra_txt: "reales decretos en tramitación urgente: conexión a la red, comunidades energéticas y autoconsumo"
-    que: El Gobierno acelera tres normas que regularán las comunidades de energía de vecinos y empresas y el autoconsumo con almacenamiento.
+    cifra: '3'
+    cifra_txt: reales decretos sobre conexión a la red, comunidades energéticas y autoconsumo, aprobados el 26 de noviembre
+    que: El 13 de octubre se autorizó su tramitación urgente y el 26 de noviembre se aprobaron. Regulan las comunidades de energía de vecinos y empresas y el autoconsumo con almacenamiento.
     quien: Consumidores, comunidades de vecinos y pymes
-    estado: en_tramite
+    estado: aprobado
     vigilar: Cuántas comunidades energéticas se crean y si baja el peso de la factura en los hogares.
     exposicion:
-    - {indicador: peso_energia, sentido: alto, lectura: Donde la luz y el gas pesan más en el gasto, más ayuda el autoconsumo.}
+    - indicador: peso_energia
+      sentido: alto
+      lectura: Donde la luz y el gas pesan más en el gasto
+      más ayuda el autoconsumo.: null
+    - indicador: pobreza_energetica
+      sentido: alto
+      lectura: Donde más hogares no pueden calentar la casa, más ayuda abaratar la luz con autoconsumo.
+    norma: Reales Decretos 1063, 1064 y 1065/2026
+    boe: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24925
+    publicado: '2026-11-27'
+    vigor: '2026-11-28'
+    evaluacion:
+      fase: implantacion
+      problema: El autoconsumo y las comunidades energéticas crecen sin reglas claras de conexión y reparto.
+      objetivo: Facilitar que vecinos y pymes produzcan y compartan energía renovable.
+      instrumento: Regulación.
+      logica: Si conectarse a la red y compartir energía es más fácil, más hogares instalan placas y baja su factura.
+      criterios:
+        pertinencia: media
+        diseno: alta
+        evaluabilidad: media
+      riesgos:
+      - Que la burocracia de las distribuidoras siga frenando las conexiones.
+      indicadores:
+      - peso_energia
+      - ipc_electricidad
+      - pobreza_energetica
+      pendientes:
+      - Potencia de autoconsumo instalada por provincia
+      - Comunidades energéticas inscritas
+      primera_lectura: Con el registro de autoconsumo del Ministerio para la Transición Ecológica en 2027.
+      juicio: 'Las tres normas se aprobaron el 26 de noviembre y están en vigor. Es una medida de largo plazo: su efecto en la factura no se verá hasta que haya instalaciones nuevas.'
+    marco:
+      ciclo: implementacion
+      lowi: regulatoria
+      wilson: emprendedora
+      hood:
+      - autoridad
+      nivel: central
+      cambio: marginal
+      consenso: sin_votacion
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: 'Real decreto: norma reglamentaria del Consejo de Ministros. No pasa por el Congreso.'
+      relacion: competencia
+      actores:
+        gubernamentales:
+        - Ministerio para la Transición Ecológica
+        - CNMC
+        no_gubernamentales:
+        - Hogares y comunidades de vecinos
+        - Pymes
+        - Distribuidoras eléctricas
+        - Instaladores
+        internacionales:
+        - Unión Europea (directivas de renovables)
   - id: cm-1013-juventud
     titulo: II Plan de Acción de Juventud
     forma: Acuerdo
     tema: empleo
-    cifra: "2025-2028"
+    cifra: 2025-2028
     cifra_txt: periodo del plan
     que: Medidas de empleo, vivienda y protección para jóvenes y menores.
     quien: Jóvenes
     estado: aprobado
     vigilar: Si baja el paro de los menores de 25 donde está más alto.
     exposicion:
-    - {indicador: paro_juvenil, sentido: alto, lectura: Más paro juvenil, más margen para el plan.}
-    - {indicador: jovenes_pct, sentido: alto, lectura: Más jóvenes sobre la población.}
+    - indicador: paro_juvenil
+      sentido: alto
+      lectura: Más paro juvenil
+      más margen para el plan.: null
+    - indicador: jovenes_pct
+      sentido: alto
+      lectura: Más jóvenes sobre la población.
+    evaluacion:
+      fase: implantacion
+      problema: El paro de los menores de 25 años es del 23,3 %, más del doble que el general.
+      objetivo: Coordinar las políticas de empleo, vivienda y protección para jóvenes hasta 2028.
+      instrumento: Planificación.
+      logica: Si los ministerios coordinan sus programas, llegan mejor a los jóvenes.
+      criterios:
+        pertinencia: alta
+        diseno: baja
+        evaluabilidad: media
+      riesgos:
+      - Un plan sin presupuesto propio corre el riesgo de quedarse en una lista de intenciones.
+      indicadores:
+      - paro_juvenil
+      - jovenes_pct
+      - paro_registrado_jov
+      pendientes: []
+      primera_lectura: Enero de 2027, con la EPA del cuarto trimestre.
+      juicio: 'El problema es real, pero un plan de acción no es una medida: su eficacia dependerá de los programas que lo concreten.'
+    marco:
+      ciclo: implementacion
+      lowi: distributiva
+      wilson: clientelar
+      hood:
+      - organizacion
+      - nodalidad
+      nivel: multinivel
+      cambio: marginal
+      consenso: sin_votacion
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: Acuerdo del Consejo de Ministros. Sin votación parlamentaria.
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Ministerio de Juventud e Infancia
+        - Varios ministerios
+        - Comunidades autónomas
+        no_gubernamentales:
+        - Jóvenes
+        - Consejo de la Juventud
+        internacionales:
+        - Unión Europea (Plan de Recuperación)
   - id: cm-1013-contratacion
     titulo: Contratar parados para reconstruir tras las borrascas
     forma: Acuerdo de tramitación urgente
     tema: empleo
-    cifra: "2"
+    cifra: '2'
     cifra_txt: comunidades con ayudas a ayuntamientos que contraten a parados
     que: Tramitación urgente de un real decreto para que el SEPE pague a los ayuntamientos la contratación de parados en las obras de reparación.
     quien: Personas en paro y ayuntamientos
     estado: en_tramite
     vigilar: Cuántos contratos se firman y si bajan las cifras de paro en esas provincias.
-    zonas: [C01, C11]
+    zonas:
+    - C01
+    - C11
     zonas_txt: Andalucía y Extremadura
     exposicion:
-    - {indicador: paro, sentido: alto, lectura: Más paro, más personas que pueden acogerse.}
-
-- fecha: "2026-10-20"
+    - indicador: paro
+      sentido: alto
+      lectura: Más paro
+      más personas que pueden acogerse.: null
+    evaluacion:
+      fase: ex_ante
+      problema: Las borrascas dañaron municipios de Andalucía y Extremadura con paro alto.
+      objetivo: Que los ayuntamientos contraten a personas paradas para las reparaciones.
+      instrumento: 'Gasto: subvención al empleo público temporal.'
+      logica: Si el SEPE paga los contratos, los ayuntamientos reparan antes y se reduce el paro local mientras duran las obras.
+      criterios:
+        pertinencia: media
+        diseno: media
+        evaluabilidad: media
+      riesgos:
+      - Empleo temporal sin efecto duradero en el paro.
+      indicadores:
+      - paro
+      - paro_registrado
+      - afiliacion
+      pendientes: []
+      primera_lectura: Cuando se publique el real decreto y empiecen los contratos.
+      juicio: 'El Consejo solo autorizó la tramitación urgente; el real decreto aún no está en el BOE. Toca evaluar el diseño: es útil para reconstruir, pero su efecto en el paro será temporal.'
+    marco:
+      ciclo: formulacion
+      lowi: distributiva
+      wilson: clientelar
+      hood:
+      - tesoro
+      nivel: multinivel
+      cambio: marginal
+      consenso: sin_votacion
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: El Consejo de Ministros autoriza la tramitación urgente de un real decreto, que deberá aprobar más adelante. No pasa por el Congreso.
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - SEPE
+        - Ayuntamientos de Andalucía y Extremadura
+        no_gubernamentales:
+        - Personas en paro
+        internacionales: []
+- fecha: '2026-10-20'
   titulo: Más protección de la Seguridad Social
   fuentes:
   - https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2026/20261020-referencia-rueda-de-prensa-ministros-aspx.aspx
@@ -129,52 +532,260 @@ consejos:
     titulo: Mejora de la acción protectora de la Seguridad Social
     forma: Real Decreto-ley
     tema: familias
-    cifra: "300 €"
+    cifra: 300 €
     cifra_txt: al mes de anticipo de pensión de alimentos impagada (antes 100)
     que: Baja por menopausia y para víctimas de violencia de género, pensión de viudedad sin registro para parejas con hijos y cuidado de menores con cáncer más allá de los 26 años.
     quien: Familias monoparentales, víctimas de violencia de género y parejas de hecho
     estado: convalidado
     vigilar: Cuántas familias cobran el anticipo y si baja la pobreza en hogares con un solo adulto.
     exposicion:
-    - {indicador: pobreza, sentido: alto, lectura: Más riesgo de pobreza, más familias que dependen de estas prestaciones.}
-    - {indicador: fin_de_mes, sentido: alto, lectura: Más hogares que no llegan a fin de mes.}
+    - indicador: pobreza
+      sentido: alto
+      lectura: Más riesgo de pobreza
+      más familias que dependen de estas prestaciones.: null
+    - indicador: fin_de_mes
+      sentido: alto
+      lectura: Más hogares que no llegan a fin de mes.
+    - indicador: imv_mono_pc
+      sentido: alto
+      lectura: Donde hay más familias monoparentales con pocos recursos, más pesa el anticipo de la pensión de alimentos.
+    norma: Real Decreto-ley 31/2026
+    boe: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21872
+    publicado: '2026-10-21'
+    vigor: '2026-10-21'
+    estado_fecha: '2026-11-18'
+    estado_fuente: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24292
+    evaluacion:
+      fase: implantacion
+      problema: Muchas familias con un solo adulto no cobran la pensión de alimentos y el riesgo de pobreza afecta al 25,7 % de la población.
+      objetivo: Ampliar la protección social a situaciones que no estaban cubiertas.
+      instrumento: Prestaciones de la Seguridad Social.
+      logica: Si el Estado adelanta la pensión impagada y cubre nuevas bajas, las familias afectadas tienen ingresos más estables.
+      criterios:
+        pertinencia: alta
+        diseno: alta
+        evaluabilidad: media
+      riesgos:
+      - Bajo uso por desconocimiento de las nuevas prestaciones.
+      indicadores:
+      - pobreza
+      - fin_de_mes
+      - imv_monoparentales
+      pendientes:
+      - Solicitudes del anticipo del Fondo de Garantía de Pensiones de Alimentos
+      - Bajas por menopausia concedidas
+      primera_lectura: Junio de 2027, con la Encuesta de Condiciones de Vida de 2026 (solo recogerá dos meses de la medida).
+      juicio: Medida focalizada y barata en relación con su efecto. Cubre huecos concretos del sistema. Para evaluarla hacen falta los datos de solicitudes, que la Seguridad Social no publica por provincia.
+    marco:
+      ciclo: implementacion
+      lowi: redistributiva
+      wilson: clientelar
+      hood:
+      - tesoro
+      - autoridad
+      nivel: central
+      cambio: marginal
+      consenso: suficiente
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días hábiles para convalidarlo o derogarlo. Con las Cortes disueltas, vota la
+        Diputación Permanente.'
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Ministerio de Inclusión y Seguridad Social
+        - INSS
+        - Fondo de Garantía de Pensiones de Alimentos
+        no_gubernamentales:
+        - Familias monoparentales
+        - Víctimas de violencia de género
+        - Parejas de hecho
+        internacionales: []
   - id: cm-1020-tensionadas
     titulo: Ayudas a zonas con el alquiler tensionado
     forma: Real Decreto
     tema: vivienda
-    cifra: "180 M€"
+    cifra: 180 M€
     cifra_txt: para 317 municipios de cinco comunidades
     que: Para alquiler asequible, compra de viviendas y suelo, urbanización y seguros de impago.
     quien: Comunidades con zonas declaradas tensionadas
     estado: aprobado
     vigilar: Si los 317 municipios frenan la subida del alquiler frente al resto.
-    reparto: {C09: 119.4, C16: 31.0, C15: 13.3, C12: 10.2, C03: 5.9}
+    reparto:
+      C09: 119.4
+      C16: 31.0
+      C15: 13.3
+      C12: 10.2
+      C03: 5.9
     exposicion:
-    - {indicador: alquiler, sentido: alto, lectura: Donde más sube el alquiler.}
+    - indicador: alquiler
+      sentido: alto
+      lectura: Donde más sube el alquiler.
+    norma: Real Decreto 851/2026
+    boe: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21951
+    publicado: '2026-10-22'
+    vigor: '2026-10-23'
+    evaluacion:
+      fase: implantacion
+      problema: En las zonas tensionadas el alquiler crece más rápido que la renta.
+      objetivo: Financiar vivienda asequible en los 317 municipios declarados tensionados.
+      instrumento: Transferencia a comunidades.
+      logica: Si hay más vivienda asequible en esos municipios, baja la presión sobre el alquiler.
+      criterios:
+        pertinencia: alta
+        diseno: media
+        evaluabilidad: media
+      riesgos:
+      - 'Cataluña concentra dos tercios del dinero porque es la que más zonas ha declarado: premia la declaración, no la necesidad.'
+      indicadores:
+      - alquiler
+      - hogares_alquiler
+      - retrasos_vivienda
+      pendientes:
+      - Viviendas asequibles financiadas por municipio
+      primera_lectura: Con el índice del alquiler del INE (anual) y los datos municipales del Sistema Estatal de Referencia.
+      juicio: Coherente con la Ley de Vivienda, pero el reparto depende de qué comunidades declaran zonas tensionadas. 180 millones es poco para cambiar el mercado, aunque sirve de ensayo.
+    marco:
+      ciclo: implementacion
+      lowi: distributiva
+      wilson: clientelar
+      hood:
+      - tesoro
+      nivel: multinivel
+      cambio: marginal
+      consenso: sin_votacion
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: 'Real decreto: norma reglamentaria del Consejo de Ministros. No pasa por el Congreso.'
+      relacion: competencia
+      actores:
+        gubernamentales:
+        - Ministerio de Vivienda
+        - Cataluña, País Vasco, Navarra, Galicia y Asturias
+        - Ayuntamientos
+        no_gubernamentales:
+        - Inquilinos de zonas tensionadas
+        - Promotores de vivienda asequible
+        internacionales: []
   - id: cm-1020-universitaria
     titulo: Vivienda para universitarios
     forma: Real Decreto
     tema: vivienda
-    cifra: "45 M€"
+    cifra: 45 M€
     cifra_txt: para unas 2.000 plazas de alojamiento
     que: Residencias para estudiantes y personal universitario en una primera fase.
     quien: Estudiantes y personal de universidades
     estado: aprobado
     vigilar: Cuántas plazas están listas para el curso 2027-2028.
-    zonas: [C08, C01, C13, C09, C07, C10]
+    zonas:
+    - C08
+    - C01
+    - C13
+    - C09
+    - C07
+    - C10
     zonas_txt: Castilla-La Mancha, Andalucía, Madrid, Cataluña, Castilla y León y Comunitat Valenciana
+    norma: Real Decreto 850/2026
+    boe: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21950
+    publicado: '2026-10-22'
+    vigor: '2026-10-23'
+    evaluacion:
+      fase: implantacion
+      problema: Los estudiantes desplazados compiten con las familias por el alquiler en las ciudades universitarias.
+      objetivo: Crear unas 2.000 plazas de alojamiento universitario.
+      instrumento: 'Gasto: inversión.'
+      logica: Si hay más residencias, menos estudiantes buscan piso y se alivia el alquiler en esas ciudades.
+      criterios:
+        pertinencia: media
+        diseno: alta
+        evaluabilidad: baja
+      riesgos:
+      - 2.000 plazas son pocas frente a la demanda.
+      indicadores: []
+      pendientes:
+      - Plazas de residencia universitaria por provincia
+      primera_lectura: Cuando las plazas estén listas, previsiblemente el curso 2027-2028.
+      juicio: Bien enfocada pero de escala pequeña. Su efecto en el alquiler general será difícil de medir.
+    marco:
+      ciclo: implementacion
+      lowi: distributiva
+      wilson: clientelar
+      hood:
+      - tesoro
+      - organizacion
+      nivel: multinivel
+      cambio: marginal
+      consenso: sin_votacion
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: 'Real decreto: norma reglamentaria del Consejo de Ministros. No pasa por el Congreso.'
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Ministerio de Vivienda
+        - Universidades
+        - Comunidades autónomas
+        no_gubernamentales:
+        - Estudiantes
+        - Personal universitario
+        internacionales: []
   - id: cm-1020-incendios
     titulo: Ayudas al campo por los incendios de 2026
     forma: Real Decreto
     tema: campo
-    cifra: "9 M€"
+    cifra: 9 M€
     cifra_txt: en ayudas directas, hasta 3.500 euros por hectárea de frutales
     que: Subvención del seguro agrario de hasta el 70 % de la prima.
     quien: Agricultores y ganaderos asegurados
     estado: aprobado
     vigilar: Plazo de pago de las ayudas.
-
-- fecha: "2026-10-27"
+    norma: Real Decreto 849/2026
+    boe: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21948
+    publicado: '2026-10-22'
+    vigor: '2026-10-23'
+    evaluacion:
+      fase: implantacion
+      problema: Los incendios de 2026 dañaron explotaciones agrarias.
+      objetivo: Compensar daños y abaratar el seguro.
+      instrumento: 'Gasto: ayudas directas.'
+      logica: Si se compensa a tiempo, las explotaciones no cierran.
+      criterios:
+        pertinencia: alta
+        diseno: media
+        evaluabilidad: baja
+      riesgos:
+      - Ayudas que llegan tarde.
+      indicadores:
+      - empleo_agrario
+      pendientes: []
+      primera_lectura: Con el pago de las ayudas.
+      juicio: Medida de emergencia, de importe pequeño (9 millones). Se evalúa por la rapidez del pago más que por su efecto.
+    marco:
+      ciclo: implementacion
+      lowi: distributiva
+      wilson: clientelar
+      hood:
+      - tesoro
+      nivel: central
+      cambio: marginal
+      consenso: sin_votacion
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: 'Real decreto: norma reglamentaria del Consejo de Ministros. No pasa por el Congreso.'
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Ministerio de Agricultura
+        - ENESA
+        no_gubernamentales:
+        - Agricultores afectados
+        - Organizaciones agrarias
+        internacionales: []
+    exposicion:
+    - indicador: afiliados_agrarios_pct
+      sentido: alto
+      lectura: Más empleo en el campo, más explotaciones expuestas a perder la cosecha.
+- fecha: '2026-10-27'
   titulo: La DANA "Adam" y las pensiones
   fuentes:
   - https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2026/20261027-referencia-rueda-de-prensa-ministros.aspx
@@ -183,38 +794,161 @@ consejos:
     titulo: Zona afectada gravemente por la DANA "Adam"
     forma: Acuerdo
     tema: emergencias
-    cifra: "45"
+    cifra: '45'
     cifra_txt: territorios de nueve comunidades declarados zona de emergencia
     que: Abre la puerta a ayudas a familias, empresas y ayuntamientos. La DANA dejó siete muertos.
     quien: Vecinos, empresas y ayuntamientos afectados
     estado: aprobado
     vigilar: Tiempo que tardan en llegar las ayudas.
+    evaluacion:
+      fase: implantacion
+      problema: La DANA «Adam» dejó siete muertos y daños en 45 territorios.
+      objetivo: Abrir la vía a ayudas a familias, empresas y ayuntamientos.
+      instrumento: Declaración administrativa que habilita ayudas.
+      logica: Si se declara la zona, se pueden pagar ayudas con procedimientos rápidos.
+      criterios:
+        pertinencia: alta
+        diseno: alta
+        evaluabilidad: media
+      riesgos:
+      - Tramitación lenta de las ayudas.
+      indicadores: []
+      pendientes: []
+      primera_lectura: A los tres meses, con el balance de ayudas pagadas.
+      juicio: Paso previo necesario. Se completa con el decreto de 182 millones del 10 de noviembre.
+    marco:
+      ciclo: implementacion
+      lowi: distributiva
+      wilson: clientelar
+      hood:
+      - autoridad
+      nivel: multinivel
+      cambio: marginal
+      consenso: sin_votacion
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: Acuerdo del Consejo de Ministros. Sin votación parlamentaria.
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Interior (Protección Civil)
+        - Comunidades autónomas
+        - Ayuntamientos
+        no_gubernamentales:
+        - Vecinos y empresas afectados
+        internacionales: []
   - id: cm-1027-pacto-toledo
     titulo: Transferencia a la Seguridad Social
     forma: Acuerdo
     tema: pensiones
-    cifra: "2.090 M€"
+    cifra: 2.090 M€
     cifra_txt: para cumplir las recomendaciones del Pacto de Toledo
     que: Hacienda transfiere el dinero al Ministerio de Inclusión y Seguridad Social.
     quien: Pensionistas
     estado: aprobado
     vigilar: Cuánto crece el déficit de la Seguridad Social.
     exposicion:
-    - {indicador: mayores_pct, sentido: alto, lectura: Más mayores de 65, más peso de las pensiones.}
+    - indicador: mayores_pct
+      sentido: alto
+      lectura: Más mayores de 65
+      más peso de las pensiones.: null
+    - indicador: pensiones_minimos
+      sentido: alto
+      lectura: Donde más pensiones se completan hasta el mínimo, más pensionistas con pensiones bajas.
+    evaluacion:
+      fase: implantacion
+      problema: La Seguridad Social tiene déficit y el 21 % de la población supera los 65 años.
+      objetivo: Pasar al Estado gastos que no son pensiones contributivas, como recomienda el Pacto de Toledo.
+      instrumento: Transferencia presupuestaria.
+      logica: Si el Estado asume gastos impropios, las cuentas de la Seguridad Social se equilibran sin tocar pensiones.
+      criterios:
+        pertinencia: alta
+        diseno: alta
+        evaluabilidad: media
+      riesgos:
+      - Mueve el déficit de un balance a otro sin reducirlo.
+      indicadores:
+      - mayores_pct
+      - deuda_publica
+      - pension_media
+      - pensiones_minimos
+      pendientes: []
+      primera_lectura: Con el cierre de las cuentas públicas de 2026 (marzo de 2027).
+      juicio: 'Es contabilidad pública más que una medida con efecto en los ciudadanos: no cambia ninguna pensión.'
+    marco:
+      ciclo: implementacion
+      lowi: constitutiva
+      wilson: mayoritaria
+      hood:
+      - tesoro
+      nivel: central
+      cambio: marginal
+      consenso: sin_votacion
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: Acuerdo del Consejo de Ministros. Sin votación parlamentaria.
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Hacienda
+        - Seguridad Social
+        no_gubernamentales:
+        - Pensionistas
+        internacionales: []
   - id: cm-1027-transporte-islas
     titulo: Transporte en Canarias, Baleares, Ceuta y Melilla
     forma: Acuerdo
     tema: transporte
-    cifra: "120 M€"
+    cifra: 120 M€
     cifra_txt: del Fondo de Contingencia para subvenciones al transporte
     que: Cubre las ayudas al transporte en los territorios no peninsulares.
     quien: Residentes en las islas, Ceuta y Melilla
     estado: aprobado
     vigilar: Si se mantiene el descuento de residente en 2027.
-    zonas: [C05, C04, C18, C19]
+    zonas:
+    - C05
+    - C04
+    - C18
+    - C19
     zonas_txt: Canarias, Illes Balears, Ceuta y Melilla
-
-- fecha: "2026-11-03"
+    evaluacion:
+      fase: implantacion
+      problema: Los residentes en islas y en Ceuta y Melilla dependen del avión y el barco.
+      objetivo: Mantener los descuentos al transporte.
+      instrumento: 'Gasto: subvención.'
+      logica: Si el descuento se mantiene, el coste de desplazarse no sube.
+      criterios:
+        pertinencia: alta
+        diseno: media
+        evaluabilidad: baja
+      riesgos:
+      - Subvenciones al billete que pueden acabar en el precio.
+      indicadores: []
+      pendientes: []
+      primera_lectura: Con las cifras de pasajeros residentes de 2026.
+      juicio: Gasto recurrente que se cubre con el Fondo de Contingencia porque los presupuestos están prorrogados.
+    marco:
+      ciclo: implementacion
+      lowi: distributiva
+      wilson: clientelar
+      hood:
+      - tesoro
+      nivel: multinivel
+      cambio: marginal
+      consenso: sin_votacion
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: Acuerdo del Consejo de Ministros. Sin votación parlamentaria.
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Ministerio de Transportes
+        - Canarias, Baleares, Ceuta y Melilla
+        no_gubernamentales:
+        - Residentes
+        - Aerolíneas y navieras
+        internacionales: []
+- fecha: '2026-11-03'
   titulo: Urda, gafas para niños y Granada
   fuentes:
   - https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2026/20261103-referencia-rueda-de-prensa-ministros.aspx
@@ -223,53 +957,225 @@ consejos:
     titulo: Ayudas a las víctimas del accidente de Urda
     forma: Real Decreto-ley
     tema: emergencias
-    cifra: "30 M€"
+    cifra: 30 M€
     cifra_txt: 15 millones de ayudas urgentes y 15 de anticipos de seguros
     que: También limita el precio del transporte alternativo mientras está cortada la alta velocidad Madrid-Andalucía.
     quien: Víctimas y familias
     estado: convalidado
     vigilar: Cuándo se reabre la línea Madrid-Andalucía.
-    zonas: [P45]
+    zonas:
+    - P45
     zonas_txt: Toledo
+    norma: Real Decreto-ley 32/2026
+    boe: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23104
+    publicado: '2026-11-04'
+    vigor: '2026-11-04'
+    estado_fecha: '2026-11-18'
+    estado_fuente: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24293
+    evaluacion:
+      fase: implantacion
+      problema: El accidente ferroviario de Urda dejó víctimas y cortó la alta velocidad entre Madrid y Andalucía.
+      objetivo: Ayudar a las víctimas y limitar el coste del transporte alternativo.
+      instrumento: Gasto y regulación de precios.
+      logica: Si se adelantan ayudas e indemnizaciones, las familias no esperan años a los seguros.
+      criterios:
+        pertinencia: alta
+        diseno: alta
+        evaluabilidad: baja
+      riesgos: []
+      indicadores: []
+      pendientes: []
+      primera_lectura: Con la reapertura de la línea.
+      juicio: Respuesta rápida y bien acotada. Se evalúa por plazos de pago.
+    marco:
+      ciclo: implementacion
+      lowi: distributiva
+      wilson: clientelar
+      hood:
+      - tesoro
+      - autoridad
+      nivel: central
+      cambio: marginal
+      consenso: suficiente
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días hábiles para convalidarlo o derogarlo. Con las Cortes disueltas, vota la
+        Diputación Permanente.'
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Ministerio de Transportes
+        - Adif y Renfe
+        - Consorcio de Compensación de Seguros
+        no_gubernamentales:
+        - Víctimas y familias
+        - Viajeros
+        internacionales: []
   - id: cm-1103-plan-veo
     titulo: Plan Veo, gafas para menores
     forma: Real Decreto
     tema: familias
-    cifra: "100 €"
+    cifra: 100 €
     cifra_txt: por menor de hasta 16 años; 71,2 millones en 2026
     que: Ayuda para gafas y lentillas de niños y adolescentes.
     quien: Menores de 16 años
     estado: aprobado
     vigilar: Cuántas familias la piden donde la renta es más baja.
     exposicion:
-    - {indicador: renta_hogar, sentido: bajo, lectura: Menos renta por hogar, más peso tienen 100 euros.}
-    - {indicador: natalidad, sentido: alto, lectura: Más niños por adulto.}
+    - indicador: renta_hogar
+      sentido: bajo
+      lectura: Menos renta por hogar
+      más peso tienen 100 euros.: null
+    - indicador: natalidad
+      sentido: alto
+      lectura: Más niños por adulto.
+    evaluacion:
+      fase: implantacion
+      problema: Las gafas no están en la sanidad pública y pesan más en los hogares con menos renta.
+      objetivo: Que ningún menor se quede sin gafas por dinero.
+      instrumento: 'Transferencia: ayuda de 100 euros por menor.'
+      logica: Si la ayuda cubre parte del coste, más familias de renta baja corrigen la visión de sus hijos y mejora su rendimiento escolar.
+      criterios:
+        pertinencia: media
+        diseno: media
+        evaluabilidad: baja
+      riesgos:
+      - 'Ayuda universal y no ligada a la renta: llega también a quien no la necesita.'
+      indicadores:
+      - renta_hogar
+      - natalidad
+      - imv_menores
+      pendientes:
+      - Ayudas concedidas por provincia
+      primera_lectura: Con el balance de solicitudes de 2026.
+      juicio: Útil pero poco focalizada. Sería más eficaz si dependiera de la renta.
+    marco:
+      ciclo: implementacion
+      lowi: distributiva
+      wilson: clientelar
+      hood:
+      - tesoro
+      nivel: multinivel
+      cambio: marginal
+      consenso: sin_votacion
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: 'Real decreto: norma reglamentaria del Consejo de Ministros. No pasa por el Congreso.'
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Ministerio de Sanidad
+        - Comunidades autónomas
+        no_gubernamentales:
+        - Familias con menores
+        - Ópticas
+        internacionales: []
   - id: cm-1103-granada
     titulo: Peritajes por los terremotos de Granada
     forma: Acuerdo
     tema: emergencias
-    cifra: "72.000"
+    cifra: '72.000'
     cifra_txt: reclamaciones al Consorcio de Compensación de Seguros
     que: 4,1 millones para tasar los daños, sobre todo en viviendas.
     quien: Propietarios y comunidades de vecinos
     estado: aprobado
     vigilar: Tiempo de pago de las indemnizaciones.
-    zonas: [P18]
+    zonas:
+    - P18
     zonas_txt: Granada
+    evaluacion:
+      fase: implantacion
+      problema: Los terremotos de Granada causaron 72.000 reclamaciones al Consorcio de Seguros.
+      objetivo: Agilizar las tasaciones de daños.
+      instrumento: 'Gasto: refuerzo administrativo.'
+      logica: Si hay más peritos, se cobran antes las indemnizaciones.
+      criterios:
+        pertinencia: alta
+        diseno: alta
+        evaluabilidad: media
+      riesgos: []
+      indicadores: []
+      pendientes: []
+      primera_lectura: Con los plazos de pago del Consorcio.
+      juicio: Medida de gestión. Se evalúa por el tiempo de tramitación.
+    marco:
+      ciclo: implementacion
+      lowi: distributiva
+      wilson: clientelar
+      hood:
+      - organizacion
+      nivel: central
+      cambio: marginal
+      consenso: sin_votacion
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: Acuerdo del Consejo de Ministros. Sin votación parlamentaria.
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Hacienda
+        - Consorcio de Compensación de Seguros
+        no_gubernamentales:
+        - Propietarios
+        - Comunidades de vecinos
+        internacionales: []
   - id: cm-1103-formacion
     titulo: Formación para el empleo
     forma: Acuerdo
     tema: empleo
-    cifra: "111,7 M€"
+    cifra: 111,7 M€
     cifra_txt: más para la formación de trabajadores en las empresas
     que: Suplemento de crédito al Servicio Público de Empleo Estatal.
     quien: Trabajadores en activo
     estado: aprobado
     vigilar: Si llega a las provincias con más paro.
     exposicion:
-    - {indicador: paro, sentido: alto, lectura: Más paro, más necesidad de formación.}
-
-- fecha: "2026-11-10"
+    - indicador: paro
+      sentido: alto
+      lectura: Más paro
+      más necesidad de formación.: null
+    evaluacion:
+      fase: implantacion
+      problema: El paro está en el 10,2 % y la formación en las empresas no llega igual a todas las provincias.
+      objetivo: Ampliar la formación para el empleo.
+      instrumento: Gasto.
+      logica: Si más trabajadores se forman, mejora su empleabilidad.
+      criterios:
+        pertinencia: media
+        diseno: media
+        evaluabilidad: baja
+      riesgos:
+      - Formación que no se ajusta a lo que piden las empresas.
+      indicadores:
+      - paro
+      - afiliacion
+      - contratos_indefinidos
+      pendientes: []
+      primera_lectura: Con la memoria de Fundae de 2026.
+      juicio: Ampliación de crédito sin cambios de diseño. Difícil de evaluar sin datos de resultados por curso.
+    marco:
+      ciclo: implementacion
+      lowi: distributiva
+      wilson: clientelar
+      hood:
+      - tesoro
+      nivel: central
+      cambio: marginal
+      consenso: sin_votacion
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: Acuerdo del Consejo de Ministros. Sin votación parlamentaria.
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - SEPE
+        - Fundae
+        no_gubernamentales:
+        - Trabajadores
+        - Empresas
+        - Sindicatos y patronal
+        internacionales: []
+- fecha: '2026-11-10'
   titulo: Familias vulnerables y la DANA
   fuentes:
   - https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2026/20261110-referencia-rueda-de-prensa-ministros.aspx
@@ -278,42 +1184,277 @@ consejos:
     titulo: Ayudas a familias vulnerables y monoparentales
     forma: Real Decreto-ley
     tema: familias
-    cifra: "820 M€"
+    cifra: 820 M€
     cifra_txt: al año para más de 760.000 familias, unos tres millones de personas
     que: Crea un título oficial de familia monoparental válido en toda España.
     quien: Familias monoparentales y vulnerables
     estado: convalidado
     vigilar: Si baja el riesgo de pobreza infantil donde es más alto.
     exposicion:
-    - {indicador: pobreza, sentido: alto, lectura: Más riesgo de pobreza o exclusión.}
-    - {indicador: fin_de_mes, sentido: alto, lectura: Más hogares que no llegan a fin de mes.}
-    - {indicador: renta_hogar, sentido: bajo, lectura: Menos renta por hogar.}
+    - indicador: pobreza
+      sentido: alto
+      lectura: Más riesgo de pobreza o exclusión.
+    - indicador: fin_de_mes
+      sentido: alto
+      lectura: Más hogares que no llegan a fin de mes.
+    - indicador: renta_hogar
+      sentido: bajo
+      lectura: Menos renta por hogar.
+    - indicador: imv_mono_pc
+      sentido: alto
+      lectura: Más hogares monoparentales con el Ingreso Mínimo Vital, más familias que pueden pedir el título y sus ayudas.
+    norma: Real Decreto-ley 35/2026
+    boe: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23604
+    publicado: '2026-11-11'
+    vigor: '2026-11-12'
+    estado_fecha: '2026-11-18'
+    estado_fuente: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24296
+    evaluacion:
+      fase: implantacion
+      problema: Las familias con un solo adulto tienen el mayor riesgo de pobreza y no tenían reconocimiento oficial común en toda España.
+      objetivo: Reconocer a las familias monoparentales y equiparar las de dos hijos con las numerosas.
+      instrumento: 'Mixto: reconocimiento legal, beneficios fiscales y prestaciones.'
+      logica: Si tienen un título oficial, acceden a los mismos descuentos y ayudas que las familias numerosas, y baja su riesgo de pobreza.
+      criterios:
+        pertinencia: alta
+        diseno: alta
+        evaluabilidad: media
+      riesgos:
+      - Que las comunidades tarden en expedir el título y los beneficios no lleguen.
+      indicadores:
+      - pobreza
+      - fin_de_mes
+      - renta_hogar
+      - imv_monoparentales
+      - gastos_imprevistos
+      pendientes:
+      - Títulos de familia monoparental expedidos por comunidad
+      - Hogares monoparentales en riesgo de pobreza (ECV)
+      primera_lectura: Junio de 2027 (ECV 2026), aunque el efecto pleno se verá en la ECV de 2027.
+      juicio: 'Una de las medidas mejor justificadas del periodo: el problema está medido, la población está bien definida y la medida actúa sobre ella. Su eficacia depende de que el título se expida rápido.'
+      primeros_datos: En vigor desde el 12 de noviembre y convalidado el 18. Aún no hay títulos expedidos publicados.
+    marco:
+      ciclo: implementacion
+      lowi: redistributiva
+      wilson: clientelar
+      hood:
+      - autoridad
+      - tesoro
+      nivel: multinivel
+      cambio: profundo
+      consenso: suficiente
+      prevision: exigente
+      prevision_txt: 'Cambio profundo: exige adaptación de quienes la aplican y de los afectados.'
+      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días hábiles para convalidarlo o derogarlo. Con las Cortes disueltas, vota la
+        Diputación Permanente.'
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Ministerio de Derechos Sociales
+        - Hacienda
+        - Comunidades autónomas (expiden el título)
+        no_gubernamentales:
+        - Familias monoparentales
+        - Asociaciones de familias
+        internacionales: []
   - id: cm-1110-dana
     titulo: Medidas urgentes por la DANA "Adam"
     forma: Real Decreto-ley
     tema: emergencias
-    cifra: "182,2 M€"
+    cifra: 182,2 M€
     cifra_txt: con 5.000 euros por autónomo y 10.000 por pyme afectada
     que: Ayudas directas a negocios, agricultores asegurados y ayuntamientos.
     quien: Autónomos, pymes, agricultores y vecinos afectados
     estado: convalidado
     vigilar: Cuántas ayudas se han pagado a los tres meses.
-    zonas: [P46, P03, P07]
+    zonas:
+    - P46
+    - P03
+    - P07
     zonas_txt: Sur de Valencia, norte de Alicante e Illes Balears, entre otras zonas
+    norma: Real Decreto-ley 33/2026
+    boe: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23602
+    publicado: '2026-11-11'
+    vigor: '2026-11-12'
+    estado_fecha: '2026-11-18'
+    estado_fuente: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24294
+    evaluacion:
+      fase: implantacion
+      problema: La DANA de octubre dañó negocios, cosechas y servicios municipales.
+      objetivo: Ayudar a reabrir negocios y reparar daños.
+      instrumento: 'Gasto: ayudas directas a tanto alzado.'
+      logica: Si la ayuda llega rápido, los negocios no cierran.
+      criterios:
+        pertinencia: alta
+        diseno: media
+        evaluabilidad: media
+      riesgos:
+      - Ayudas iguales para daños muy distintos.
+      indicadores:
+      - empresas_pc
+      - autonomos
+      pendientes:
+      - Ayudas pagadas por municipio
+      primera_lectura: A los tres meses, con las ayudas pagadas.
+      juicio: Las ayudas a tanto alzado (5.000 y 10.000 euros) son rápidas pero poco precisas. Se evaluará por el porcentaje pagado y el cierre de empresas en las zonas afectadas.
+    marco:
+      ciclo: implementacion
+      lowi: distributiva
+      wilson: clientelar
+      hood:
+      - tesoro
+      nivel: multinivel
+      cambio: marginal
+      consenso: suficiente
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días hábiles para convalidarlo o derogarlo. Con las Cortes disueltas, vota la
+        Diputación Permanente.'
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Hacienda
+        - Interior
+        - Comunitat Valenciana e Illes Balears
+        - Ayuntamientos
+        no_gubernamentales:
+        - Autónomos y pymes
+        - Agricultores
+        - Vecinos
+        internacionales: []
+    exposicion: []
   - id: cm-1110-agua
     titulo: Desaladoras y obras de agua
     forma: Acuerdo
     tema: agua
-    cifra: "1.263 M€"
+    cifra: 1.263 M€
     cifra_txt: en ampliaciones de capital de Acuamed, más 206 millones de subvenciones
     que: Desaladoras y obras hidráulicas en el Mediterráneo y Canarias.
     quien: Vecinos y regantes de zonas con escasez de agua
     estado: aprobado
     vigilar: Plazos de las desaladoras y precio del agua.
-    zonas: [P38, P17, P08, P03, P30]
+    zonas:
+    - P38
+    - P17
+    - P08
+    - P03
+    - P30
     zonas_txt: Tenerife, Girona, Barcelona, Torrevieja y Águilas
-
-- fecha: "2026-11-17"
+    evaluacion:
+      fase: implantacion
+      problema: El Mediterráneo y Canarias sufren escasez de agua.
+      objetivo: Ampliar desaladoras y obras hidráulicas.
+      instrumento: Inversión pública.
+      logica: Si hay más agua desalada, baja la dependencia de las lluvias y de los trasvases.
+      criterios:
+        pertinencia: alta
+        diseno: media
+        evaluabilidad: baja
+      riesgos:
+      - Coste de la energía de las desaladoras y precio final del agua.
+      indicadores:
+      - empleo_agrario
+      pendientes: []
+      primera_lectura: Cuando entren en servicio las obras (años).
+      juicio: Inversión de largo plazo. Hoy solo se puede evaluar el calendario de obra.
+    marco:
+      ciclo: implementacion
+      lowi: distributiva
+      wilson: clientelar
+      hood:
+      - organizacion
+      - tesoro
+      nivel: multinivel
+      cambio: marginal
+      consenso: sin_votacion
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: Acuerdo del Consejo de Ministros. Sin votación parlamentaria.
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Ministerio para la Transición Ecológica
+        - Acuamed (empresa pública)
+        - Comunidades autónomas
+        no_gubernamentales:
+        - Regantes
+        - Vecinos
+        - Constructoras
+        internacionales:
+        - Unión Europea (fondos)
+    exposicion:
+    - indicador: afiliados_agrarios_pct
+      sentido: alto
+      lectura: Más empleo agrario, más depende la provincia del agua de riego.
+  - id: cm-1110-dependencia
+    titulo: Más dinero para la dependencia
+    forma: Real Decreto-ley
+    tema: cuidados
+    cifra: 7.240 M€
+    cifra_txt: de gasto del Estado en dependencia en 2027, récord según el Gobierno
+    que: Sube las cuantías del nivel mínimo que paga el Estado por cada persona dependiente y fija el nivel acordado con las comunidades para 2027.
+    quien: Personas en situación de dependencia y sus familias
+    estado: convalidado
+    vigilar: Si baja la lista de espera y el tiempo hasta recibir la ayuda en cada comunidad.
+    exposicion:
+    - indicador: mayores_pct
+      sentido: alto
+      lectura: Más mayores de 65, más personas dependientes.
+    - indicador: dependencia_pc
+      sentido: alto
+      lectura: Donde más gente espera la ayuda en proporción a sus mayores, más se notará el dinero nuevo.
+    norma: Real Decreto-ley 36/2026
+    boe: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23605
+    publicado: '2026-11-11'
+    vigor: '2026-11-12'
+    estado_fecha: '2026-11-18'
+    estado_fuente: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24297
+    evaluacion:
+      fase: implantacion
+      problema: Miles de personas esperan meses para recibir la ayuda a la que tienen derecho; la lista de espera bajó un 22,7 % en un año, pero sigue alta.
+      objetivo: Financiar más a las comunidades por cada persona dependiente para acortar la espera.
+      instrumento: Transferencia a comunidades.
+      logica: Si el Estado paga más por persona atendida, las comunidades resuelven más expedientes.
+      criterios:
+        pertinencia: alta
+        diseno: media
+        evaluabilidad: media
+      riesgos:
+      - Que el dinero sustituya gasto autonómico en lugar de sumarse.
+      indicadores:
+      - mayores_pct
+      - dependencia
+      - dependencia_pc
+      - cuidadores
+      pendientes:
+      - Tiempo medio de tramitación
+      primera_lectura: Cada mes, con las estadísticas del IMSERSO.
+      juicio: 'Bien orientada y con un indicador claro: la lista de espera. Gran parte del dinero llega en 2027, así que el efecto se verá el año que viene.'
+    marco:
+      ciclo: implementacion
+      lowi: redistributiva
+      wilson: clientelar
+      hood:
+      - tesoro
+      nivel: multinivel
+      cambio: marginal
+      consenso: suficiente
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días hábiles para convalidarlo o derogarlo. Con las Cortes disueltas, vota la
+        Diputación Permanente.'
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Ministerio de Derechos Sociales
+        - IMSERSO
+        - Comunidades autónomas (gestionan)
+        no_gubernamentales:
+        - Personas dependientes
+        - Familias cuidadoras
+        - Empresas de cuidados
+        internacionales: []
+- fecha: '2026-11-17'
   titulo: El salario mínimo de 2027
   fuentes:
   - https://www.democrata.es/actualidad/consejo-ministros-17-noviembre-2026/
@@ -322,76 +1463,392 @@ consejos:
     titulo: Salario mínimo de 2027
     forma: Real Decreto
     tema: empleo
-    cifra: "1.286 €"
+    cifra: 1.286 €
     cifra_txt: al mes en 14 pagas (18.004 al año), un 5,3 % más
     que: Desde el 1 de enero. 10,06 euros la hora para empleadas de hogar.
     quien: Trabajadores con el sueldo más bajo
     estado: aprobado
     vigilar: Si sube el empleo o el paro en las provincias con sueldos más bajos.
     exposicion:
-    - {indicador: renta_hogar, sentido: bajo, lectura: Menos renta, más trabajadores cerca del salario mínimo.}
-    - {indicador: pib_pc, sentido: bajo, lectura: Menos PIB por habitante, más pesa la subida en los costes de las empresas.}
-    - {indicador: paro, sentido: alto, lectura: Más paro, más riesgo de que la subida frene contrataciones.}
+    - indicador: renta_hogar
+      sentido: bajo
+      lectura: Menos renta
+      más trabajadores cerca del salario mínimo.: null
+    - indicador: paro
+      sentido: alto
+      lectura: Más paro
+      más riesgo de que la subida frene contrataciones.: null
+    - indicador: salarios_bajos
+      sentido: alto
+      lectura: Donde más asalariados están en los salarios más bajos, a más gente le sube el sueldo.
+    norma: Real Decreto 1013/2026
+    boe: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24189
+    publicado: '2026-11-19'
+    vigor: '2027-01-01'
+    efectos: '2027-01-01'
+    evaluacion:
+      fase: ex_ante
+      problema: El salario mínimo pierde poder de compra con la inflación en el 4,1 %.
+      objetivo: Subirlo un 5,3 %, hasta 1.286 euros al mes en 14 pagas.
+      instrumento: Regulación del salario.
+      logica: Si sube el sueldo mínimo, suben los ingresos de los trabajadores peor pagados; si la subida es mayor que la productividad, algunas empresas contratan menos.
+      criterios:
+        pertinencia: alta
+        diseno: media
+        evaluabilidad: alta
+      riesgos:
+      - Menos contratación en provincias con sueldos y productividad bajos.
+      - Más economía sumergida en el empleo del hogar y el campo.
+      indicadores:
+      - paro
+      - renta_hogar
+      - ipc
+      - salarios_bajos
+      - salario_medio
+      - afiliacion
+      pendientes: []
+      primera_lectura: Abril de 2027, con la EPA del primer trimestre; la afiliación mensual da una pista antes.
+      juicio: 'La subida real ronda el 1,2 % tras la inflación. El riesgo está en el territorio: pesa más donde la renta y el PIB por habitante son bajos. Es la medida con mejor punto de partida para evaluar.'
+    marco:
+      ciclo: legitimada
+      lowi: regulatoria
+      wilson: grupos
+      hood:
+      - autoridad
+      nivel: central
+      cambio: marginal
+      consenso: sin_votacion
+      prevision: exigente
+      prevision_txt: 'Cambio marginal, pero con actores enfrentados: el consenso entre quienes la aplican y los afectados es bajo.'
+      aprobacion: 'Real decreto: norma reglamentaria del Consejo de Ministros. No pasa por el Congreso.'
+      relacion: conflicto
+      actores:
+        gubernamentales:
+        - Ministerio de Trabajo
+        - Inspección de Trabajo
+        no_gubernamentales:
+        - Trabajadores con sueldo bajo
+        - Sindicatos
+        - Patronal (CEOE, Cepyme)
+        - Empleadas de hogar
+        internacionales: []
   - id: cm-1117-irpf-smi
     decreto: rdl-1117-financiacion
     titulo: Sin IRPF para quien cobra el salario mínimo
     forma: Real Decreto-ley
     tema: impuestos
-    cifra: "2,7 M"
+    cifra: 2,7 M
     cifra_txt: de contribuyentes beneficiados, según el Gobierno
     que: Deducción decreciente hasta 23.172 euros de renta.
     quien: Asalariados con sueldos bajos
     estado: convalidado
     vigilar: Recaudación del IRPF en 2027.
     exposicion:
-    - {indicador: renta_hogar, sentido: bajo, lectura: Menos renta, más contribuyentes con la deducción.}
+    - indicador: renta_hogar
+      sentido: bajo
+      lectura: Menos renta
+      más contribuyentes con la deducción.: null
+    - indicador: salarios_bajos
+      sentido: alto
+      lectura: Más asalariados con sueldos bajos, más gente que deja de pagar IRPF.
+    norma: Real Decreto-ley 38/2026
+    boe: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24120
+    publicado: '2026-11-18'
+    vigor: '2026-11-19'
+    efectos: '2027-01-01'
+    estado_fecha: '2026-11-26'
+    estado_fuente: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25021
+    evaluacion:
+      fase: ex_ante
+      problema: Con la subida del salario mínimo, quienes lo cobran empezarían a pagar IRPF.
+      objetivo: Que el salario mínimo siga sin tributar.
+      instrumento: 'Beneficio fiscal: deducción.'
+      logica: Si no tributan, la subida bruta llega entera al bolsillo.
+      criterios:
+        pertinencia: alta
+        diseno: alta
+        evaluabilidad: media
+      riesgos:
+      - Coste recaudatorio y escalón fiscal para quien gana algo más.
+      indicadores:
+      - renta_hogar
+      - salarios_bajos
+      pendientes: []
+      primera_lectura: Con la campaña de la renta de 2027, en 2028.
+      juicio: Coherente con la subida del salario mínimo. Su efecto real se verá cuando se declare la renta de 2027.
+    marco:
+      ciclo: legitimada
+      lowi: redistributiva
+      wilson: clientelar
+      hood:
+      - tesoro
+      nivel: central
+      cambio: marginal
+      consenso: suficiente
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días hábiles para convalidarlo o derogarlo. Con las Cortes disueltas, vota la
+        Diputación Permanente.'
+      relacion: competencia
+      actores:
+        gubernamentales:
+        - Hacienda
+        - Agencia Tributaria
+        no_gubernamentales:
+        - Asalariados con sueldo bajo
+        internacionales: []
   - id: cm-1117-financiacion
     decreto: rdl-1117-financiacion
     titulo: Entregas a cuenta a comunidades y ayuntamientos
     forma: Real Decreto-ley
     tema: territorios
-    cifra: "170.529 M€"
+    cifra: 170.529 M€
     cifra_txt: para las comunidades en 2027, un 8,1 % más; 31.826 para los ayuntamientos
     que: Con la liquidación de 2025, las comunidades recibirán 185.593 millones.
     quien: Comunidades autónomas y ayuntamientos
     estado: convalidado
     vigilar: Si las comunidades lo usan para sanidad y educación o para bajar deuda.
+    norma: Real Decreto-ley 38/2026
+    boe: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24120
+    publicado: '2026-11-18'
+    vigor: '2027-01-01'
+    efectos: '2027-01-01'
+    estado_fecha: '2026-11-26'
+    estado_fuente: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25021
+    evaluacion:
+      fase: ex_ante
+      problema: Las comunidades pagan sanidad, educación y dependencia y necesitan saber con qué dinero cuentan en 2027.
+      objetivo: Anticipar 170.529 millones a las comunidades, un 8,1 % más.
+      instrumento: Financiación territorial.
+      logica: Si saben lo que recibirán, pueden planificar el gasto aunque no haya presupuestos.
+      criterios:
+        pertinencia: alta
+        diseno: media
+        evaluabilidad: media
+      riesgos:
+      - Sin presupuestos generales, se actualiza con los datos de recaudación previstos.
+      indicadores:
+      - deuda_publica
+      pendientes: []
+      primera_lectura: Con la liquidación de 2027, en 2029.
+      juicio: Gestión ordinaria necesaria con presupuestos prorrogados.
+    marco:
+      ciclo: legitimada
+      lowi: constitutiva
+      wilson: mayoritaria
+      hood:
+      - tesoro
+      nivel: multinivel
+      cambio: marginal
+      consenso: suficiente
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días hábiles para convalidarlo o derogarlo. Con las Cortes disueltas, vota la
+        Diputación Permanente.'
+      relacion: competencia
+      actores:
+        gubernamentales:
+        - Hacienda
+        - Comunidades autónomas
+        - Ayuntamientos
+        no_gubernamentales:
+        - Usuarios de sanidad, educación y servicios sociales
+        internacionales: []
   - id: cm-1117-funcionarios
     titulo: Subida del sueldo de los empleados públicos
     forma: Real Decreto-ley
     tema: empleo
-    cifra: "4,5 %"
+    cifra: 4,5 %
     cifra_txt: en 2027 para unos 546.000 empleados del Estado
     que: Más un 0,5 % según la inflación definitiva.
     quien: Empleados públicos
     estado: convalidado
     vigilar: Coste para el presupuesto prorrogado.
+    norma: Real Decreto-ley 37/2026
+    boe: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24119
+    publicado: '2026-11-18'
+    vigor: '2026-11-19'
+    efectos: '2027-01-01'
+    estado_fecha: '2026-11-26'
+    estado_fuente: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25020
+    evaluacion:
+      fase: ex_ante
+      problema: Los sueldos públicos pierden poder de compra con la inflación.
+      objetivo: Subirlos un 4,5 % en 2027.
+      instrumento: Gasto de personal.
+      logica: Si suben, se mantiene el poder de compra de 546.000 empleados.
+      criterios:
+        pertinencia: media
+        diseno: media
+        evaluabilidad: alta
+      riesgos:
+      - Coste sin presupuesto aprobado.
+      indicadores:
+      - ipc
+      - empleados_estado
+      - estado_pc
+      - empleo_publico
+      pendientes: []
+      primera_lectura: Con la ejecución presupuestaria de 2027.
+      juicio: Mantiene el poder de compra si la inflación baja del 4,5 %.
+    marco:
+      ciclo: legitimada
+      lowi: distributiva
+      wilson: clientelar
+      hood:
+      - tesoro
+      nivel: central
+      cambio: marginal
+      consenso: suficiente
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días hábiles para convalidarlo o derogarlo. Con las Cortes disueltas, vota la
+        Diputación Permanente.'
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Hacienda (Función Pública)
+        no_gubernamentales:
+        - Empleados públicos
+        - Sindicatos de la función pública
+        internacionales: []
+    exposicion:
+    - indicador: estado_pc
+      sentido: alto
+      lectura: Donde hay más empleados del Estado por cada afiliado, más gente cobra la subida.
+    - indicador: empleo_publico
+      sentido: alto
+      lectura: Más peso del empleo público, más se nota en la economía local.
   - id: cm-1117-transparencia
     titulo: Transparencia salarial
     forma: Real Decreto-ley
     tema: empleo
-    cifra: "6 meses"
+    cifra: 6 meses
     cifra_txt: máximo del periodo de prueba
     que: Las ofertas de empleo deberán decir el sueldo y no se podrá preguntar por el salario anterior.
     quien: Trabajadores y personas que buscan empleo
     estado: convalidado
     vigilar: Si se reduce la brecha salarial entre hombres y mujeres.
     exposicion:
-    - {indicador: paro_juvenil, sentido: alto, lectura: Más jóvenes buscando su primer empleo.}
+    - indicador: paro_juvenil
+      sentido: alto
+      lectura: Más jóvenes buscando su primer empleo.
+    - indicador: brecha_salarial
+      sentido: bajo
+      lectura: Donde las mujeres cobran menos por cada 100 euros de los hombres, más margen tiene la transparencia salarial.
+    - indicador: temporalidad
+      sentido: alto
+      lectura: Más contratos temporales, más gente afectada por el periodo de prueba.
+    norma: Real Decreto-ley 39/2026
+    boe: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24121
+    publicado: '2026-11-18'
+    vigor: '2026-11-19'
+    estado_fecha: '2026-11-26'
+    estado_fuente: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25022
+    evaluacion:
+      fase: implantacion
+      problema: La brecha salarial entre hombres y mujeres persiste y los periodos de prueba largos dejan desprotegidos a los nuevos contratados.
+      objetivo: Transponer la directiva europea de transparencia salarial.
+      instrumento: Regulación laboral.
+      logica: Si las ofertas publican el sueldo y no se pregunta el anterior, se reduce la discriminación salarial.
+      criterios:
+        pertinencia: alta
+        diseno: alta
+        evaluabilidad: baja
+      riesgos:
+      - Cumplimiento desigual en las pymes.
+      indicadores:
+      - paro_juvenil
+      - brecha_salarial
+      - temporalidad
+      - contratos_indefinidos
+      pendientes: []
+      primera_lectura: Con la Encuesta de Estructura Salarial de 2027.
+      juicio: Obligatoria por la Unión Europea. Su efecto en la brecha tardará años en verse.
+    marco:
+      ciclo: implementacion
+      lowi: regulatoria
+      wilson: emprendedora
+      hood:
+      - autoridad
+      - nodalidad
+      nivel: central
+      cambio: profundo
+      consenso: suficiente
+      prevision: exigente
+      prevision_txt: 'Cambio profundo: exige adaptación de quienes la aplican y de los afectados.'
+      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días hábiles para convalidarlo o derogarlo. Con las Cortes disueltas, vota la
+        Diputación Permanente.'
+      relacion: competencia
+      actores:
+        gubernamentales:
+        - Ministerio de Trabajo
+        - Inspección de Trabajo
+        no_gubernamentales:
+        - Trabajadores y candidatos
+        - Empresas
+        - Sindicatos y patronal
+        internacionales:
+        - Unión Europea (directiva de transparencia salarial)
   - id: cm-1117-telecos
     titulo: Internet de 100 megas como servicio universal
     forma: Real Decreto
     tema: digital
-    cifra: "100 Mbps"
+    cifra: 100 Mbps
     cifra_txt: velocidad mínima garantizada (antes 10)
     que: Tarifa asequible o un 25 % de descuento para hogares con ingreso mínimo vital.
     quien: Hogares sin buena conexión y familias con ingreso mínimo vital
     estado: aprobado
     vigilar: Cuántos hogares piden la tarifa social.
     exposicion:
-    - {indicador: pobreza, sentido: alto, lectura: Más hogares que pueden pedir la tarifa social.}
-
-- fecha: "2026-11-20"
+    - indicador: pobreza
+      sentido: alto
+      lectura: Más hogares que pueden pedir la tarifa social.
+    norma: Real Decreto 1026/2026
+    boe: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24190
+    publicado: '2026-11-19'
+    vigor: '2027-01-01'
+    efectos: '2027-01-01'
+    evaluacion:
+      fase: ex_ante
+      problema: Hay zonas rurales sin conexión rápida y hogares que no pueden pagarla.
+      objetivo: Garantizar 100 megas a todos y una tarifa social.
+      instrumento: 'Regulación: obligación de servicio universal.'
+      logica: Si la conexión es un derecho, se cierra la brecha digital.
+      criterios:
+        pertinencia: media
+        diseno: alta
+        evaluabilidad: baja
+      riesgos: []
+      indicadores:
+      - pobreza
+      pendientes: []
+      primera_lectura: En 2027, con las solicitudes de la tarifa social.
+      juicio: Entra en vigor el 1 de enero. Medida de largo plazo.
+    marco:
+      ciclo: legitimada
+      lowi: regulatoria
+      wilson: emprendedora
+      hood:
+      - autoridad
+      nivel: central
+      cambio: marginal
+      consenso: sin_votacion
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: 'Real decreto: norma reglamentaria del Consejo de Ministros. No pasa por el Congreso.'
+      relacion: competencia
+      actores:
+        gubernamentales:
+        - Ministerio para la Transformación Digital
+        - CNMC
+        no_gubernamentales:
+        - Hogares rurales
+        - Familias con ingreso mínimo vital
+        - Operadoras
+        internacionales:
+        - Unión Europea (código de comunicaciones)
+- fecha: '2026-11-20'
   titulo: El precio del CO2 en casas y coches
   fuentes:
   - https://www.democrata.es/actualidad/consejo-ministros-20-noviembre-2026/
@@ -400,17 +1857,76 @@ consejos:
     titulo: Mercado de CO2 para calefacción y carburantes
     forma: Real Decreto-ley
     tema: energia
-    cifra: "6.800 M€"
+    cifra: 6.800 M€
     cifra_txt: del Fondo Social para el Clima a los que podría optar España hasta 2032
     que: Desde 2028 los proveedores de combustibles pagarán por el CO2 de edificios y transporte por carretera.
     quien: Hogares y transportistas, a través del precio del combustible
     estado: convalidado
     vigilar: Cuánto sube la factura de calefacción y carburantes y a quién llega el Fondo Social.
     exposicion:
-    - {indicador: peso_energia, sentido: alto, lectura: Donde la energía pesa más en el gasto.}
-    - {indicador: renta_hogar, sentido: bajo, lectura: Menos renta, menos margen para pagar más.}
-
-- fecha: "2026-11-24"
+    - indicador: peso_energia
+      sentido: alto
+      lectura: Donde la energía pesa más en el gasto.
+    - indicador: renta_hogar
+      sentido: bajo
+      lectura: Menos renta
+      menos margen para pagar más.: null
+    - indicador: pobreza_energetica
+      sentido: alto
+      lectura: Donde más hogares no pueden calentar la casa, más dura será una calefacción más cara.
+    norma: Real Decreto-ley 41/2026
+    boe: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24438
+    publicado: '2026-11-21'
+    vigor: '2026-11-22'
+    efectos: '2028-01-01'
+    estado_fecha: '2026-11-26'
+    estado_fuente: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25024
+    evaluacion:
+      fase: ex_ante
+      problema: La Unión Europea pondrá precio al CO2 de la calefacción y los carburantes desde 2028.
+      objetivo: Trasponer el mercado de emisiones y poder optar al Fondo Social para el Clima.
+      instrumento: Regulación de mercado e impuesto implícito.
+      logica: Si el CO2 cuesta, se consume menos combustible fósil; el Fondo compensa a los hogares vulnerables.
+      criterios:
+        pertinencia: alta
+        diseno: media
+        evaluabilidad: media
+      riesgos:
+      - Subida de la factura en hogares de renta baja antes de que llegue la compensación.
+      indicadores:
+      - peso_energia
+      - renta_hogar
+      - ipc_electricidad
+      - pobreza_energetica
+      pendientes: []
+      primera_lectura: En 2028, cuando empiece a aplicarse.
+      juicio: Obligatoria por la Unión Europea. El reto es que el Fondo Social llegue a los hogares antes que la subida del precio.
+    marco:
+      ciclo: legitimada
+      lowi: regulatoria
+      wilson: emprendedora
+      hood:
+      - autoridad
+      - tesoro
+      nivel: central
+      cambio: profundo
+      consenso: suficiente
+      prevision: exigente
+      prevision_txt: 'Cambio profundo, pero con actores enfrentados: el consenso entre quienes la aplican y los afectados es bajo.'
+      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días hábiles para convalidarlo o derogarlo. Con las Cortes disueltas, vota la
+        Diputación Permanente.'
+      relacion: conflicto
+      actores:
+        gubernamentales:
+        - Ministerio para la Transición Ecológica
+        - Hacienda
+        no_gubernamentales:
+        - Hogares
+        - Transportistas
+        - Distribuidores de combustibles
+        internacionales:
+        - Unión Europea (ETS2 y Fondo Social para el Clima)
+- fecha: '2026-11-24'
   titulo: El último Consejo antes de votar
   nota: Cinco días antes de las elecciones. Los cuatro decretos-ley se votan el 22 de diciembre; si no se convalidan, decaen.
   fuentes:
@@ -422,73 +1938,338 @@ consejos:
     titulo: Permisos de nacimiento y duelo
     forma: Real Decreto-ley
     tema: familias
-    cifra: "20 semanas"
+    cifra: 20 semanas
     cifra_txt: de permiso por nacimiento para cada progenitor (34 en familias monoparentales)
     que: Diez días por la muerte de un familiar cercano y un día para acompañar a quien recibe la eutanasia.
     quien: Trabajadores que tienen hijos o pierden a un familiar
     estado: pendiente
-    estado_fecha: "2026-12-22"
+    estado_fecha: '2026-12-22'
     vigilar: Si se convalida el 22 de diciembre y si cambia la natalidad.
     exposicion:
-    - {indicador: natalidad, sentido: alto, lectura: Más nacimientos por adulto, más permisos.}
-    - {indicador: jovenes_pct, sentido: alto, lectura: Más población en edad de tener hijos.}
+    - indicador: natalidad
+      sentido: alto
+      lectura: Más nacimientos por adulto
+      más permisos.: null
+    - indicador: jovenes_pct
+      sentido: alto
+      lectura: Más población en edad de tener hijos.
+    norma: Real Decreto-ley 42/2026
+    boe: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24700
+    publicado: '2026-11-25'
+    vigor: '2026-11-26'
+    efectos: '2027-03-01'
+    evaluacion:
+      fase: ex_ante
+      problema: La natalidad está en 7,6 nacimientos por cada mil habitantes y los permisos españoles siguen por debajo de los de los países nórdicos.
+      objetivo: Alargar los permisos y crear el de duelo.
+      instrumento: Prestaciones de la Seguridad Social.
+      logica: Si cuidar a un hijo cuesta menos en tiempo e ingresos, se reparte mejor el cuidado y puede subir la natalidad.
+      criterios:
+        pertinencia: alta
+        diseno: alta
+        evaluabilidad: alta
+      riesgos:
+      - Puede decaer si no se convalida el 22 de diciembre.
+      indicadores:
+      - natalidad
+      - jovenes_pct
+      pendientes: []
+      primera_lectura: Las semanas nuevas se pueden pedir desde el 1 de marzo de 2027; efecto en natalidad, años.
+      juicio: Bien diseñada, pero pendiente del Congreso. Si se convalida, se aplicará a nacimientos desde el 26 de noviembre.
+    marco:
+      ciclo: legitimacion
+      lowi: redistributiva
+      wilson: clientelar
+      hood:
+      - autoridad
+      - tesoro
+      nivel: central
+      cambio: marginal
+      consenso: en_duda
+      prevision: incierta
+      prevision_txt: Depende de la convalidación del 22 de diciembre.
+      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días hábiles para convalidarlo o derogarlo. Con las Cortes disueltas, vota la
+        Diputación Permanente.'
+      relacion: competencia
+      actores:
+        gubernamentales:
+        - Ministerio de Trabajo
+        - Seguridad Social
+        - Congreso
+        no_gubernamentales:
+        - Madres y padres trabajadores
+        - Empresas
+        internacionales:
+        - Unión Europea (directiva de conciliación)
   - id: cm-1124-banca
     decreto: rdl-1124-banca
     titulo: Prórroga del impuesto a la banca
     forma: Real Decreto-ley
     tema: impuestos
-    cifra: "1.400 M€"
+    cifra: 1.400 M€
     cifra_txt: previstos en 2027, para vivienda asequible
     que: El reparto entre comunidades se liga a acuerdos de vivienda, no al PIB.
     quien: Bancos; comunidades que firmen acuerdos de vivienda
     estado: pendiente
-    estado_fecha: "2026-12-22"
+    estado_fecha: '2026-12-22'
     vigilar: Si se convalida y qué comunidades firman los acuerdos.
     exposicion:
-    - {indicador: hogares_alquiler, sentido: alto, lectura: Más hogares de alquiler, más necesidad de vivienda asequible.}
+    - indicador: hogares_alquiler
+      sentido: alto
+      lectura: Más hogares de alquiler
+      más necesidad de vivienda asequible.: null
+    norma: Real Decreto-ley 43/2026
+    boe: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701
+    publicado: '2026-11-25'
+    vigor: '2026-11-26'
+    efectos: '2027-01-01'
+    evaluacion:
+      fase: ex_ante
+      problema: Los bancos tienen beneficios récord por los tipos de interés y falta vivienda asequible.
+      objetivo: Prorrogar el impuesto un año y destinar lo recaudado a vivienda.
+      instrumento: 'Fiscal: impuesto finalista.'
+      logica: Si los bancos pagan más, hay más dinero para vivienda asequible en las comunidades que firmen acuerdos.
+      criterios:
+        pertinencia: media
+        diseno: media
+        evaluabilidad: media
+      riesgos:
+      - Que el impuesto se traslade a comisiones.
+      - Que no se convalide y decaiga.
+      indicadores:
+      - hogares_alquiler
+      - retrasos_vivienda
+      pendientes: []
+      primera_lectura: Con la recaudación de 2027.
+      juicio: Pendiente del Congreso. Ligar el reparto a acuerdos de vivienda es una novedad que habrá que vigilar.
+    marco:
+      ciclo: legitimacion
+      lowi: redistributiva
+      wilson: emprendedora
+      hood:
+      - tesoro
+      nivel: multinivel
+      cambio: marginal
+      consenso: en_duda
+      prevision: incierta
+      prevision_txt: Depende de la convalidación del 22 de diciembre.
+      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días hábiles para convalidarlo o derogarlo. Con las Cortes disueltas, vota la
+        Diputación Permanente.'
+      relacion: conflicto
+      actores:
+        gubernamentales:
+        - Hacienda
+        - Comunidades autónomas que firmen acuerdos de vivienda
+        - Congreso
+        no_gubernamentales:
+        - Bancos (AEB, CECA)
+        - Inquilinos
+        internacionales:
+        - Banco Central Europeo
   - id: cm-1124-autonomos
     decreto: rdl-1124-banca
     titulo: Rebaja fiscal a los autónomos
     forma: Real Decreto-ley
     tema: impuestos
-    cifra: "465 M€"
+    cifra: 465 M€
     cifra_txt: de rebaja; IVA anual para quien factura menos de 85.000 euros
     que: Los gastos de difícil justificación pasan del 5 % al 10 % y Verifactu se retrasa a octubre de 2028.
     quien: Autónomos
     estado: pendiente
-    estado_fecha: "2026-12-22"
+    estado_fecha: '2026-12-22'
     vigilar: Si se convalida junto al impuesto a la banca.
     exposicion:
-    - {indicador: autonomos_pc, sentido: alto, lectura: Más empresas sin asalariados por adulto.}
+    - indicador: autonomos_pct
+      sentido: alto
+      lectura: Donde más pesan los autónomos en el empleo, más se nota la rebaja.
+    norma: Real Decreto-ley 43/2026
+    boe: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701
+    publicado: '2026-11-25'
+    vigor: '2026-11-26'
+    efectos: '2027-01-01'
+    evaluacion:
+      fase: ex_ante
+      problema: Los autónomos con poca facturación cargan con trámites y pagos a cuenta.
+      objetivo: Reducir su carga fiscal y administrativa.
+      instrumento: Fiscal.
+      logica: Si pagan menos y hacen menos trámites, mejora su liquidez.
+      criterios:
+        pertinencia: media
+        diseno: media
+        evaluabilidad: media
+      riesgos:
+      - 'Va en el mismo decreto que el impuesto a la banca: si cae uno, caen los dos.'
+      indicadores:
+      - autonomos
+      - autonomos_pct
+      pendientes: []
+      primera_lectura: Con la campaña de la renta de 2027.
+      juicio: Rebaja razonable, pero su destino está atado al del impuesto a la banca.
+    marco:
+      ciclo: legitimacion
+      lowi: redistributiva
+      wilson: clientelar
+      hood:
+      - tesoro
+      nivel: central
+      cambio: marginal
+      consenso: en_duda
+      prevision: incierta
+      prevision_txt: Depende de la convalidación del 22 de diciembre.
+      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días hábiles para convalidarlo o derogarlo. Con las Cortes disueltas, vota la
+        Diputación Permanente.'
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Hacienda
+        - Agencia Tributaria
+        - Congreso
+        no_gubernamentales:
+        - Autónomos
+        - ATA, UPTA
+        internacionales: []
   - id: cm-1124-transporte
     titulo: Ayudas al transporte público en 2027
     forma: Real Decreto-ley
     tema: transporte
-    cifra: "60 €"
+    cifra: 60 €
     cifra_txt: al mes el abono único (30 para jóvenes); 1.213 millones en total
     que: Vale en Cercanías, Rodalies, algunos Avant y autobuses estatales.
     quien: Usuarios del transporte público
     estado: pendiente
-    estado_fecha: "2026-12-22"
+    estado_fecha: '2026-12-22'
     vigilar: Viajeros en Cercanías y autobús en 2027.
     exposicion:
-    - {indicador: jovenes_pct, sentido: alto, lectura: Más jóvenes, más abonos a 30 euros.}
+    - indicador: jovenes_pct
+      sentido: alto
+      lectura: Más jóvenes
+      más abonos a 30 euros.: null
+    - indicador: bus_pc
+      sentido: alto
+      lectura: Donde más se usa el autobús urbano, más gente aprovechará el abono.
+    norma: Real Decreto-ley 45/2026
+    boe: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24703
+    publicado: '2026-11-25'
+    vigor: '2026-11-26'
+    efectos: '2027-01-01'
+    evaluacion:
+      fase: ex_ante
+      problema: El transporte pesa en el gasto de los hogares y el Gobierno quiere menos coches en la carretera.
+      objetivo: Mantener los abonos bonificados en 2027.
+      instrumento: 'Gasto: subvención.'
+      logica: Si el abono es barato, más gente deja el coche.
+      criterios:
+        pertinencia: media
+        diseno: media
+        evaluabilidad: baja
+      riesgos:
+      - Subvención amplia que llega también a quien ya usaba el transporte público.
+      indicadores:
+      - jovenes_pct
+      - bus_pc
+      - viajeros_bus
+      pendientes: []
+      primera_lectura: Con los viajeros de 2027 de Renfe y la estadística de transporte urbano del INE.
+      juicio: Pendiente del Congreso. Si cae, los abonos suben el 1 de enero.
+    marco:
+      ciclo: legitimacion
+      lowi: distributiva
+      wilson: mayoritaria
+      hood:
+      - tesoro
+      nivel: multinivel
+      cambio: marginal
+      consenso: en_duda
+      prevision: incierta
+      prevision_txt: Depende de la convalidación del 22 de diciembre.
+      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días hábiles para convalidarlo o derogarlo. Con las Cortes disueltas, vota la
+        Diputación Permanente.'
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Ministerio de Transportes
+        - Renfe
+        - Comunidades y consorcios de transporte
+        - Congreso
+        no_gubernamentales:
+        - Usuarios del transporte público
+        internacionales: []
   - id: cm-1124-credito
     titulo: Tope al interés del crédito al consumo
     forma: Real Decreto-ley
     tema: consumo
-    cifra: "22 %"
+    cifra: 22 %
     cifra_txt: TAE máxima de los préstamos al consumo
     que: Si la deuda se vende a otra empresa, el deudor mantiene sus derechos.
     quien: Hogares con préstamos al consumo
     estado: pendiente
-    estado_fecha: "2026-12-22"
+    estado_fecha: '2026-12-22'
     vigilar: Si se convalida y si baja el crédito a hogares con menos renta.
     exposicion:
-    - {indicador: fin_de_mes, sentido: alto, lectura: Más hogares con dificultades, más uso del crédito rápido.}
-    - {indicador: pobreza, sentido: alto, lectura: Más riesgo de pobreza.}
-
-- fecha: "2026-12-01"
+    - indicador: fin_de_mes
+      sentido: alto
+      lectura: Más hogares con dificultades
+      más uso del crédito rápido.: null
+    - indicador: pobreza
+      sentido: alto
+      lectura: Más riesgo de pobreza.
+    - indicador: gastos_imprevistos
+      sentido: alto
+      lectura: Donde más hogares no pueden afrontar un imprevisto, más se recurre al crédito rápido.
+    - indicador: retrasos_vivienda
+      sentido: alto
+      lectura: Más retrasos en pagar la casa, más hogares endeudados.
+    norma: Real Decreto-ley 44/2026
+    boe: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24702
+    publicado: '2026-11-25'
+    vigor: '2026-11-26'
+    evaluacion:
+      fase: ex_ante
+      problema: Los créditos rápidos llegan a TAE muy altas y atrapan a hogares con dificultades.
+      objetivo: Limitar la TAE al 22 % y proteger a los deudores cuando se vende su deuda.
+      instrumento: Regulación de precios.
+      logica: Si el crédito caro está prohibido, menos hogares entran en espirales de deuda.
+      criterios:
+        pertinencia: alta
+        diseno: media
+        evaluabilidad: media
+      riesgos:
+      - Que los hogares excluidos del crédito legal acudan a prestamistas sin control.
+      indicadores:
+      - fin_de_mes
+      - pobreza
+      - gastos_imprevistos
+      - retrasos_vivienda
+      pendientes: []
+      primera_lectura: Con los datos del Banco de España sobre crédito al consumo.
+      juicio: Pendiente del Congreso. El límite se aplica ya de forma provisional.
+    marco:
+      ciclo: legitimacion
+      lowi: regulatoria
+      wilson: emprendedora
+      hood:
+      - autoridad
+      nivel: central
+      cambio: profundo
+      consenso: en_duda
+      prevision: incierta
+      prevision_txt: Depende de la convalidación del 22 de diciembre.
+      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días hábiles para convalidarlo o derogarlo. Con las Cortes disueltas, vota la
+        Diputación Permanente.'
+      relacion: conflicto
+      actores:
+        gubernamentales:
+        - Ministerio de Economía
+        - Banco de España
+        - Congreso
+        no_gubernamentales:
+        - Hogares endeudados
+        - Entidades de crédito rápido
+        - Fondos que compran deuda
+        - Asociaciones de consumidores
+        internacionales:
+        - Unión Europea (directiva de crédito al consumo)
+- fecha: '2026-12-01'
   titulo: El primer Consejo en funciones
   nota: Tras las elecciones, el Gobierno está en funciones y se limita a la gestión ordinaria y a las emergencias.
   fuentes:
@@ -498,32 +2279,324 @@ consejos:
     titulo: Subvenciones por desastres en 14 comunidades
     forma: Acuerdo
     tema: emergencias
-    cifra: "226,4 M€"
+    cifra: 226,4 M€
     cifra_txt: en total para reparar daños en ayuntamientos y diputaciones
     que: 24,4 millones nuevos comprometidos entre 2027 y 2031.
     quien: Ayuntamientos y diputaciones
     estado: aprobado
     vigilar: Plazo de las obras.
-    zonas: [C01, C02, C05, C08, C07, C09, C15, C13, C10, C11, C12, C04, C17, C14]
+    zonas:
+    - C01
+    - C02
+    - C05
+    - C08
+    - C07
+    - C09
+    - C15
+    - C13
+    - C10
+    - C11
+    - C12
+    - C04
+    - C17
+    - C14
     zonas_txt: Andalucía, Aragón, Canarias, Castilla-La Mancha, Castilla y León, Cataluña, Navarra, Madrid, Comunitat Valenciana, Extremadura, Galicia, Illes Balears, La Rioja y Murcia
+    evaluacion:
+      fase: implantacion
+      problema: Catorce comunidades tienen daños pendientes de reparar en ayuntamientos.
+      objetivo: Financiar las reparaciones.
+      instrumento: Transferencia.
+      logica: Si los ayuntamientos reciben dinero, reparan los servicios.
+      criterios:
+        pertinencia: alta
+        diseno: media
+        evaluabilidad: baja
+      riesgos: []
+      indicadores: []
+      pendientes: []
+      primera_lectura: Con la ejecución de las obras.
+      juicio: Gestión ordinaria de emergencias, permitida a un Gobierno en funciones.
+    marco:
+      ciclo: implementacion
+      lowi: distributiva
+      wilson: clientelar
+      hood:
+      - tesoro
+      nivel: multinivel
+      cambio: marginal
+      consenso: sin_votacion
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: Acuerdo del Consejo de Ministros. Sin votación parlamentaria.
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Política Territorial
+        - Ayuntamientos y diputaciones de 14 comunidades
+        no_gubernamentales:
+        - Vecinos
+        internacionales: []
   - id: cm-1201-canarias
     titulo: Carreteras de Canarias
     forma: Acuerdo
     tema: transporte
-    cifra: "1.448 M€"
+    cifra: 1.448 M€
     cifra_txt: del convenio de carreteras, con 218,6 millones en 2027
     que: Reajuste de los pagos del convenio con el Gobierno canario.
     quien: Gobierno de Canarias
     estado: aprobado
     vigilar: Obras ejecutadas en 2027.
-    reparto: {C05: 218.6}
+    reparto:
+      C05: 218.6
+    evaluacion:
+      fase: ex_ante
+      problema: Canarias depende de sus carreteras y el convenio con el Estado acumulaba retrasos.
+      objetivo: Reajustar los pagos del convenio.
+      instrumento: Inversión.
+      logica: Si se pagan las anualidades, avanzan las obras.
+      criterios:
+        pertinencia: media
+        diseno: media
+        evaluabilidad: baja
+      riesgos: []
+      indicadores: []
+      pendientes: []
+      primera_lectura: Con la ejecución de 2027.
+      juicio: Reajuste de calendario más que medida nueva.
+    marco:
+      ciclo: legitimada
+      lowi: distributiva
+      wilson: clientelar
+      hood:
+      - tesoro
+      nivel: multinivel
+      cambio: marginal
+      consenso: sin_votacion
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: Acuerdo del Consejo de Ministros. Sin votación parlamentaria.
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Ministerio de Transportes
+        - Gobierno de Canarias
+        no_gubernamentales:
+        - Usuarios de las carreteras canarias
+        - Constructoras
+        internacionales: []
   - id: cm-1201-salud
     titulo: Investigación en salud
     forma: Acuerdo
     tema: sanidad
-    cifra: "156,8 M€"
+    cifra: 156,8 M€
     cifra_txt: para la Acción Estratégica en Salud de 2027
     que: Ayudas a proyectos de investigación del Instituto de Salud Carlos III.
     quien: Investigadores y hospitales
     estado: aprobado
     vigilar: Resolución de la convocatoria.
+    evaluacion:
+      fase: ex_ante
+      problema: La investigación sanitaria necesita financiación estable.
+      objetivo: Convocar las ayudas de 2027.
+      instrumento: Gasto.
+      logica: Si hay convocatoria, los grupos de investigación mantienen sus proyectos.
+      criterios:
+        pertinencia: media
+        diseno: alta
+        evaluabilidad: baja
+      riesgos: []
+      indicadores: []
+      pendientes: []
+      primera_lectura: Con la resolución de la convocatoria.
+      juicio: Gasto recurrente.
+    marco:
+      ciclo: legitimada
+      lowi: distributiva
+      wilson: clientelar
+      hood:
+      - tesoro
+      nivel: central
+      cambio: marginal
+      consenso: sin_votacion
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: Acuerdo del Consejo de Ministros. Sin votación parlamentaria.
+      relacion: competencia
+      actores:
+        gubernamentales:
+        - Instituto de Salud Carlos III
+        no_gubernamentales:
+        - Investigadores
+        - Hospitales
+        internacionales: []
+- fecha: '2026-12-09'
+  titulo: Vivienda para jóvenes y Canarias
+  nota: 'Segundo Consejo en funciones. Sin decretos-ley: avales, emergencias y operaciones de deuda de las comunidades.'
+  fuentes:
+  - https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2026/20261209-referencia-rueda-de-prensa-ministros.aspx?qfr=16
+  - https://www.lamoncloa.gob.es/consejodeministros/resumenes/Paginas/2026/091226-rueda-prensa-ministros.aspx
+  medidas:
+  - id: cm-1209-avales
+    titulo: Avales para la primera vivienda de jóvenes
+    forma: Acuerdo
+    tema: vivienda
+    cifra: 113 M€
+    cifra_txt: en garantías de Castilla y León para 2026 y 2027, más 35 en Canarias y 5 en Galicia
+    que: 'El Estado autoriza a tres comunidades a avalar hipotecas de primera vivienda: menores de 40 en Castilla y León, menores de 46 en Galicia y vivienda asequible en Canarias.'
+    quien: Jóvenes que compran su primera vivienda
+    estado: aprobado
+    vigilar: Cuántas hipotecas se firman con aval y si suben los precios donde se aplica.
+    reparto:
+      C07: 113.0
+      C05: 35.0
+      C12: 5.0
+    exposicion:
+    - indicador: hipotecas_pc
+      sentido: alto
+      lectura: Más hipotecas por habitante, más uso potencial del aval.
+    - indicador: jovenes_pct
+      sentido: alto
+      lectura: Más jóvenes.
+    evaluacion:
+      fase: ex_ante
+      problema: Los jóvenes no pueden pagar la entrada de una vivienda aunque podrían asumir la hipoteca.
+      objetivo: Avalar la parte de la hipoteca que el banco no financia.
+      instrumento: Garantía pública.
+      logica: Si la comunidad avala el 20 % que falta, el joven compra sin ahorros previos.
+      criterios:
+        pertinencia: alta
+        diseno: media
+        evaluabilidad: media
+      riesgos:
+      - 'Más demanda de compra sin más oferta: puede subir los precios.'
+      - Riesgo de impago a cargo del dinero público.
+      indicadores:
+      - hipotecas_pc
+      - precio_vivienda
+      - jovenes_pct
+      - ejecuciones_pc
+      pendientes: []
+      primera_lectura: Con las hipotecas de 2027 (INE, mensual).
+      juicio: Instrumento útil si el problema es la entrada y no el precio. Comparar Castilla y León con el resto permitirá medir su efecto.
+    marco:
+      ciclo: legitimada
+      lowi: distributiva
+      wilson: clientelar
+      hood:
+      - tesoro
+      nivel: multinivel
+      cambio: marginal
+      consenso: sin_votacion
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: Acuerdo del Consejo de Ministros. Sin votación parlamentaria.
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Hacienda (autoriza)
+        - Castilla y León, Galicia y Canarias (avalan)
+        no_gubernamentales:
+        - Jóvenes compradores
+        - Bancos
+        internacionales: []
+  - id: cm-1209-canarias-migrantes
+    titulo: Atención humanitaria a migrantes en Canarias
+    forma: Acuerdo de emergencia
+    tema: territorios
+    cifra: 17,8 M€
+    cifra_txt: para la atención a personas llegadas por mar
+    que: Gasto de emergencia del Ministerio de Inclusión para acogida y atención básica.
+    quien: Migrantes llegados a Canarias
+    estado: aprobado
+    vigilar: Plazas de acogida ocupadas y tiempo de estancia.
+    reparto:
+      C05: 17.8
+    evaluacion:
+      fase: implantacion
+      problema: Las llegadas por mar a Canarias desbordan la capacidad de acogida.
+      objetivo: Financiar la atención básica.
+      instrumento: Gasto de emergencia.
+      logica: Si hay recursos, se atiende con dignidad a quien llega.
+      criterios:
+        pertinencia: alta
+        diseno: media
+        evaluabilidad: baja
+      riesgos: []
+      indicadores: []
+      pendientes: []
+      primera_lectura: Con las cifras de acogida de Interior y del Ministerio de Inclusión.
+      juicio: Gasto humanitario de emergencia.
+    marco:
+      ciclo: implementacion
+      lowi: distributiva
+      wilson: clientelar
+      hood:
+      - organizacion
+      - tesoro
+      nivel: multinivel
+      cambio: marginal
+      consenso: sin_votacion
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: Acuerdo del Consejo de Ministros. Sin votación parlamentaria.
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Ministerio de Inclusión
+        - Gobierno de Canarias
+        - Cabildos
+        no_gubernamentales:
+        - Migrantes
+        - ONG de acogida
+        internacionales:
+        - Unión Europea
+        - Países de origen
+  - id: cm-1209-dana-ibi
+    titulo: Compensar a los ayuntamientos de la DANA de 2024
+    forma: Acuerdo
+    tema: emergencias
+    cifra: 5 M€
+    cifra_txt: para cubrir las exenciones de IBI y del impuesto de actividades económicas
+    que: Compensa a los ayuntamientos lo que dejaron de ingresar por las exenciones a afectados. 26 de los 78 aún no lo han pedido.
+    quien: Ayuntamientos afectados por la DANA de octubre de 2024
+    estado: aprobado
+    vigilar: Cuántos ayuntamientos lo reclaman.
+    zonas:
+    - P46
+    zonas_txt: Municipios afectados de la provincia de Valencia
+    evaluacion:
+      fase: implantacion
+      problema: Los ayuntamientos de la DANA de 2024 dejaron de ingresar por las exenciones fiscales a los afectados.
+      objetivo: Compensarles.
+      instrumento: Transferencia.
+      logica: Si se compensa, los ayuntamientos no recortan servicios.
+      criterios:
+        pertinencia: alta
+        diseno: alta
+        evaluabilidad: baja
+      riesgos:
+      - Un tercio de los ayuntamientos no lo ha pedido.
+      indicadores: []
+      pendientes: []
+      primera_lectura: Con las compensaciones pagadas.
+      juicio: Medida de gestión.
+    marco:
+      ciclo: implementacion
+      lowi: distributiva
+      wilson: clientelar
+      hood:
+      - tesoro
+      nivel: multinivel
+      cambio: marginal
+      consenso: sin_votacion
+      prevision: favorable
+      prevision_txt: Cambio marginal sobre lo que ya existe y sin oposición que lo bloquee.
+      aprobacion: Acuerdo del Consejo de Ministros. Sin votación parlamentaria.
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Hacienda
+        - Ayuntamientos afectados
+        no_gubernamentales:
+        - Vecinos y negocios exentos del IBI
+        internacionales: []

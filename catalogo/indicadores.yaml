@@ -540,25 +540,7 @@
 
 # --- Datos públicos que aún no se descargan solos ---
 
-- id: afiliacion
-  nombre: Afiliados a la Seguridad Social y autónomos
-  area: empleo
-  frecuencia: mensual
-  nivel: provincia
-  fuente: seguridad_social
-  automatico: no
-  medidas: [pp-04, pp-11, pp-12, vox-06]
-  pregunta: ¿Crecen los autónomos con la cuota cero y el IVA franquiciado?
 
-- id: paro_registrado
-  nombre: Paro registrado y contratos
-  area: empleo
-  frecuencia: mensual
-  nivel: municipio
-  fuente: sepe
-  automatico: no
-  medidas: [pp-12, vox-06]
-  pregunta: ¿Cambia la temporalidad si se deroga la reforma laboral?
 
 - id: incapacidad_temporal
   nombre: Bajas por incapacidad temporal
@@ -590,25 +572,6 @@
   medidas: [pp-18]
   pregunta: ¿Bajan las esperas con 4.500 médicos más en atención primaria?
 
-- id: dependencia
-  nombre: Personas en lista de espera de la dependencia
-  area: cuidados
-  frecuencia: mensual
-  nivel: ccaa
-  fuente: imserso
-  automatico: no
-  medidas: [pp-14]
-  pregunta: ¿Se reduce la espera si el Estado paga la mitad de la dependencia?
-
-- id: escolarizacion_0_3
-  nombre: Niños de 0 a 2 años escolarizados
-  area: familia
-  frecuencia: anual
-  nivel: ccaa
-  fuente: educacion
-  automatico: no
-  medidas: [pp-13]
-  pregunta: ¿Llegan las plazas gratuitas de 0 a 3 años a todas las comunidades?
 
 - id: precio_luz
   nombre: Precio mayorista de la electricidad
@@ -650,25 +613,6 @@
   medidas: [pp-01, vox-01]
   pregunta: ¿Qué barrios y pueblos ganan más con las rebajas fiscales?
 
-- id: ingreso_minimo
-  nombre: Hogares con Ingreso Mínimo Vital
-  area: desigualdad
-  frecuencia: mensual
-  nivel: provincia
-  fuente: seguridad_social
-  automatico: no
-  medidas: [vox-08]
-  pregunta: ¿Cambia el acceso a las ayudas con la «prioridad nacional»?
-
-- id: pension_media
-  nombre: Pensión media de jubilación
-  area: pensiones
-  frecuencia: mensual
-  nivel: provincia
-  fuente: seguridad_social
-  automatico: no
-  medidas: [pp-16, vox-09]
-  pregunta: ¿Mantienen las pensiones su poder de compra frente al IPC?
 
 - id: reserva_hidrica
   nombre: Agua embalsada
@@ -714,3 +658,1437 @@
   tipo: exposicion
   medidas: []
   pregunta: ¿Dónde les cuesta más a las familias llegar a fin de mes?
+
+# ================== Ampliación del 10 de diciembre de 2026 ==================
+# --- Salarios y empleo (INE) ---
+- id: salarios_bajos
+  nombre: Asalariados a jornada completa con los salarios más bajos
+  area: empleo
+  unidad: "%"
+  frecuencia: anual
+  nivel: ccaa
+  mejor: bajo
+  fuente: ine
+  operacion: EPA, decil de salarios del empleo principal
+  tabla: 82422
+  filtro: '^Jornada a tiempo completo\. .+\. (?:1|2)\. Porcentaje variable\. '
+  agregar: suma
+  ultimos: 6
+  automatico: si
+  tipo: exposicion
+  medidas: [pp-01, vox-01]
+  pregunta: ¿Dónde hay más asalariados en los dos deciles de salario más bajos, los que más notan el salario mínimo?
+  nota: Porcentaje de los asalariados a jornada completa de cada comunidad que están en los deciles 1 y 2 de salario de España
+
+- id: salario_medio
+  nombre: Ganancia media anual por trabajador
+  area: empleo
+  unidad: €
+  frecuencia: anual
+  nivel: ccaa
+  mejor: alto
+  fuente: ine
+  operacion: Encuesta Anual de Estructura Salarial
+  tabla: 28191
+  filtro: '^Ambos sexos\. .+\. Dato base\. Media\.\s*$'
+  ultimos: 8
+  automatico: si
+  medidas: [pp-01, vox-01]
+  pregunta: ¿Cuánto se gana de media en cada comunidad?
+
+- id: salario_mujeres
+  nombre: Ganancia media anual de las mujeres
+  area: empleo
+  unidad: €
+  frecuencia: anual
+  nivel: ccaa
+  fuente: ine
+  tabla: 28191
+  filtro: '^Mujeres\. .+\. Dato base\. Media\.\s*$'
+  ultimos: 8
+  automatico: si
+  auxiliar: si
+
+- id: salario_hombres
+  nombre: Ganancia media anual de los hombres
+  area: empleo
+  unidad: €
+  frecuencia: anual
+  nivel: ccaa
+  fuente: ine
+  tabla: 28191
+  filtro: '^Hombres\. .+\. Dato base\. Media\.\s*$'
+  ultimos: 8
+  automatico: si
+  auxiliar: si
+
+- id: brecha_salarial
+  nombre: Lo que cobran las mujeres por cada 100 euros de los hombres
+  area: empleo
+  unidad: €
+  frecuencia: anual
+  nivel: ccaa
+  mejor: alto
+  fuente: ine
+  operacion: Encuesta Anual de Estructura Salarial
+  automatico: si
+  derivado: {num: salario_mujeres, den: salario_hombres, factor: 100}
+  medidas: []
+  pregunta: ¿Se cierra la brecha salarial con la transparencia retributiva?
+
+- id: temporalidad
+  nombre: Asalariados con contrato temporal
+  area: empleo
+  unidad: "%"
+  frecuencia: trimestral
+  nivel: ccaa
+  mejor: bajo
+  fuente: ine
+  operacion: Encuesta de Población Activa (EPA)
+  tabla: 65328
+  filtro: '^Asalariados : Total\. Ambos sexos\. .+\. Temporal: Total\. Porcentaje\.\s*$'
+  ultimos: 12
+  automatico: si
+  tipo: exposicion
+  medidas: []
+  pregunta: ¿Dónde hay más contratos temporales?
+
+- id: empleo_publico
+  nombre: Asalariados del sector público
+  area: empleo
+  unidad: "%"
+  frecuencia: trimestral
+  nivel: ccaa
+  mejor: neutro
+  fuente: ine
+  operacion: Encuesta de Población Activa (EPA)
+  tabla: 65327
+  filtro: '^Ambos sexos\. .+\. Asalariado sector público\. Porcentaje\.\s*$'
+  ultimos: 12
+  automatico: si
+  tipo: exposicion
+  medidas: []
+  pregunta: ¿Qué peso tiene el empleo público en cada comunidad?
+
+- id: empleo_agrario
+  nombre: Ocupados en la agricultura
+  area: sectores
+  unidad: "%"
+  frecuencia: trimestral
+  nivel: provincia
+  mejor: neutro
+  fuente: ine
+  operacion: Encuesta de Población Activa (EPA)
+  tabla: 65355
+  filtro: '^Distribución porcentual de la población por sector económico\. Ocupados\. .+\. Ambos sexos\. Agricultura\. Porcentaje\.\s*$'
+  ultimos: 12
+  automatico: si
+  tipo: exposicion
+  medidas: []
+  pregunta: ¿Dónde depende más el empleo del campo?
+
+# --- Hogares (INE, Encuesta de Condiciones de Vida) ---
+- id: pobreza_energetica
+  nombre: Hogares que no pueden mantener la casa a una temperatura adecuada
+  area: energia
+  unidad: "%"
+  frecuencia: anual
+  nivel: ccaa
+  mejor: bajo
+  fuente: ine
+  operacion: Encuesta de Condiciones de Vida (ECV)
+  tabla: 9975
+  filtro: '^Hogar\. No puede permitirse mantener la vivienda con una temperatura adecuada\. '
+  ultimos: 8
+  automatico: si
+  tipo: exposicion
+  medidas: [pp-06, vox-03]
+  pregunta: ¿Dónde hay más pobreza energética?
+
+- id: retrasos_vivienda
+  nombre: Hogares con retrasos en el pago de la hipoteca, el alquiler o los recibos
+  area: vivienda
+  unidad: "%"
+  frecuencia: anual
+  nivel: ccaa
+  mejor: bajo
+  fuente: ine
+  operacion: Encuesta de Condiciones de Vida (ECV)
+  tabla: 9975
+  filtro: '^Hogar\. Ha tenido retrasos en el pago de gastos relacionados con la vivienda principal \(hipoteca o alquiler, recibos de gas, comunidad\.\.\.\) en los últimos 12 meses\. '
+  ultimos: 8
+  automatico: si
+  tipo: exposicion
+  medidas: []
+  pregunta: ¿Cuántos hogares se retrasan en pagar la casa?
+
+- id: gastos_imprevistos
+  nombre: Hogares que no pueden afrontar un gasto imprevisto
+  area: desigualdad
+  unidad: "%"
+  frecuencia: anual
+  nivel: ccaa
+  mejor: bajo
+  fuente: ine
+  operacion: Encuesta de Condiciones de Vida (ECV)
+  tabla: 9975
+  filtro: '^Hogar\. No tiene capacidad para afrontar gastos imprevistos\. '
+  ultimos: 8
+  automatico: si
+  tipo: exposicion
+  medidas: []
+  pregunta: ¿Cuántos hogares no tienen colchón para un imprevisto?
+
+# --- Vivienda y transporte (INE) ---
+- id: ejecuciones_viviendas
+  nombre: Viviendas con ejecución hipotecaria iniciada
+  area: vivienda
+  unidad: viviendas
+  frecuencia: anual
+  nivel: provincia
+  mejor: bajo
+  fuente: ine
+  operacion: Estadística sobre Ejecuciones Hipotecarias
+  tabla: 10743
+  filtro: '^[^.]+\. Fincas urbanas: viviendas\. Número\.\s*$'
+  ultimos: 6
+  automatico: si
+  medidas: []
+  pregunta: ¿Cuántas familias pueden perder su casa por no pagar la hipoteca?
+
+- id: ejecuciones_pc
+  nombre: Ejecuciones hipotecarias de viviendas por cada 100.000 adultos
+  area: vivienda
+  unidad: por 100.000 adultos
+  frecuencia: anual
+  nivel: provincia
+  mejor: bajo
+  fuente: ine
+  operacion: Estadística sobre Ejecuciones Hipotecarias
+  automatico: si
+  tipo: exposicion
+  derivado: {num: ejecuciones_viviendas, den: pob16, factor: 100}
+  medidas: []
+  pregunta: ¿Dónde pesan más las ejecuciones hipotecarias?
+
+- id: viajeros_bus
+  nombre: Viajeros del autobús urbano
+  area: coste_vida
+  unidad: miles de viajeros
+  frecuencia: mensual
+  nivel: ccaa
+  mejor: alto
+  fuente: ine
+  operacion: Estadística de Transporte de Viajeros
+  tabla: 49360
+  filtro: '^Transporte urbano regular por autobús\. .+\. Viajeros transportados\.\s*$'
+  ultimos: 36
+  automatico: si
+  medidas: []
+  pregunta: ¿Sube el uso del autobús con el abono único?
+
+- id: bus_pc
+  nombre: Viajes en autobús urbano por habitante y año
+  area: coste_vida
+  unidad: viajes por habitante
+  frecuencia: mensual
+  nivel: ccaa
+  mejor: alto
+  fuente: ine
+  operacion: Estadística de Transporte de Viajeros
+  automatico: si
+  tipo: exposicion
+  derivado: {num: viajeros_bus, den: pob_total_ccaa, factor: 1, acumular12: true}
+  medidas: []
+  pregunta: ¿Dónde se usa más el autobús urbano?
+
+# --- Seguridad Social (consultas guardadas de su PXWeb, en CSV) ---
+- id: afiliacion
+  nombre: Afiliados a la Seguridad Social
+  area: empleo
+  unidad: afiliados
+  frecuencia: mensual
+  nivel: provincia
+  mejor: alto
+  fuente: seguridad_social
+  operacion: Afiliados medios por provincia y régimen
+  csv: {url: "https://w6.seg-social.es/PXWeb/sq/a3c32b16-4574-47bd-9b86-67cbe6278766.csv", encoding: cp1252, periodo: {col: Periodo, formato: yyyymm}, territorio: {col: Provincia, tipo: num}, valor: ["TODOS LOS REGÍMENES Total Sexo"]}
+  ultimos: 36
+  automatico: si
+  medidas: [pp-04, pp-11, pp-12, vox-06]
+  pregunta: ¿Crece el empleo en cada provincia?
+
+- id: autonomos
+  nombre: Autónomos afiliados (RETA)
+  area: empresas
+  unidad: afiliados
+  frecuencia: mensual
+  nivel: provincia
+  mejor: alto
+  fuente: seguridad_social
+  operacion: Afiliados medios por provincia y régimen
+  csv: {url: "https://w6.seg-social.es/PXWeb/sq/a3c32b16-4574-47bd-9b86-67cbe6278766.csv", encoding: cp1252, periodo: {col: Periodo, formato: yyyymm}, territorio: {col: Provincia, tipo: num}, valor: ["R.E.AUTONOMOS (NO SETA) Total Sexo", "REG.E. AUTONOMOS (SETA) Total Sexo"]}
+  ultimos: 36
+  automatico: si
+  medidas: [pp-04, vox-06]
+  pregunta: ¿Crecen los autónomos con las rebajas de cuota e IVA?
+
+- id: autonomos_pct
+  nombre: Peso de los autónomos en la afiliación
+  area: empresas
+  unidad: "%"
+  frecuencia: mensual
+  nivel: provincia
+  mejor: neutro
+  fuente: seguridad_social
+  operacion: Afiliados medios por provincia y régimen
+  automatico: si
+  tipo: exposicion
+  derivado: {num: autonomos, den: afiliacion, factor: 100}
+  medidas: [pp-04, vox-06]
+  pregunta: ¿Dónde pesan más los autónomos?
+
+- id: afiliados_agrarios_pct
+  nombre: Peso del Sistema Especial Agrario en la afiliación
+  area: sectores
+  unidad: "%"
+  frecuencia: mensual
+  nivel: provincia
+  mejor: neutro
+  fuente: seguridad_social
+  operacion: Afiliados medios por provincia y régimen
+  csv: {url: "https://w6.seg-social.es/PXWeb/sq/a3c32b16-4574-47bd-9b86-67cbe6278766.csv", encoding: cp1252, periodo: {col: Periodo, formato: yyyymm}, territorio: {col: Provincia, tipo: num}, valor: ["R.G.(S.E.AGRARIO) Total Sexo", "REG.E. AUTONOMOS (SETA) Total Sexo"], den: ["TODOS LOS REGÍMENES Total Sexo"]}
+  ultimos: 36
+  automatico: si
+  tipo: exposicion
+  medidas: []
+  pregunta: ¿Dónde vive más gente del trabajo en el campo?
+
+- id: empleados_estado
+  nombre: Empleados públicos de la Administración del Estado
+  area: gasto_deuda
+  unidad: afiliados
+  frecuencia: mensual
+  nivel: provincia
+  mejor: neutro
+  fuente: seguridad_social
+  operacion: Afiliados empleados públicos por provincia y ámbito
+  csv: {url: "https://w6.seg-social.es/PXWeb/sq/a4f351aa-57e5-4c62-b460-180670dc28e7.csv", encoding: cp1252, periodo: {col: Fecha, formato: mes_es}, territorio: {col: Provincia, tipo: num}, valor: ["ESTATAL Total"]}
+  ultimos: 36
+  automatico: si
+  medidas: []
+  pregunta: ¿Cuántos empleados del Estado hay en cada provincia?
+
+- id: estado_pc
+  nombre: Empleados del Estado por cada 1.000 afiliados
+  area: gasto_deuda
+  unidad: por 1.000 afiliados
+  frecuencia: mensual
+  nivel: provincia
+  mejor: neutro
+  fuente: seguridad_social
+  operacion: Afiliados empleados públicos por provincia y ámbito
+  automatico: si
+  tipo: exposicion
+  derivado: {num: empleados_estado, den: afiliacion, factor: 1000}
+  medidas: []
+  pregunta: ¿Dónde pesa más el empleo del Estado?
+
+- id: cuidadores
+  nombre: Cuidadores no profesionales dados de alta
+  area: cuidados
+  unidad: personas
+  frecuencia: mensual
+  nivel: provincia
+  mejor: neutro
+  fuente: seguridad_social
+  operacion: Cuidadores no profesionales por provincia
+  csv: {url: "https://w6.seg-social.es/PXWeb/sq/ee4ae3c8-1acd-4611-9171-50f9d66ca527.csv", encoding: cp1252, periodo: {col: Periodo, formato: yyyymm}, territorio: {col: Provincia, tipo: num}, valor: ["Total Sexo"]}
+  ultimos: 36
+  automatico: si
+  medidas: []
+  pregunta: ¿Cuántas personas cuidan de un familiar dependiente con cotización?
+
+- id: extranjeros_pct
+  nombre: Afiliados extranjeros sobre el total
+  area: poblacion
+  unidad: "%"
+  frecuencia: mensual
+  nivel: provincia
+  mejor: neutro
+  fuente: seguridad_social
+  operacion: Afiliados extranjeros por provincia
+  automatico: si
+  tipo: exposicion
+  derivado: {num: afiliados_extranjeros, den: afiliacion, factor: 100}
+  medidas: []
+  pregunta: ¿Qué peso tienen los trabajadores extranjeros?
+
+- id: afiliados_extranjeros
+  nombre: Afiliados extranjeros
+  area: poblacion
+  unidad: afiliados
+  frecuencia: mensual
+  nivel: provincia
+  fuente: seguridad_social
+  csv: {url: "https://w6.seg-social.es/PXWeb/sq/c2b92afa-a6e2-43b5-9193-c4498802b3ea.csv", encoding: cp1252, periodo: {col: "Período", formato: yyyymmdd}, territorio: {col: Provincia, tipo: num}, valor: ["TOTAL REGIMEN TOTAL SEXO TOTAL UE Y NO UE"]}
+  ultimos: 36
+  automatico: si
+  auxiliar: si
+
+# --- SEPE (CSV por municipio, sumado por provincia) ---
+- id: paro_registrado
+  nombre: Paro registrado
+  area: empleo
+  unidad: personas
+  frecuencia: mensual
+  nivel: provincia
+  mejor: bajo
+  fuente: sepe
+  operacion: Paro registrado por municipios
+  csv: {urls: ["https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Paro_por_municipios_2024_csv.csv", "https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Paro_por_municipios_2025_csv.csv", "https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Paro_por_municipios_2026_csv.csv"], encoding: latin-1, sep: ";", skip: 1, periodo: {col: "Código mes", formato: yyyymm}, territorio: {col: Codigo Provincia, tipo: codprov}, valor: ["total Paro Registrado"]}
+  ultimos: 36
+  automatico: si
+  medidas: [pp-08, pp-11, pp-12, pp-15, vox-06]
+  pregunta: ¿Baja el paro mes a mes en cada provincia?
+
+- id: paro_registrado_jov
+  nombre: Parados registrados menores de 25 años
+  area: empleo
+  unidad: personas
+  frecuencia: mensual
+  nivel: provincia
+  mejor: bajo
+  fuente: sepe
+  operacion: Paro registrado por municipios
+  csv: {urls: ["https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Paro_por_municipios_2024_csv.csv", "https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Paro_por_municipios_2025_csv.csv", "https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Paro_por_municipios_2026_csv.csv"], encoding: latin-1, sep: ";", skip: 1, periodo: {col: "Código mes", formato: yyyymm}, territorio: {col: Codigo Provincia, tipo: codprov}, valor: ["Paro hombre edad < 25", "Paro mujer edad < 25"]}
+  ultimos: 36
+  automatico: si
+  medidas: [pp-12]
+  pregunta: ¿Baja el paro de los jóvenes?
+
+- id: contratos_indefinidos
+  nombre: Contratos indefinidos sobre el total firmado
+  area: empleo
+  unidad: "%"
+  frecuencia: mensual
+  nivel: provincia
+  mejor: alto
+  fuente: sepe
+  operacion: Contratos por municipios
+  csv: {urls: ["https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Contratos_por_municipios_2025_csv.csv", "https://sede.sepe.gob.es/es/portaltrabaja/resources/sede/datos_abiertos/datos/Contratos_por_municipios_2026_csv.csv"], encoding: latin-1, sep: ";", skip: 1, periodo: {col: "Código mes", formato: yyyymm}, territorio: {col: Codigo Provincia, tipo: codprov}, valor: ["Contratos iniciales indefinidos hombres", "Contratos convertidos en indefinidos hombres", "Contratos iniciales indefinidos mujeres", "Contratos convertidos en indefinidos mujeres"], den: ["Total Contratos"]}
+  ultimos: 24
+  automatico: si
+  medidas: []
+  pregunta: ¿Qué parte de los contratos nuevos son indefinidos?
+
+# --- Educación ---
+- id: escolarizacion_0_3
+  nombre: Niños de 0 a 2 años escolarizados
+  area: familia
+  unidad: "%"
+  frecuencia: anual
+  nivel: ccaa
+  mejor: alto
+  fuente: educacion
+  operacion: Estadística de las Enseñanzas no universitarias, tasa neta de escolarización
+  csv: {url: "https://estadisticas.educacion.gob.es/EducaJaxiPx/files/_px/es/csv_bdsc/no-universitaria/alumnado/matriculado/series/gen-escolar/l0/escolar_05.csv_bdsc?nocab=1", encoding: utf-8-sig, sep: ";", filtro: {Sexo: AMBOS SEXOS}, periodo: {col: periodo, formato: curso}, territorio: {col: "Comunidad autónoma", tipo: nombre}, valor: ["Total"]}
+  ultimos: 10
+  automatico: si
+  medidas: [pp-14, vox-18]
+  pregunta: ¿Llega la escuela infantil gratis a más niños?
+
+# --- IMSERSO (tabla del informe mensual del SAAD) ---
+- id: dependencia
+  nombre: Personas en la lista de espera de la dependencia
+  area: cuidados
+  unidad: personas
+  frecuencia: mensual
+  nivel: ccaa
+  mejor: bajo
+  fuente: imserso
+  operacion: 'Evolución de los principales indicadores de la gestión del SAAD (lista de espera total: más de 6 meses sin grado, sin prestación o con prestación no efectiva)'
+  automatico: si
+  medidas:
+  - pp-13
+  - vox-13
+  pregunta: ¿Baja la espera para recibir la ayuda de la dependencia?
+  nota: Se actualiza a mano cada mes con el informe del IMSERSO
+  estatico:
+    url: https://imserso.es/documents/20123/11151730/estsisaad_evolucion_20260831.pdf/48a5eecd-baf0-9ea4-694f-ee9258f734c3
+    valores:
+      C01:
+        2020-12: 91519.0
+        2021-12: 65823.0
+        2022-12: 67078.0
+        2023-12: 61539.0
+        2024-12: 49187.0
+        2025-12: 30548.0
+        2026-08: 30046.0
+      C02:
+        2020-12: 5547.0
+        2021-12: 2946.0
+        2022-12: 1652.0
+        2023-12: 2049.0
+        2024-12: 1362.0
+        2025-12: 571.0
+        2026-08: 291.0
+      C03:
+        2020-12: 5102.0
+        2021-12: 2692.0
+        2022-12: 3376.0
+        2023-12: 3986.0
+        2024-12: 4767.0
+        2025-12: 7144.0
+        2026-08: 5187.0
+      C04:
+        2020-12: 1855.0
+        2021-12: 2135.0
+        2022-12: 2953.0
+        2023-12: 3997.0
+        2024-12: 3968.0
+        2025-12: 3976.0
+        2026-08: 2412.0
+      C05:
+        2020-12: 24774.0
+        2021-12: 24243.0
+        2022-12: 19345.0
+        2023-12: 18601.0
+        2024-12: 23317.0
+        2025-12: 4574.0
+        2026-08: 898.0
+      C06:
+        2020-12: 1806.0
+        2021-12: 1093.0
+        2022-12: 899.0
+        2023-12: 2043.0
+        2024-12: 246.0
+        2025-12: 208.0
+        2026-08: 226.0
+      C08:
+        2020-12: 6206.0
+        2021-12: 4103.0
+        2022-12: 3569.0
+        2023-12: 3142.0
+        2024-12: 2297.0
+        2025-12: 2288.0
+        2026-08: 3280.0
+      C07:
+        2020-12: 8960.0
+        2021-12: 2288.0
+        2022-12: 3172.0
+        2023-12: 643.0
+        2024-12: 5.0
+        2025-12: 0.0
+        2026-08: 3.0
+      C09:
+        2020-12: 78618.0
+        2021-12: 76375.0
+        2022-12: 69019.0
+        2023-12: 48782.0
+        2024-12: 44275.0
+        2025-12: 50378.0
+        2026-08: 41643.0
+      C10:
+        2020-12: 26477.0
+        2021-12: 20765.0
+        2022-12: 13997.0
+        2023-12: 21087.0
+        2024-12: 18175.0
+        2025-12: 16449.0
+        2026-08: 16292.0
+      C11:
+        2020-12: 8467.0
+        2021-12: 6011.0
+        2022-12: 5210.0
+        2023-12: 4848.0
+        2024-12: 3246.0
+        2025-12: 4606.0
+        2026-08: 4709.0
+      C12:
+        2020-12: 7255.0
+        2021-12: 6371.0
+        2022-12: 6154.0
+        2023-12: 3962.0
+        2024-12: 2692.0
+        2025-12: 1464.0
+        2026-08: 1192.0
+      C13:
+        2020-12: 23879.0
+        2021-12: 8189.0
+        2022-12: 7938.0
+        2023-12: 7496.0
+        2024-12: 10142.0
+        2025-12: 9314.0
+        2026-08: 10505.0
+      C14:
+        2020-12: 8732.0
+        2021-12: 8019.0
+        2022-12: 9272.0
+        2023-12: 11311.0
+        2024-12: 12811.0
+        2025-12: 11046.0
+        2026-08: 9567.0
+      C15:
+        2020-12: 637.0
+        2021-12: 666.0
+        2022-12: 583.0
+        2023-12: 542.0
+        2024-12: 369.0
+        2025-12: 495.0
+        2026-08: 618.0
+      C16:
+        2020-12: 9110.0
+        2021-12: 9149.0
+        2022-12: 9554.0
+        2023-12: 10108.0
+        2024-12: 9818.0
+        2025-12: 9211.0
+        2026-08: 9007.0
+      C17:
+        2020-12: 2092.0
+        2021-12: 1285.0
+        2022-12: 602.0
+        2023-12: 275.0
+        2024-12: 135.0
+        2025-12: 104.0
+        2026-08: 312.0
+      C18:
+        2020-12: 31.0
+        2021-12: 29.0
+        2022-12: 41.0
+        2023-12: 31.0
+        2024-12: 35.0
+        2025-12: 53.0
+        2026-08: 50.0
+      C19:
+        2020-12: 378.0
+        2021-12: 176.0
+        2022-12: 279.0
+        2023-12: 313.0
+        2024-12: 315.0
+        2025-12: 264.0
+        2026-08: 137.0
+      ES:
+        2020-12: 311445.0
+        2021-12: 242358.0
+        2022-12: 224693.0
+        2023-12: 204755.0
+        2024-12: 187162.0
+        2025-12: 152693.0
+        2026-08: 136375.0
+- id: dependencia_pc
+  nombre: Lista de espera de la dependencia por cada 1.000 mayores de 65
+  area: cuidados
+  unidad: por 1.000 mayores
+  frecuencia: mensual
+  nivel: ccaa
+  mejor: bajo
+  fuente: imserso
+  operacion: IMSERSO (SAAD) e INE (EPA)
+  automatico: si
+  tipo: exposicion
+  derivado:
+    num: dependencia
+    den: pob_65
+    factor: 1
+  medidas: []
+  pregunta: ¿Dónde se espera más la ayuda de la dependencia, en proporción a sus mayores?
+
+# --- Seguridad Social: pensiones (hoja mensual) ---
+- id: pension_media
+  nombre: Pensión media de jubilación
+  area: pensiones
+  unidad: € al mes
+  frecuencia: mensual
+  nivel: provincia
+  mejor: alto
+  fuente: seguridad_social
+  operacion: Pensiones contributivas en vigor (nómina mensual)
+  automatico: si
+  medidas:
+  - pp-21
+  - vox-05
+  pregunta: ¿Cuánto cobra de media un jubilado en cada provincia?
+  nota: Se actualiza a mano con la hoja mensual de pensiones de la Seguridad Social
+  estatico:
+    url: https://revista.seg-social.es/documents/39386/0/Pensiones+11_2026.xlsx/24af6769-3166-c404-1d0c-8610988f4728
+    valores:
+      C01:
+        2026-11: 1436.44
+      P04:
+        2026-11: 1303.19
+      P11:
+        2026-11: 1621.25
+      P14:
+        2026-11: 1331.81
+      P18:
+        2026-11: 1365.25
+      P21:
+        2026-11: 1460.85
+      P23:
+        2026-11: 1321.86
+      P29:
+        2026-11: 1445.81
+      P41:
+        2026-11: 1494.17
+      C02:
+        2026-11: 1651.57
+      P22:
+        2026-11: 1514.08
+      P40:
+        2026-11: 1504.32
+      P50:
+        2026-11: 1701.23
+      P33:
+        2026-11: 1841.83
+      P07:
+        2026-11: 1462.85
+      C05:
+        2026-11: 1463.41
+      P35:
+        2026-11: 1483.48
+      P38:
+        2026-11: 1441.78
+      P39:
+        2026-11: 1666
+      C07:
+        2026-11: 1575.38
+      P05:
+        2026-11: 1385.57
+      P09:
+        2026-11: 1669.88
+      P24:
+        2026-11: 1584.33
+      P34:
+        2026-11: 1611.95
+      P37:
+        2026-11: 1472.18
+      P42:
+        2026-11: 1517.46
+      P47:
+        2026-11: 1722.55
+      P49:
+        2026-11: 1353.13
+      C08:
+        2026-11: 1491.33
+      P02:
+        2026-11: 1450.94
+      P13:
+        2026-11: 1522.8
+      P16:
+        2026-11: 1374.82
+      P19:
+        2026-11: 1676.7
+      P45:
+        2026-11: 1462.01
+      C09:
+        2026-11: 1616.52
+      P08:
+        2026-11: 1659.47
+      P17:
+        2026-11: 1471.79
+      P25:
+        2026-11: 1430.3
+      P43:
+        2026-11: 1539.81
+      P03:
+        2026-11: 1354.99
+      P12:
+        2026-11: 1411.23
+      P46:
+        2026-11: 1532.7
+      C11:
+        2026-11: 1350.96
+      P06:
+        2026-11: 1371.12
+      P10:
+        2026-11: 1324.56
+      C12:
+        2026-11: 1364.02
+      P15:
+        2026-11: 1433.3
+      P27:
+        2026-11: 1246.21
+      P32:
+        2026-11: 1150.92
+      P36:
+        2026-11: 1420.43
+      P28:
+        2026-11: 1803.58
+      P30:
+        2026-11: 1434.52
+      P31:
+        2026-11: 1764.72
+      C16:
+        2026-11: 1915.33
+      P01:
+        2026-11: 1930.04
+      P20:
+        2026-11: 1864.38
+      P48:
+        2026-11: 1945.59
+      P26:
+        2026-11: 1527.74
+      P51:
+        2026-11: 1766.46
+      P52:
+        2026-11: 1678.5
+      ES:
+        2026-11: 1580.58
+- id: pensiones_minimos
+  nombre: Pensiones con complemento a mínimos
+  area: pensiones
+  unidad: '%'
+  frecuencia: mensual
+  nivel: provincia
+  mejor: bajo
+  fuente: seguridad_social
+  operacion: Pensiones contributivas en vigor (nómina mensual)
+  automatico: si
+  tipo: exposicion
+  medidas:
+  - pp-21
+  - vox-05
+  pregunta: ¿Dónde hay más pensiones tan bajas que el Estado las completa hasta el mínimo?
+  estatico:
+    url: https://revista.seg-social.es/documents/39386/0/Pensiones+11_2026.xlsx/24af6769-3166-c404-1d0c-8610988f4728
+    valores:
+      P04:
+        2026-11: 28.6
+      P11:
+        2026-11: 27.2
+      P14:
+        2026-11: 28.7
+      P18:
+        2026-11: 27.8
+      P21:
+        2026-11: 26.8
+      P23:
+        2026-11: 32.4
+      P29:
+        2026-11: 25.0
+      P41:
+        2026-11: 25.9
+      C01:
+        2026-11: 27.3
+      P22:
+        2026-11: 20.3
+      P44:
+        2026-11: 20.0
+      P50:
+        2026-11: 15.8
+      C02:
+        2026-11: 17.0
+      P33:
+        2026-11: 14.0
+      P07:
+        2026-11: 14.8
+      P35:
+        2026-11: 23.1
+      P38:
+        2026-11: 27.3
+      C05:
+        2026-11: 25.1
+      P39:
+        2026-11: 15.9
+      P05:
+        2026-11: 31.4
+      P09:
+        2026-11: 16.1
+      P24:
+        2026-11: 19.0
+      P34:
+        2026-11: 21.3
+      P37:
+        2026-11: 28.7
+      P40:
+        2026-11: 23.0
+      P42:
+        2026-11: 19.5
+      P47:
+        2026-11: 18.3
+      P49:
+        2026-11: 34.7
+      C07:
+        2026-11: 22.1
+      P02:
+        2026-11: 32.5
+      P13:
+        2026-11: 32.8
+      P16:
+        2026-11: 9.9
+      P19:
+        2026-11: 17.5
+      P45:
+        2026-11: 28.8
+      C08:
+        2026-11: 30.1
+      P08:
+        2026-11: 12.6
+      P17:
+        2026-11: 14.0
+      P25:
+        2026-11: 18.0
+      P43:
+        2026-11: 16.5
+      C09:
+        2026-11: 13.4
+      P03:
+        2026-11: 25.0
+      P12:
+        2026-11: 20.2
+      P46:
+        2026-11: 21.2
+      P06:
+        2026-11: 38.8
+      P10:
+        2026-11: 33.6
+      C11:
+        2026-11: 36.7
+      P15:
+        2026-11: 23.6
+      P27:
+        2026-11: 27.8
+      P32:
+        2026-11: 29.5
+      P36:
+        2026-11: 22.8
+      C12:
+        2026-11: 24.7
+      P28:
+        2026-11: 13.7
+      P30:
+        2026-11: 25.9
+      P31:
+        2026-11: 13.4
+      P01:
+        2026-11: 9.4
+      P20:
+        2026-11: 8.8
+      P48:
+        2026-11: 10.7
+      P26:
+        2026-11: 18.4
+      P51:
+        2026-11: 21.1
+      P52:
+        2026-11: 24.9
+      ES:
+        2026-11: 20.0
+
+# --- Seguridad Social: Ingreso Mínimo Vital (dosier mensual) ---
+- id: ingreso_minimo
+  nombre: Hogares que cobran el Ingreso Mínimo Vital
+  unidad: hogares
+  mejor: neutro
+  medidas: []
+  pregunta: ¿Cuántos hogares viven con el Ingreso Mínimo Vital?
+  estatico:
+    url: https://revista.seg-social.es/documents/39386/0/202610+COMPLETO+Dossier+comunidad+aut%C3%B3noma+y+provincia.xlsx/e51fe86b-d3f1-8ea2-cc5d-4f74a1d12eda
+    valores:
+      ES:
+        2026-10: 911274.0
+      C01:
+        2026-10: 281281.0
+      P04:
+        2026-10: 24538.0
+      P11:
+        2026-10: 49143.0
+      P14:
+        2026-10: 27364.0
+      P18:
+        2026-10: 31808.0
+      P21:
+        2026-10: 17074.0
+      P23:
+        2026-10: 24183.0
+      P29:
+        2026-10: 39266.0
+      P41:
+        2026-10: 67905.0
+      C02:
+        2026-10: 20606.0
+      P22:
+        2026-10: 3220.0
+      P44:
+        2026-10: 2283.0
+      P50:
+        2026-10: 15103.0
+      C03:
+        2026-10: 20685.0
+      P33:
+        2026-10: 20685.0
+      C04:
+        2026-10: 10573.0
+      P07:
+        2026-10: 10573.0
+      C05:
+        2026-10: 43270.0
+      P35:
+        2026-10: 20041.0
+      P38:
+        2026-10: 23229.0
+      C06:
+        2026-10: 9116.0
+      P39:
+        2026-10: 9116.0
+      C08:
+        2026-10: 42345.0
+      P02:
+        2026-10: 9698.0
+      P13:
+        2026-10: 11667.0
+      P16:
+        2026-10: 2862.0
+      P19:
+        2026-10: 3470.0
+      P45:
+        2026-10: 14648.0
+      C07:
+        2026-10: 39426.0
+      P05:
+        2026-10: 3008.0
+      P09:
+        2026-10: 4561.0
+      P24:
+        2026-10: 8633.0
+      P34:
+        2026-10: 2743.0
+      P37:
+        2026-10: 5929.0
+      P40:
+        2026-10: 2135.0
+      P42:
+        2026-10: 1103.0
+      P47:
+        2026-10: 8306.0
+      P49:
+        2026-10: 3008.0
+      C09:
+        2026-10: 94323.0
+      P08:
+        2026-10: 57881.0
+      P17:
+        2026-10: 12367.0
+      P25:
+        2026-10: 7343.0
+      P43:
+        2026-10: 16732.0
+      C10:
+        2026-10: 104988.0
+      P03:
+        2026-10: 46085.0
+      P12:
+        2026-10: 12704.0
+      P46:
+        2026-10: 46199.0
+      C11:
+        2026-10: 34611.0
+      P06:
+        2026-10: 23833.0
+      P10:
+        2026-10: 10778.0
+      C12:
+        2026-10: 41837.0
+      P15:
+        2026-10: 16830.0
+      P27:
+        2026-10: 5288.0
+      P32:
+        2026-10: 5723.0
+      P36:
+        2026-10: 13996.0
+      C13:
+        2026-10: 75585.0
+      P28:
+        2026-10: 75585.0
+      C14:
+        2026-10: 42579.0
+      P30:
+        2026-10: 42579.0
+      C15:
+        2026-10: 9339.0
+      P31:
+        2026-10: 9339.0
+      C16:
+        2026-10: 27525.0
+      P01:
+        2026-10: 5819.0
+      P20:
+        2026-10: 6679.0
+      P48:
+        2026-10: 15027.0
+      C17:
+        2026-10: 6133.0
+      P26:
+        2026-10: 6133.0
+      C18:
+        2026-10: 3305.0
+      P51:
+        2026-10: 3305.0
+      C19:
+        2026-10: 3747.0
+      P52:
+        2026-10: 3747.0
+  area: desigualdad
+  frecuencia: mensual
+  nivel: provincia
+  fuente: seguridad_social
+  operacion: Ingreso Mínimo Vital, datos por comunidad y provincia (nómina mensual)
+  automatico: si
+  nota: Se actualiza a mano con el dosier mensual del INSS
+- id: imv_monoparentales
+  nombre: Hogares monoparentales con el Ingreso Mínimo Vital
+  unidad: hogares
+  mejor: neutro
+  medidas: []
+  pregunta: ¿Cuántas familias monoparentales necesitan el Ingreso Mínimo Vital?
+  estatico:
+    url: https://revista.seg-social.es/documents/39386/0/202610+COMPLETO+Dossier+comunidad+aut%C3%B3noma+y+provincia.xlsx/e51fe86b-d3f1-8ea2-cc5d-4f74a1d12eda
+    valores:
+      ES:
+        2026-10: 150648.0
+      C01:
+        2026-10: 42608.0
+      P04:
+        2026-10: 3308.0
+      P11:
+        2026-10: 7057.0
+      P14:
+        2026-10: 4060.0
+      P18:
+        2026-10: 4873.0
+      P21:
+        2026-10: 2906.0
+      P23:
+        2026-10: 3339.0
+      P29:
+        2026-10: 6929.0
+      P41:
+        2026-10: 10136.0
+      C02:
+        2026-10: 3651.0
+      P22:
+        2026-10: 525.0
+      P44:
+        2026-10: 312.0
+      P50:
+        2026-10: 2814.0
+      C03:
+        2026-10: 4081.0
+      P33:
+        2026-10: 4081.0
+      C04:
+        2026-10: 1858.0
+      P07:
+        2026-10: 1858.0
+      C05:
+        2026-10: 7321.0
+      P35:
+        2026-10: 3243.0
+      P38:
+        2026-10: 4078.0
+      C06:
+        2026-10: 1716.0
+      P39:
+        2026-10: 1716.0
+      C08:
+        2026-10: 6766.0
+      P02:
+        2026-10: 1616.0
+      P13:
+        2026-10: 1979.0
+      P16:
+        2026-10: 377.0
+      P19:
+        2026-10: 633.0
+      P45:
+        2026-10: 2161.0
+      C07:
+        2026-10: 6908.0
+      P05:
+        2026-10: 401.0
+      P09:
+        2026-10: 851.0
+      P24:
+        2026-10: 1627.0
+      P34:
+        2026-10: 482.0
+      P37:
+        2026-10: 1102.0
+      P40:
+        2026-10: 347.0
+      P42:
+        2026-10: 183.0
+      P47:
+        2026-10: 1360.0
+      P49:
+        2026-10: 555.0
+      C09:
+        2026-10: 16035.0
+      P08:
+        2026-10: 10304.0
+      P17:
+        2026-10: 1811.0
+      P25:
+        2026-10: 1118.0
+      P43:
+        2026-10: 2802.0
+      C10:
+        2026-10: 17059.0
+      P03:
+        2026-10: 6821.0
+      P12:
+        2026-10: 2066.0
+      P46:
+        2026-10: 8172.0
+      C11:
+        2026-10: 5508.0
+      P06:
+        2026-10: 3654.0
+      P10:
+        2026-10: 1854.0
+      C12:
+        2026-10: 7661.0
+      P15:
+        2026-10: 2997.0
+      P27:
+        2026-10: 1038.0
+      P32:
+        2026-10: 1037.0
+      P36:
+        2026-10: 2589.0
+      C13:
+        2026-10: 13765.0
+      P28:
+        2026-10: 13765.0
+      C14:
+        2026-10: 5706.0
+      P30:
+        2026-10: 5706.0
+      C15:
+        2026-10: 1988.0
+      P31:
+        2026-10: 1988.0
+      C16:
+        2026-10: 6048.0
+      P01:
+        2026-10: 1270.0
+      P20:
+        2026-10: 1399.0
+      P48:
+        2026-10: 3379.0
+      C17:
+        2026-10: 960.0
+      P26:
+        2026-10: 960.0
+      C18:
+        2026-10: 455.0
+      P51:
+        2026-10: 455.0
+      C19:
+        2026-10: 554.0
+      P52:
+        2026-10: 554.0
+  area: desigualdad
+  frecuencia: mensual
+  nivel: provincia
+  fuente: seguridad_social
+  operacion: Ingreso Mínimo Vital, datos por comunidad y provincia (nómina mensual)
+  automatico: si
+  nota: Se actualiza a mano con el dosier mensual del INSS
+- id: imv_menores
+  nombre: Menores con el complemento de ayuda para la infancia
+  unidad: menores
+  mejor: neutro
+  medidas: []
+  pregunta: ¿Cuántos niños reciben la ayuda para la infancia?
+  estatico:
+    url: https://revista.seg-social.es/documents/39386/0/202610+COMPLETO+Dossier+comunidad+aut%C3%B3noma+y+provincia.xlsx/e51fe86b-d3f1-8ea2-cc5d-4f74a1d12eda
+    valores:
+      ES:
+        2026-10: 1166158.0
+      C01:
+        2026-10: 355187.0
+      P04:
+        2026-10: 37098.0
+      P11:
+        2026-10: 56204.0
+      P14:
+        2026-10: 35160.0
+      P18:
+        2026-10: 38899.0
+      P21:
+        2026-10: 21627.0
+      P23:
+        2026-10: 32665.0
+      P29:
+        2026-10: 46676.0
+      P41:
+        2026-10: 86858.0
+      C02:
+        2026-10: 29430.0
+      P22:
+        2026-10: 5148.0
+      P44:
+        2026-10: 3968.0
+      P50:
+        2026-10: 20314.0
+      C03:
+        2026-10: 17490.0
+      P33:
+        2026-10: 17490.0
+      C04:
+        2026-10: 14551.0
+      P07:
+        2026-10: 14551.0
+      C05:
+        2026-10: 36445.0
+      P35:
+        2026-10: 17723.0
+      P38:
+        2026-10: 18722.0
+      C06:
+        2026-10: 9619.0
+      P39:
+        2026-10: 9619.0
+      C08:
+        2026-10: 61897.0
+      P02:
+        2026-10: 14017.0
+      P13:
+        2026-10: 15692.0
+      P16:
+        2026-10: 4133.0
+      P19:
+        2026-10: 5623.0
+      P45:
+        2026-10: 22432.0
+      C07:
+        2026-10: 51115.0
+      P05:
+        2026-10: 4139.0
+      P09:
+        2026-10: 6628.0
+      P24:
+        2026-10: 9377.0
+      P34:
+        2026-10: 3932.0
+      P37:
+        2026-10: 7385.0
+      P40:
+        2026-10: 3446.0
+      P42:
+        2026-10: 1755.0
+      P47:
+        2026-10: 11126.0
+      P49:
+        2026-10: 3327.0
+      C09:
+        2026-10: 139663.0
+      P08:
+        2026-10: 81528.0
+      P17:
+        2026-10: 20034.0
+      P25:
+        2026-10: 12064.0
+      P43:
+        2026-10: 26037.0
+      C10:
+        2026-10: 131685.0
+      P03:
+        2026-10: 56237.0
+      P12:
+        2026-10: 17725.0
+      P46:
+        2026-10: 57723.0
+      C11:
+        2026-10: 43011.0
+      P06:
+        2026-10: 29972.0
+      P10:
+        2026-10: 13039.0
+      C12:
+        2026-10: 43435.0
+      P15:
+        2026-10: 16600.0
+      P27:
+        2026-10: 5848.0
+      P32:
+        2026-10: 5572.0
+      P36:
+        2026-10: 15415.0
+      C13:
+        2026-10: 99760.0
+      P28:
+        2026-10: 99760.0
+      C14:
+        2026-10: 66914.0
+      P30:
+        2026-10: 66914.0
+      C15:
+        2026-10: 14423.0
+      P31:
+        2026-10: 14423.0
+      C16:
+        2026-10: 30167.0
+      P01:
+        2026-10: 8096.0
+      P20:
+        2026-10: 7981.0
+      P48:
+        2026-10: 14090.0
+      C17:
+        2026-10: 8414.0
+      P26:
+        2026-10: 8414.0
+      C18:
+        2026-10: 5909.0
+      P51:
+        2026-10: 5909.0
+      C19:
+        2026-10: 7043.0
+      P52:
+        2026-10: 7043.0
+  area: desigualdad
+  frecuencia: mensual
+  nivel: provincia
+  fuente: seguridad_social
+  operacion: Ingreso Mínimo Vital, datos por comunidad y provincia (nómina mensual)
+  automatico: si
+  nota: Se actualiza a mano con el dosier mensual del INSS
+- id: imv_pc
+  nombre: Hogares con el Ingreso Mínimo Vital por cada 1.000 adultos
+  unidad: por 1.000 adultos
+  mejor: neutro
+  tipo: exposicion
+  derivado:
+    num: ingreso_minimo
+    den: pob16
+    factor: 1
+  medidas: []
+  pregunta: ¿Dónde pesa más el Ingreso Mínimo Vital?
+  area: desigualdad
+  frecuencia: mensual
+  nivel: provincia
+  fuente: seguridad_social
+  operacion: Ingreso Mínimo Vital, datos por comunidad y provincia (nómina mensual)
+  automatico: si
+- id: imv_mono_pc
+  nombre: Hogares monoparentales con el Ingreso Mínimo Vital por cada 1.000 adultos
+  unidad: por 1.000 adultos
+  mejor: neutro
+  tipo: exposicion
+  derivado:
+    num: imv_monoparentales
+    den: pob16
+    factor: 1
+  medidas: []
+  pregunta: ¿Dónde hay más familias monoparentales vulnerables?
+  area: desigualdad
+  frecuencia: mensual
+  nivel: provincia
+  fuente: seguridad_social
+  operacion: Ingreso Mínimo Vital, datos por comunidad y provincia (nómina mensual)
+  automatico: si
