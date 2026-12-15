@@ -1949,7 +1949,6 @@ consejos:
     - indicador: natalidad
       sentido: alto
       lectura: Más nacimientos por adulto
-      más permisos.: null
     - indicador: jovenes_pct
       sentido: alto
       lectura: Más población en edad de tener hijos.
@@ -1960,7 +1959,7 @@ consejos:
     efectos: '2027-03-01'
     evaluacion:
       fase: ex_ante
-      problema: La natalidad está en 7,6 nacimientos por cada mil habitantes y los permisos españoles siguen por debajo de los de los países nórdicos.
+      problema: La natalidad está en 6,5 nacimientos por cada mil habitantes y los permisos españoles siguen por debajo de los de los países nórdicos.
       objetivo: Alargar los permisos y crear el de duelo.
       instrumento: Prestaciones de la Seguridad Social.
       logica: Si cuidar a un hijo cuesta menos en tiempo e ingresos, se reparte mejor el cuidado y puede subir la natalidad.

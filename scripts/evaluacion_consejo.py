@@ -305,7 +305,7 @@ ev("cm-1120-ets2", "ex_ante",
    ["peso_energia", "renta_hogar", "ipc_electricidad"], "En 2028, cuando empiece a aplicarse.",
    "Obligatoria por la Unión Europea. El reto es que el Fondo Social llegue a los hogares antes que la subida del precio.")
 ev("cm-1124-permisos", "ex_ante",
-   "La natalidad está en 7,6 nacimientos por cada mil habitantes y los permisos españoles siguen por debajo de los de los países nórdicos.",
+   "La natalidad está en 6,5 nacimientos por cada mil habitantes y los permisos españoles siguen por debajo de los de los países nórdicos.",
    "Alargar los permisos y crear el de duelo.", "Prestaciones de la Seguridad Social.",
    "Si cuidar a un hijo cuesta menos en tiempo e ingresos, se reparte mejor el cuidado y puede subir la natalidad.",
    "alta", "alta", "alta",
