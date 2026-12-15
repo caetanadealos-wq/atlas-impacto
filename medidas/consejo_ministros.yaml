@@ -2072,8 +2072,8 @@ consejos:
     forma: Real Decreto-ley
     tema: impuestos
     cifra: 465 M€
-    cifra_txt: de rebaja; IVA anual para quien factura menos de 85.000 euros
-    que: Los gastos de difícil justificación pasan del 5 % al 10 % y Verifactu se retrasa a octubre de 2028.
+    cifra_txt: de rebaja; IVA anual hasta 85.000 euros de volumen de operaciones
+    que: Los gastos de difícil justificación pasan del 5 % al 10 % en 2026, con máximo de 3.000 euros (antes 2.000), y Verifactu se retrasa a octubre de 2028.
     quien: Autónomos
     estado: pendiente
     estado_fecha: '2026-12-22'
@@ -2087,6 +2087,23 @@ consejos:
     publicado: '2026-11-25'
     vigor: '2026-11-26'
     efectos: '2027-01-01'
+    efectos_txt: La subida al 10 % y las prórrogas ya cuentan para 2026
+    grafico:
+      titulo: Cuánto sube el máximo de la reducción en 2026
+      eje_x: Rendimiento neto previo, en euros
+      eje_y: Reducción por gastos de difícil justificación, en euros
+      series:
+      - Antes (5 %, máximo 2.000 euros)
+      - 2026 (10 %, máximo 3.000 euros)
+      x: [0, 2500, 5000, 7500, 10000, 12500, 15000, 17500, 20000, 22500, 25000, 27500, 30000, 32500, 35000, 37500, 40000, 42500, 45000, 47500, 50000, 52500, 55000, 57500, 60000, 62500, 65000, 67500, 70000, 72500, 75000, 77500, 80000, 82500, 85000, 87500, 90000, 92500, 95000, 97500, 100000]
+      y:
+      - [0, 125, 250, 375, 500, 625, 750, 875, 1000, 1125, 1250, 1375, 1500, 1625, 1750, 1875, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000]
+      - [0, 250, 500, 750, 1000, 1250, 1500, 1750, 2000, 2250, 2500, 2750, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000]
+      tabla: [0, 10000, 20000, 25000, 30000, 40000, 100000]
+      aviso: El impuesto no baja esa cantidad, sino la reducción multiplicada por tu tipo marginal. Ejemplo ilustrativo y cálculo propio, solo para la modalidad simplificada de la estimación directa. No es asesoramiento fiscal
+      fuente: Real Decreto-ley 43/2026, disposición adicional 67.ª, y art. 30.2.ª del Reglamento del IRPF. Cálculo propio de La Cuenta Pendiente
+      fuente_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701
+      alt: Gráfico de líneas del máximo de la reducción por gastos de difícil justificación según el rendimiento neto previo. Antes sube hasta 2.000 euros con 40.000 euros de rendimiento y se queda ahí. En 2026 sube hasta 3.000 euros con 30.000 euros y se queda ahí. La diferencia máxima es de 1.500 euros con 30.000 euros y baja a 1.000 euros desde 40.000 euros
     evaluacion:
       fase: ex_ante
       problema: Los autónomos con poca facturación cargan con trámites y pagos a cuenta.
