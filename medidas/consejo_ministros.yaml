@@ -2008,41 +2008,48 @@ consejos:
     forma: Real Decreto-ley
     tema: impuestos
     cifra: 1.400 M€
-    cifra_txt: previstos en 2027, para vivienda asequible
-    que: El reparto entre comunidades se liga a acuerdos de vivienda, no al PIB.
-    quien: Bancos; comunidades que firmen acuerdos de vivienda
+    cifra_txt: estimados por Hacienda para la prórroga
+    que: Lo que se recaude con la prórroga irá a políticas de vivienda. Se repartirá entre las comunidades de régimen común en la Conferencia Sectorial, con condiciones que fijará un reglamento, y no por PIB.
+    quien: Pagan determinadas entidades financieras. El dinero va a las comunidades de régimen común; no es una ayuda que puedan pedir los hogares
     estado: pendiente
     estado_fecha: '2026-12-22'
-    vigilar: Si se convalida y qué comunidades firman los acuerdos.
+    vigilar: Si se convalida, qué condiciones fija el reglamento, cuánto recibe cada comunidad y en qué se gasta.
     exposicion:
     - indicador: hogares_alquiler
       sentido: alto
-      lectura: Más hogares de alquiler
-      más necesidad de vivienda asequible.: null
+      lectura: 'Más hogares de alquiler: más necesidad de vivienda asequible.'
     norma: Real Decreto-ley 43/2026
     boe: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701
     publicado: '2026-11-25'
     vigor: '2026-11-26'
     efectos: '2027-01-01'
+    mapa_nota: El mapa muestra la situación de partida. Todavía no sabemos qué importe recibirá cada comunidad ni qué actuaciones financiará.
     evaluacion:
       fase: ex_ante
       problema: Los bancos tienen beneficios récord por los tipos de interés y falta vivienda asequible.
       objetivo: Prorrogar el impuesto un año y destinar lo recaudado a vivienda.
       instrumento: 'Fiscal: impuesto finalista.'
-      logica: Si los bancos pagan más, hay más dinero para vivienda asequible en las comunidades que firmen acuerdos.
+      logica: Si se convalida, lo recaudado por los periodos de 2027 se reparte entre las comunidades para vivienda. Hacienda anuncia que serán fondos adicionales; habrá que comprobar en la ejecución si suman gasto o sustituyen al que ya había.
       criterios:
         pertinencia: media
         diseno: media
         evaluabilidad: media
       riesgos:
-      - Que el impuesto se traslade a comisiones.
+      - 'Que los bancos trasladen el impuesto a las comisiones: es un riesgo, no un efecto observado.'
+      - Que el dinero sustituya gasto en vivienda que ya estaba previsto en lugar de sumarse.
       - Que no se convalide y decaiga.
       indicadores:
       - hogares_alquiler
       - retrasos_vivienda
-      pendientes: []
-      primera_lectura: Con la recaudación de 2027.
-      juicio: Pendiente del Congreso. Ligar el reparto a acuerdos de vivienda es una novedad que habrá que vigilar.
+      indicadores_contexto: true
+      pendientes_txt: Qué habrá que seguir
+      pendientes:
+      - Cuánto se recauda
+      - Cuánto se transfiere a cada comunidad
+      - Qué proyectos se financian
+      - Cuánto se ejecuta
+      primera_lectura: Se aplica a los periodos fiscales que empiezan en 2027. Para un banco que cierra en diciembre, lo habitual sería pagarlo en 2028 y repartirlo a las comunidades en 2029.
+      juicio: Pendiente de convalidación. Repartir lo recaudado para vivienda en la Conferencia Sectorial, y no por PIB, es una novedad que habrá que vigilar.
     marco:
       ciclo: legitimacion
       lowi: redistributiva
@@ -2053,14 +2060,14 @@ consejos:
       cambio: marginal
       consenso: en_duda
       prevision: incierta
-      prevision_txt: Depende de la convalidación del 22 de diciembre.
-      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días hábiles para convalidarlo o derogarlo. Con las Cortes disueltas, vota la
+      prevision_txt: Depende de la convalidación, prevista para el 22 de diciembre según la prensa; no hay orden del día oficial.
+      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días desde la promulgación para convalidarlo o derogarlo. Con las Cortes disueltas, vota la
         Diputación Permanente.'
       relacion: conflicto
       actores:
         gubernamentales:
         - Hacienda
-        - Comunidades autónomas que firmen acuerdos de vivienda
+        - Comunidades autónomas de régimen común
         - Congreso
         no_gubernamentales:
         - Bancos (AEB, CECA)
