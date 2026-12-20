@@ -2,8 +2,7 @@ periodo:
   desde: '2026-10-06'
   convocatoria: Real Decreto de disolución de las Cortes y convocatoria de elecciones, BOE del 6 de octubre de 2026
   fuente_convocatoria: https://orain.eus/es/politica/2026/10/06/el-boe-publica-el-decreto-convoca-las-elecciones-del-29n/
-  balance_convalidacion: Desde la convocatoria se han aprobado 18 decretos-ley (del 28 al 45 de 2026). El Congreso convalidó 13 y derogó uno, el de los alquileres. Los cuatro del 24 de noviembre se votan
-    el 22 de diciembre.
+  balance_convalidacion: Desde la convocatoria se han aprobado 19 decretos-ley (del 28 al 46 de 2026). El Congreso convalidó 13 y derogó uno, el de los alquileres. Los cuatro del 24 de noviembre y el de pensiones del 15 de diciembre se votan el 22 de diciembre, según fuentes parlamentarias.
   fuente_balance: https://www.boe.es/boe/dias/2026/11/28/
   evaluacion:
     fecha: '2026-12-10'
@@ -2622,4 +2621,78 @@ consejos:
         - Ayuntamientos afectados
         no_gubernamentales:
         - Vecinos y negocios exentos del IBI
+        internacionales: []
+- fecha: '2026-12-15'
+  titulo: Pensiones de 2027
+  nota: 'Tercer Consejo en funciones. Un decreto-ley: la revalorización de las pensiones para 2027, que se suma a los cuatro que vota la Diputación Permanente el 22 de diciembre.'
+  fuentes:
+  - https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2026/20261215-referencia-rueda-de-prensa-ministros.aspx
+  - https://www.democrata.es/politica/congreso-y-senado/la-diputacion-permanente-votara-el-dia-22-la-subida-de-pensiones-y-otros-cuatro-decretos/
+  - https://www.estrelladigital.es/espana/sanchez-consejo-ministros-funciones-pensiones-decretos-diputacion-permanente-22-diciembre/20261215063000455155.html
+  medidas:
+  - id: cm-1215-pensiones
+    titulo: Subida de las pensiones en 2027
+    forma: Real Decreto-ley
+    tema: pensiones
+    cifra: 3,5 %
+    cifra_txt: suben las pensiones en 2027; las mínimas, en torno al 8,8 %, y las no contributivas y el ingreso mínimo vital, un 14,1 %
+    que: Actualiza desde el 1 de enero las pensiones de la Seguridad Social y de Clases Pasivas y fija las cotizaciones de 2027, a falta de Presupuestos nuevos.
+    quien: Más de 11,7 millones de pensionistas
+    estado: pendiente
+    estado_fecha: '2026-12-22'
+    vigilar: Si se convalida el 22 de diciembre y cuánto cuesta la subida.
+    norma: Real Decreto-ley 46/2026
+    boe: https://www.boe.es/boe/dias/2026/12/16/pdfs/BOE-A-2026-26373.pdf
+    publicado: '2026-12-16'
+    efectos: '2027-01-01'
+    exposicion:
+    - indicador: mayores_pct
+      sentido: alto
+      lectura: 'Más población mayor: más pensionistas.'
+    - indicador: pensiones_minimos
+      sentido: alto
+      lectura: 'Más pensiones con complemento a mínimos: más peso de la subida extra.'
+    evaluacion:
+      fase: ex_ante
+      problema: Sin actualización, la inflación reduce lo que pueden comprar los pensionistas, y sin Presupuestos para 2027 hace falta una norma para subir las pensiones.
+      objetivo: Mantener el poder adquisitivo de todas las pensiones y subir más las más bajas.
+      instrumento: 'Fiscal: gasto de la Seguridad Social y del Estado.'
+      logica: Si las pensiones suben con la inflación, el pensionista mantiene su poder de compra; las mínimas y las no contributivas suben más para reducir la pobreza entre mayores.
+      criterios:
+        pertinencia: alta
+        diseno: media
+        evaluabilidad: alta
+      riesgos:
+      - Que no se convalide el 22 de diciembre.
+      - Coste creciente para la Seguridad Social; la referencia del Consejo no da la cifra total.
+      indicadores:
+      - pension_media
+      - pensiones_minimos
+      - pobreza
+      - mayores_pct
+      pendientes:
+      - Coste total de la revalorización
+      primera_lectura: Con la nómina de enero de 2027.
+      juicio: Aplica la regla legal de revalorización y sube más las pensiones bajas. Lo que falta saber es el coste, que la referencia del Consejo no publica.
+    marco:
+      ciclo: legitimacion
+      lowi: redistributiva
+      wilson: clientelar
+      hood:
+      - tesoro
+      nivel: estatal
+      cambio: marginal
+      consenso: en_duda
+      prevision: incierta
+      prevision_txt: Depende de la convalidación, prevista para el 22 de diciembre según fuentes parlamentarias y del Gobierno.
+      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días desde la promulgación para convalidarlo o derogarlo. Con las Cortes disueltas, vota la Diputación Permanente.'
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Ministerio de Inclusión, Seguridad Social y Migraciones
+        - Hacienda
+        - Diputación Permanente
+        no_gubernamentales:
+        - Pensionistas
+        - Sindicatos
         internacionales: []
