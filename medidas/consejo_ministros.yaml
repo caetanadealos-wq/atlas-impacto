@@ -2,26 +2,27 @@ periodo:
   desde: '2026-10-06'
   convocatoria: Real Decreto de disolución de las Cortes y convocatoria de elecciones, BOE del 6 de octubre de 2026
   fuente_convocatoria: https://orain.eus/es/politica/2026/10/06/el-boe-publica-el-decreto-convoca-las-elecciones-del-29n/
-  balance_convalidacion: Desde la convocatoria se han aprobado 19 decretos-ley (del 28 al 46 de 2026). El Congreso convalidó 13 y derogó uno, el de los alquileres. Los cuatro del 24 de noviembre y el de pensiones del 15 de diciembre se votan el 22 de diciembre, según fuentes parlamentarias.
-  fuente_balance: https://www.boe.es/boe/dias/2026/11/28/
+  balance_convalidacion: Desde la convocatoria se han aprobado 22 decretos-ley (del 28 al 49 de 2026). El Congreso ha convalidado 18 y ha derogado uno, el de los alquileres. Los tres del 21 de diciembre
+    los tiene que votar el nuevo Congreso.
+  fuente_balance: https://www.estrelladigital.es/espana/decretos-diputacion-permanente-pensiones-permisos-abono-transporte-que-cambia/20261222175000455492.html
   evaluacion:
-    fecha: '2026-12-10'
+    fecha: '2026-12-23'
     metodo: 'Cada medida se clasifica según si ya produce efectos. Si está en vigor y se aplica, toca una evaluación de puesta en marcha: si el diseño se sostiene, si llega a quien debe y qué dicen los
       primeros datos. Si aún no produce efectos (porque entra en vigor más adelante, está en tramitación o puede decaer en el Congreso), toca una evaluación previa: si el problema está bien identificado,
       si el instrumento es coherente y si se podrá medir. Cada una se puntúa en tres criterios (pertinencia, diseño y evaluabilidad) y se cruza con los datos del atlas.'
     conclusiones:
-    - titulo: 24 medidas ya se aplican, pero todavía no se pueden medir
-      cifra: '24'
+    - titulo: 25 medidas ya se aplican, pero todavía no se pueden medir
+      cifra: '25'
       texto: Están en vigor desde octubre o noviembre. Los datos que dirán si funcionan, como la EPA, la Encuesta de Condiciones de Vida o el índice del alquiler del INE, no recogerán sus efectos hasta
         2027. Por ahora se puede juzgar si el diseño se sostiene y si llegan a quien deben.
     - titulo: Lo que más dinero mueve empieza en 2027
       cifra: 170.529 M€
       texto: 'El salario mínimo, la financiación de las comunidades, la subida de los funcionarios y el mercado de CO2 aún no tienen efecto. Su evaluación es previa: hoy toca fijar el punto de partida y
         prever dónde se notarán.'
-    - titulo: Cinco medidas dependen del 22 de diciembre
-      cifra: 22-D
-      texto: 'Los permisos de 20 semanas, el impuesto a la banca, la rebaja a los autónomos, el tope al crédito y los abonos de transporte están en vigor, pero decaen si el Congreso no los convalida. La
-        rebaja a los autónomos y el impuesto a la banca van en el mismo decreto: se salvan o caen juntos.'
+    - titulo: El Congreso salvó los cinco decretos del 22 de diciembre
+      cifra: 5 de 5
+      texto: Los permisos de 20 semanas, el impuesto a la banca, la rebaja a los autónomos, el tope al crédito, los abonos de transporte y la subida de las pensiones siguen en vigor. Los tres decretos del
+        21 de diciembre los votará el nuevo Congreso, con mayoría de PP y Vox.
     - titulo: 'Vivienda: se ayuda a pagar más que a construir'
       cifra: +11,9 %
       texto: La deducción del alquiler, la línea ICO y los avales a jóvenes ayudan a pagar, pero no crean viviendas. Solo las ayudas a zonas tensionadas y las residencias universitarias añaden oferta, y
@@ -35,19 +36,20 @@ periodo:
       texto: 'No hay un dato público, por territorio y periódico, que permita medir su efecto. Los más urgentes: la lista de espera de la dependencia por comunidad, los préstamos ICO concedidos, los títulos
         de familia monoparental expedidos y las ayudas pagadas por la DANA.'
     fases:
-      implantacion: 24
-      ex_ante: 15
+      implantacion: 25
+      ex_ante: 19
       sin_efecto: 1
   contexto:
     titulo: Decretar con las Cortes disueltas
     parrafos:
     - 'La convocatoria de elecciones abrió lo que Kingdon llama una ventana de oportunidad: problemas en la agenda (vivienda, salarios, cuidados), soluciones preparadas y un calendario político que empujaba
       a decidir. Entre el 6 de octubre y el 24 de noviembre el Gobierno aprobó 18 decretos-ley, uno cada tres días.'
-    - La legitimación cambió de escenario. Con las Cortes disueltas, los decretos-ley los vota la Diputación Permanente, un órgano reducido que mantiene la proporción de los grupos. Convalidó 13 y derogó
+    - La legitimación cambió de escenario. Con las Cortes disueltas, los decretos-ley los vota la Diputación Permanente, un órgano reducido que mantiene la proporción de los grupos. Convalidó 18 y derogó
       uno; el de vivienda se salvó por un voto.
-    - Desde las elecciones del 29 de noviembre, el Gobierno está en funciones. La Ley del Gobierno limita su actividad al despacho ordinario de los asuntos públicos, salvo urgencia o interés general acreditados.
-      Por eso los Consejos del 1 y el 9 de diciembre se limitan a emergencias, avales y operaciones de deuda.
-    - 'La mayoría de las medidas las aplicarán otras administraciones. En 21 de las 40, la implementación es multinivel: el Estado paga o regula, pero ejecutan las comunidades, los ayuntamientos o agencias
+    - 'Desde las elecciones del 29 de noviembre, el Gobierno está en funciones. La Ley del Gobierno limita su actividad al despacho ordinario de los asuntos públicos, salvo urgencia o interés general acreditados.
+      Por eso los Consejos del 1 y el 9 de diciembre se limitan a emergencias, avales y operaciones de deuda. Los del 15 y el 21 de diciembre sí aprobaron decretos-ley: las pensiones de 2027 y las prórrogas
+      de medidas que terminaban el 31 de diciembre.'
+    - 'La mayoría de las medidas las aplicarán otras administraciones. En 21 de las 45, la implementación es multinivel: el Estado paga o regula, pero ejecutan las comunidades, los ayuntamientos o agencias
       como el SEPE, el ICO o el IMSERSO. Ahí está el principal riesgo de que el resultado se aleje de lo previsto.'
 consejos:
 - fecha: '2026-10-06'
@@ -73,12 +75,10 @@ consejos:
     exposicion:
     - indicador: hogares_alquiler
       sentido: alto
-      lectura: Más hogares de alquiler
-      más inquilinos protegidos por la prórroga y la deducción.: null
+      lectura: Más hogares de alquiler, más inquilinos protegidos por la prórroga y la deducción.
     - indicador: alquiler
       sentido: alto
-      lectura: Donde más sube el alquiler
-      más pesa el límite a las subidas.: null
+      lectura: Donde más sube el alquiler, más pesa el límite a las subidas.
     - indicador: jovenes_pct
       sentido: alto
       lectura: La línea ICO para la primera vivienda se dirige sobre todo a jóvenes.
@@ -348,8 +348,7 @@ consejos:
     exposicion:
     - indicador: peso_energia
       sentido: alto
-      lectura: Donde la luz y el gas pesan más en el gasto
-      más ayuda el autoconsumo.: null
+      lectura: Donde la luz y el gas pesan más en el gasto, más ayuda el autoconsumo.
     - indicador: pobreza_energetica
       sentido: alto
       lectura: Donde más hogares no pueden calentar la casa, más ayuda abaratar la luz con autoconsumo.
@@ -415,8 +414,7 @@ consejos:
     exposicion:
     - indicador: paro_juvenil
       sentido: alto
-      lectura: Más paro juvenil
-      más margen para el plan.: null
+      lectura: Más paro juvenil, más margen para el plan.
     - indicador: jovenes_pct
       sentido: alto
       lectura: Más jóvenes sobre la población.
@@ -480,8 +478,7 @@ consejos:
     exposicion:
     - indicador: paro
       sentido: alto
-      lectura: Más paro
-      más personas que pueden acogerse.: null
+      lectura: Más paro, más personas que pueden acogerse.
     evaluacion:
       fase: ex_ante
       problema: Las borrascas dañaron municipios de Andalucía y Extremadura con paro alto.
@@ -540,8 +537,7 @@ consejos:
     exposicion:
     - indicador: pobreza
       sentido: alto
-      lectura: Más riesgo de pobreza
-      más familias que dependen de estas prestaciones.: null
+      lectura: Más riesgo de pobreza, más familias que dependen de estas prestaciones.
     - indicador: fin_de_mes
       sentido: alto
       lectura: Más hogares que no llegan a fin de mes.
@@ -849,8 +845,7 @@ consejos:
     exposicion:
     - indicador: mayores_pct
       sentido: alto
-      lectura: Más mayores de 65
-      más peso de las pensiones.: null
+      lectura: Más mayores de 65, más peso de las pensiones.
     - indicador: pensiones_minimos
       sentido: alto
       lectura: Donde más pensiones se completan hasta el mínimo, más pensionistas con pensiones bajas.
@@ -1023,8 +1018,7 @@ consejos:
     exposicion:
     - indicador: renta_hogar
       sentido: bajo
-      lectura: Menos renta por hogar
-      más peso tienen 100 euros.: null
+      lectura: Menos renta por hogar, más peso tienen 100 euros.
     - indicador: natalidad
       sentido: alto
       lectura: Más niños por adulto.
@@ -1131,8 +1125,7 @@ consejos:
     exposicion:
     - indicador: paro
       sentido: alto
-      lectura: Más paro
-      más necesidad de formación.: null
+      lectura: Más paro, más necesidad de formación.
     evaluacion:
       fase: implantacion
       problema: El paro está en el 10,2 % y la formación en las empresas no llega igual a todas las provincias.
@@ -1471,12 +1464,10 @@ consejos:
     exposicion:
     - indicador: renta_hogar
       sentido: bajo
-      lectura: Menos renta
-      más trabajadores cerca del salario mínimo.: null
+      lectura: Menos renta, más trabajadores cerca del salario mínimo.
     - indicador: paro
       sentido: alto
-      lectura: Más paro
-      más riesgo de que la subida frene contrataciones.: null
+      lectura: Más paro, más riesgo de que la subida frene contrataciones.
     - indicador: salarios_bajos
       sentido: alto
       lectura: Donde más asalariados están en los salarios más bajos, a más gente le sube el sueldo.
@@ -1545,8 +1536,7 @@ consejos:
     exposicion:
     - indicador: renta_hogar
       sentido: bajo
-      lectura: Menos renta
-      más contribuyentes con la deducción.: null
+      lectura: Menos renta, más contribuyentes con la deducción.
     - indicador: salarios_bajos
       sentido: alto
       lectura: Más asalariados con sueldos bajos, más gente que deja de pagar IRPF.
@@ -1868,8 +1858,7 @@ consejos:
       lectura: Donde la energía pesa más en el gasto.
     - indicador: renta_hogar
       sentido: bajo
-      lectura: Menos renta
-      menos margen para pagar más.: null
+      lectura: Menos renta, menos margen para pagar más.
     - indicador: pobreza_energetica
       sentido: alto
       lectura: Donde más hogares no pueden calentar la casa, más dura será una calefacción más cara.
@@ -1927,7 +1916,7 @@ consejos:
         - Unión Europea (ETS2 y Fondo Social para el Clima)
 - fecha: '2026-11-24'
   titulo: El último Consejo antes de votar
-  nota: Cinco días antes de las elecciones. Los cuatro decretos-ley se votan el 22 de diciembre; si no se convalidan, decaen.
+  nota: Cinco días antes de las elecciones. El Congreso convalidó los cuatro decretos-ley el 22 de diciembre.
   fuentes:
   - https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2026/20261124-referencia-rueda-de-consejo-ministros.aspx
   - https://www.lamoncloa.gob.es/consejodeministros/resumenes/Paginas/2026/241126-rueda-prensa-ministros.aspx
@@ -1944,9 +1933,9 @@ consejos:
     cifra_txt: de permiso por nacimiento para cada progenitor (34 en familias monoparentales)
     que: Diez días por la muerte de un familiar cercano y un día para acompañar a quien recibe la eutanasia.
     quien: Trabajadores que tienen hijos o pierden a un familiar
-    estado: pendiente
+    estado: convalidado
     estado_fecha: '2026-12-22'
-    vigilar: Si se convalida el 22 de diciembre y si cambia la natalidad.
+    vigilar: Cuántas familias piden las semanas nuevas y si cambia la natalidad.
     exposicion:
     - indicador: natalidad
       sentido: alto
@@ -1970,15 +1959,15 @@ consejos:
         diseno: alta
         evaluabilidad: alta
       riesgos:
-      - Puede decaer si no se convalida el 22 de diciembre.
+      - Que los padres usen menos semanas que las madres y el reparto no cambie.
       indicadores:
       - natalidad
       - jovenes_pct
       pendientes: []
       primera_lectura: Las semanas nuevas se pueden pedir desde el 1 de marzo de 2027; efecto en natalidad, años.
-      juicio: Bien diseñada, pero pendiente del Congreso. Si se convalida, se aplicará a nacimientos desde el 26 de noviembre.
+      juicio: Bien diseñada y ya convalidada. Se aplica a los nacimientos desde el 26 de noviembre.
     marco:
-      ciclo: legitimacion
+      ciclo: legitimada
       lowi: redistributiva
       wilson: clientelar
       hood:
@@ -1986,9 +1975,9 @@ consejos:
       - tesoro
       nivel: central
       cambio: marginal
-      consenso: en_duda
-      prevision: incierta
-      prevision_txt: Depende de la convalidación del 22 de diciembre.
+      consenso: suficiente
+      prevision: favorable
+      prevision_txt: Cambio marginal y ya convalidado. El nuevo Congreso, con mayoría de PP y Vox, puede modificarlo.
       aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días hábiles para convalidarlo o derogarlo. Con las Cortes disueltas, vota la
         Diputación Permanente.'
       relacion: competencia
@@ -2002,6 +1991,8 @@ consejos:
         - Empresas
         internacionales:
         - Unión Europea (directiva de conciliación)
+    estado_fuente: https://www.infobae.com/espana/agencias/2026/12/22/el-congreso-aprueba-la-ampliacion-de-los-permisos-por-nacimiento-y-fallecimiento/
+    votos: 34 a favor, 6 en contra, 2 abstenciones; el PP no votó
   - id: cm-1124-banca
     decreto: rdl-1124-banca
     titulo: Prórroga del impuesto a la banca
@@ -2009,11 +2000,12 @@ consejos:
     tema: impuestos
     cifra: 1.400 M€
     cifra_txt: estimados por Hacienda para la prórroga
-    que: Lo que se recaude con la prórroga irá a políticas de vivienda. Se repartirá entre las comunidades de régimen común en la Conferencia Sectorial, con condiciones que fijará un reglamento, y no por PIB.
+    que: Lo que se recaude con la prórroga irá a políticas de vivienda. Se repartirá entre las comunidades de régimen común en la Conferencia Sectorial, con condiciones que fijará un reglamento, y no por
+      PIB.
     quien: Pagan determinadas entidades financieras. El dinero va a las comunidades de régimen común; no es una ayuda que puedan pedir los hogares
-    estado: pendiente
+    estado: convalidado
     estado_fecha: '2026-12-22'
-    vigilar: Si se convalida, qué condiciones fija el reglamento, cuánto recibe cada comunidad y en qué se gasta.
+    vigilar: Qué condiciones fija el reglamento, cuánto recibe cada comunidad y en qué se gasta.
     exposicion:
     - indicador: hogares_alquiler
       sentido: alto
@@ -2029,7 +2021,8 @@ consejos:
       problema: Los bancos tienen beneficios récord por los tipos de interés y falta vivienda asequible.
       objetivo: Prorrogar el impuesto un año y destinar lo recaudado a vivienda.
       instrumento: 'Fiscal: impuesto finalista.'
-      logica: Si se convalida, lo recaudado por los periodos de 2027 se reparte entre las comunidades para vivienda. Hacienda anuncia que serán fondos adicionales; habrá que comprobar en la ejecución si suman gasto o sustituyen al que ya había.
+      logica: Lo recaudado por los periodos de 2027 se reparte entre las comunidades para vivienda. Hacienda anuncia que serán fondos adicionales; habrá que comprobar en la ejecución si suman gasto o sustituyen
+        al que ya había.
       criterios:
         pertinencia: media
         diseno: media
@@ -2037,7 +2030,6 @@ consejos:
       riesgos:
       - 'Que los bancos trasladen el impuesto a las comisiones: es un riesgo, no un efecto observado.'
       - Que el dinero sustituya gasto en vivienda que ya estaba previsto en lugar de sumarse.
-      - Que no se convalide y decaiga.
       indicadores:
       - hogares_alquiler
       - retrasos_vivienda
@@ -2049,20 +2041,20 @@ consejos:
       - Qué proyectos se financian
       - Cuánto se ejecuta
       primera_lectura: Se aplica a los periodos fiscales que empiezan en 2027. Para un banco que cierra en diciembre, lo habitual sería pagarlo en 2028 y repartirlo a las comunidades en 2029.
-      juicio: Pendiente de convalidación. Repartir lo recaudado para vivienda en la Conferencia Sectorial, y no por PIB, es una novedad que habrá que vigilar.
+      juicio: Repartir lo recaudado para vivienda en la Conferencia Sectorial, y no por PIB, es una novedad que habrá que vigilar.
     marco:
-      ciclo: legitimacion
+      ciclo: legitimada
       lowi: redistributiva
       wilson: emprendedora
       hood:
       - tesoro
       nivel: multinivel
       cambio: marginal
-      consenso: en_duda
-      prevision: incierta
-      prevision_txt: Depende de la convalidación, prevista para el 22 de diciembre según la prensa; no hay orden del día oficial.
-      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días desde la promulgación para convalidarlo o derogarlo. Con las Cortes disueltas, vota la
-        Diputación Permanente.'
+      consenso: suficiente
+      prevision: favorable
+      prevision_txt: Cambio marginal y ya convalidado. El nuevo Congreso, con mayoría de PP y Vox, puede modificarlo.
+      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días desde la promulgación para convalidarlo o derogarlo. Con las Cortes disueltas,
+        vota la Diputación Permanente.'
       relacion: conflicto
       actores:
         gubernamentales:
@@ -2074,6 +2066,8 @@ consejos:
         - Inquilinos
         internacionales:
         - Banco Central Europeo
+    estado_fuente: https://www.infobae.com/espana/agencias/2026/12/22/el-congreso-aprueba-la-prorroga-del-impuesto-a-la-banca-con-el-apoyo-de-junts/
+    votos: 36 a favor, 6 en contra; el PP no votó
   - id: cm-1124-autonomos
     decreto: rdl-1124-banca
     titulo: Rebaja fiscal a los autónomos
@@ -2083,9 +2077,9 @@ consejos:
     cifra_txt: de rebaja; IVA anual hasta 85.000 euros de volumen de operaciones
     que: Los gastos de difícil justificación pasan del 5 % al 10 % en 2026, con máximo de 3.000 euros (antes 2.000), y Verifactu se retrasa a octubre de 2028.
     quien: Autónomos
-    estado: pendiente
+    estado: convalidado
     estado_fecha: '2026-12-22'
-    vigilar: Si se convalida junto al impuesto a la banca.
+    vigilar: Cuántos autónomos se benefician y cuánto se deja de recaudar.
     exposicion:
     - indicador: autonomos_pct
       sentido: alto
@@ -2103,12 +2097,141 @@ consejos:
       series:
       - Antes (5 %, máximo 2.000 euros)
       - 2026 (10 %, máximo 3.000 euros)
-      x: [0, 2500, 5000, 7500, 10000, 12500, 15000, 17500, 20000, 22500, 25000, 27500, 30000, 32500, 35000, 37500, 40000, 42500, 45000, 47500, 50000, 52500, 55000, 57500, 60000, 62500, 65000, 67500, 70000, 72500, 75000, 77500, 80000, 82500, 85000, 87500, 90000, 92500, 95000, 97500, 100000]
+      x:
+      - 0
+      - 2500
+      - 5000
+      - 7500
+      - 10000
+      - 12500
+      - 15000
+      - 17500
+      - 20000
+      - 22500
+      - 25000
+      - 27500
+      - 30000
+      - 32500
+      - 35000
+      - 37500
+      - 40000
+      - 42500
+      - 45000
+      - 47500
+      - 50000
+      - 52500
+      - 55000
+      - 57500
+      - 60000
+      - 62500
+      - 65000
+      - 67500
+      - 70000
+      - 72500
+      - 75000
+      - 77500
+      - 80000
+      - 82500
+      - 85000
+      - 87500
+      - 90000
+      - 92500
+      - 95000
+      - 97500
+      - 100000
       y:
-      - [0, 125, 250, 375, 500, 625, 750, 875, 1000, 1125, 1250, 1375, 1500, 1625, 1750, 1875, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000]
-      - [0, 250, 500, 750, 1000, 1250, 1500, 1750, 2000, 2250, 2500, 2750, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000]
-      tabla: [0, 10000, 20000, 25000, 30000, 40000, 100000]
-      alt: Gráfico de líneas del máximo de la reducción por gastos de difícil justificación según el rendimiento neto previo. Antes sube hasta 2.000 euros con 40.000 euros de rendimiento y se queda ahí. En 2026 sube hasta 3.000 euros con 30.000 euros y se queda ahí. La diferencia máxima es de 1.500 euros con 30.000 euros y baja a 1.000 euros desde 40.000 euros
+      - - 0
+        - 125
+        - 250
+        - 375
+        - 500
+        - 625
+        - 750
+        - 875
+        - 1000
+        - 1125
+        - 1250
+        - 1375
+        - 1500
+        - 1625
+        - 1750
+        - 1875
+        - 2000
+        - 2000
+        - 2000
+        - 2000
+        - 2000
+        - 2000
+        - 2000
+        - 2000
+        - 2000
+        - 2000
+        - 2000
+        - 2000
+        - 2000
+        - 2000
+        - 2000
+        - 2000
+        - 2000
+        - 2000
+        - 2000
+        - 2000
+        - 2000
+        - 2000
+        - 2000
+        - 2000
+        - 2000
+      - - 0
+        - 250
+        - 500
+        - 750
+        - 1000
+        - 1250
+        - 1500
+        - 1750
+        - 2000
+        - 2250
+        - 2500
+        - 2750
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+        - 3000
+      tabla:
+      - 0
+      - 10000
+      - 20000
+      - 25000
+      - 30000
+      - 40000
+      - 100000
+      alt: Gráfico de líneas del máximo de la reducción por gastos de difícil justificación según el rendimiento neto previo. Antes sube hasta 2.000 euros con 40.000 euros de rendimiento y se queda ahí.
+        En 2026 sube hasta 3.000 euros con 30.000 euros y se queda ahí. La diferencia máxima es de 1.500 euros con 30.000 euros y baja a 1.000 euros desde 40.000 euros
     evaluacion:
       fase: ex_ante
       problema: Los autónomos con poca facturación cargan con trámites y pagos a cuenta.
@@ -2120,24 +2243,24 @@ consejos:
         diseno: media
         evaluabilidad: media
       riesgos:
-      - 'Va en el mismo decreto que el impuesto a la banca: si cae uno, caen los dos.'
+      - Que la rebaja la aprovechen más quienes declaran más beneficio.
       indicadores:
       - autonomos
       - autonomos_pct
       pendientes: []
       primera_lectura: Con la campaña de la renta de 2027.
-      juicio: Rebaja razonable, pero su destino está atado al del impuesto a la banca.
+      juicio: Rebaja razonable y ya convalidada, en el mismo decreto que el impuesto a la banca.
     marco:
-      ciclo: legitimacion
+      ciclo: legitimada
       lowi: redistributiva
       wilson: clientelar
       hood:
       - tesoro
       nivel: central
       cambio: marginal
-      consenso: en_duda
-      prevision: incierta
-      prevision_txt: Depende de la convalidación del 22 de diciembre.
+      consenso: suficiente
+      prevision: favorable
+      prevision_txt: Cambio marginal y ya convalidado. El nuevo Congreso, con mayoría de PP y Vox, puede modificarlo.
       aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días hábiles para convalidarlo o derogarlo. Con las Cortes disueltas, vota la
         Diputación Permanente.'
       relacion: cooperacion
@@ -2150,6 +2273,8 @@ consejos:
         - Autónomos
         - ATA, UPTA
         internacionales: []
+    estado_fuente: https://www.infobae.com/espana/agencias/2026/12/22/el-congreso-aprueba-la-prorroga-del-impuesto-a-la-banca-con-el-apoyo-de-junts/
+    votos: 36 a favor, 6 en contra; el PP no votó
   - id: cm-1124-transporte
     titulo: Ayudas al transporte público en 2027
     forma: Real Decreto-ley
@@ -2158,14 +2283,13 @@ consejos:
     cifra_txt: al mes el abono único (30 para jóvenes); 1.213 millones en total
     que: Vale en Cercanías, Rodalies, algunos Avant y autobuses estatales.
     quien: Usuarios del transporte público
-    estado: pendiente
+    estado: convalidado
     estado_fecha: '2026-12-22'
     vigilar: Viajeros en Cercanías y autobús en 2027.
     exposicion:
     - indicador: jovenes_pct
       sentido: alto
-      lectura: Más jóvenes
-      más abonos a 30 euros.: null
+      lectura: Más jóvenes, más abonos a 30 euros.
     - indicador: bus_pc
       sentido: alto
       lectura: Donde más se usa el autobús urbano, más gente aprovechará el abono.
@@ -2192,18 +2316,18 @@ consejos:
       - viajeros_bus
       pendientes: []
       primera_lectura: Con los viajeros de 2027 de Renfe y la estadística de transporte urbano del INE.
-      juicio: Pendiente del Congreso. Si cae, los abonos suben el 1 de enero.
+      juicio: Los abonos se mantienen en 2027. El Gobierno puede revisar la ayuda al transporte urbano e interurbano en la segunda mitad del año.
     marco:
-      ciclo: legitimacion
+      ciclo: legitimada
       lowi: distributiva
       wilson: mayoritaria
       hood:
       - tesoro
       nivel: multinivel
       cambio: marginal
-      consenso: en_duda
-      prevision: incierta
-      prevision_txt: Depende de la convalidación del 22 de diciembre.
+      consenso: suficiente
+      prevision: favorable
+      prevision_txt: Cambio marginal y ya convalidado. El nuevo Congreso, con mayoría de PP y Vox, puede modificarlo.
       aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días hábiles para convalidarlo o derogarlo. Con las Cortes disueltas, vota la
         Diputación Permanente.'
       relacion: cooperacion
@@ -2216,6 +2340,8 @@ consejos:
         no_gubernamentales:
         - Usuarios del transporte público
         internacionales: []
+    estado_fuente: https://www.estrelladigital.es/espana/decretos-diputacion-permanente-pensiones-permisos-abono-transporte-que-cambia/20261222175000455492.html
+    votos: 36 a favor, 6 en contra; el PP no votó
   - id: cm-1124-credito
     titulo: Tope al interés del crédito al consumo
     forma: Real Decreto-ley
@@ -2224,14 +2350,13 @@ consejos:
     cifra_txt: TAE máxima de los préstamos al consumo
     que: Si la deuda se vende a otra empresa, el deudor mantiene sus derechos.
     quien: Hogares con préstamos al consumo
-    estado: pendiente
+    estado: convalidado
     estado_fecha: '2026-12-22'
-    vigilar: Si se convalida y si baja el crédito a hogares con menos renta.
+    vigilar: Si baja el crédito a hogares con menos renta.
     exposicion:
     - indicador: fin_de_mes
       sentido: alto
-      lectura: Más hogares con dificultades
-      más uso del crédito rápido.: null
+      lectura: Más hogares con dificultades, más uso del crédito rápido.
     - indicador: pobreza
       sentido: alto
       lectura: Más riesgo de pobreza.
@@ -2246,7 +2371,7 @@ consejos:
     publicado: '2026-11-25'
     vigor: '2026-11-26'
     evaluacion:
-      fase: ex_ante
+      fase: implantacion
       problema: Los créditos rápidos llegan a TAE muy altas y atrapan a hogares con dificultades.
       objetivo: Limitar la TAE al 22 % y proteger a los deudores cuando se vende su deuda.
       instrumento: Regulación de precios.
@@ -2264,18 +2389,18 @@ consejos:
       - retrasos_vivienda
       pendientes: []
       primera_lectura: Con los datos del Banco de España sobre crédito al consumo.
-      juicio: Pendiente del Congreso. El límite se aplica ya de forma provisional.
+      juicio: El límite ya se aplica y el Congreso lo ha convalidado.
     marco:
-      ciclo: legitimacion
+      ciclo: implementacion
       lowi: regulatoria
       wilson: emprendedora
       hood:
       - autoridad
       nivel: central
       cambio: profundo
-      consenso: en_duda
-      prevision: incierta
-      prevision_txt: Depende de la convalidación del 22 de diciembre.
+      consenso: suficiente
+      prevision: exigente
+      prevision_txt: 'Cambio profundo: exige adaptación de quienes la aplican y de los afectados.'
       aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días hábiles para convalidarlo o derogarlo. Con las Cortes disueltas, vota la
         Diputación Permanente.'
       relacion: conflicto
@@ -2291,6 +2416,8 @@ consejos:
         - Asociaciones de consumidores
         internacionales:
         - Unión Europea (directiva de crédito al consumo)
+    estado_fuente: https://www.estrelladigital.es/espana/decretos-diputacion-permanente-pensiones-permisos-abono-transporte-que-cambia/20261222175000455492.html
+    votos: 36 a favor, 6 en contra; el PP no votó
 - fecha: '2026-12-01'
   titulo: El primer Consejo en funciones
   nota: Tras las elecciones, el Gobierno está en funciones y se limita a la gestión ordinaria y a las emergencias.
@@ -2624,7 +2751,7 @@ consejos:
         internacionales: []
 - fecha: '2026-12-15'
   titulo: Pensiones de 2027
-  nota: 'Tercer Consejo en funciones. Un decreto-ley: la revalorización de las pensiones para 2027, que se suma a los cuatro que vota la Diputación Permanente el 22 de diciembre.'
+  nota: 'Tercer Consejo en funciones. Un decreto-ley: la revalorización de las pensiones para 2027, que el Congreso convalidó una semana después.'
   fuentes:
   - https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2026/20261215-referencia-rueda-de-prensa-ministros.aspx
   - https://www.democrata.es/politica/congreso-y-senado/la-diputacion-permanente-votara-el-dia-22-la-subida-de-pensiones-y-otros-cuatro-decretos/
@@ -2638,9 +2765,9 @@ consejos:
     cifra_txt: suben las pensiones en 2027; las mínimas, en torno al 8,8 %, y las no contributivas y el ingreso mínimo vital, un 14,1 %
     que: Actualiza desde el 1 de enero las pensiones de la Seguridad Social y de Clases Pasivas y fija las cotizaciones de 2027, a falta de Presupuestos nuevos.
     quien: Más de 11,7 millones de pensionistas
-    estado: pendiente
+    estado: convalidado
     estado_fecha: '2026-12-22'
-    vigilar: Si se convalida el 22 de diciembre y cuánto cuesta la subida.
+    vigilar: Cuánto cuesta la subida.
     norma: Real Decreto-ley 46/2026
     boe: https://www.boe.es/boe/dias/2026/12/16/pdfs/BOE-A-2026-26373.pdf
     publicado: '2026-12-16'
@@ -2663,7 +2790,6 @@ consejos:
         diseno: media
         evaluabilidad: alta
       riesgos:
-      - Que no se convalide el 22 de diciembre.
       - Coste creciente para la Seguridad Social; la referencia del Consejo no da la cifra total.
       indicadores:
       - pension_media
@@ -2675,17 +2801,18 @@ consejos:
       primera_lectura: Con la nómina de enero de 2027.
       juicio: Aplica la regla legal de revalorización y sube más las pensiones bajas. Lo que falta saber es el coste, que la referencia del Consejo no publica.
     marco:
-      ciclo: legitimacion
+      ciclo: legitimada
       lowi: redistributiva
       wilson: clientelar
       hood:
       - tesoro
-      nivel: estatal
+      nivel: central
       cambio: marginal
-      consenso: en_duda
-      prevision: incierta
-      prevision_txt: Depende de la convalidación, prevista para el 22 de diciembre según fuentes parlamentarias y del Gobierno.
-      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días desde la promulgación para convalidarlo o derogarlo. Con las Cortes disueltas, vota la Diputación Permanente.'
+      consenso: suficiente
+      prevision: favorable
+      prevision_txt: Cambio marginal y ya convalidado. El nuevo Congreso, con mayoría de PP y Vox, puede modificarlo.
+      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días desde la promulgación para convalidarlo o derogarlo. Con las Cortes disueltas,
+        vota la Diputación Permanente.'
       relacion: cooperacion
       actores:
         gubernamentales:
@@ -2696,3 +2823,259 @@ consejos:
         - Pensionistas
         - Sindicatos
         internacionales: []
+    estado_fuente: https://www.estrelladigital.es/espana/decretos-diputacion-permanente-pensiones-permisos-abono-transporte-que-cambia/20261222175000455492.html
+    votos: 63 a favor, 6 en contra; el PP votó a favor
+- fecha: '2026-12-21'
+  titulo: Un mes más de escudo social
+  nota: Cuarto Consejo en funciones. Tres decretos-ley, que ya no vota la Diputación Permanente sino el nuevo Congreso. El tercero, sobre la financiación de RTVE, no se analiza aquí.
+  fuentes:
+  - https://www.lamoncloa.gob.es/consejodeministros/referencias/Paginas/2026/20261221-referencia-rueda-de-prensa-ministros.aspx
+  - https://www.miteco.gob.es/es/prensa/ultimas-noticias/2026/diciembre/el-gobierno-prolonga-las-medidas-del-escudo-social-para-los-cons.html
+  - https://www.infobae.com/america/agencias/2026/12/22/el-boe-publica-la-prorroga-del-escudo-anticrisis-que-incluye-mas-tiempo-para-justificar-ayudas-del-moves-iii/
+  medidas:
+  - id: cm-1221-escudo
+    titulo: Prórroga del bono social y de los suministros
+    forma: Real Decreto-ley
+    tema: energia
+    cifra: 42,5 %
+    cifra_txt: de descuento en la luz para hogares vulnerables, y 57,5 % para los vulnerables severos, hasta el 31 de enero
+    que: Hasta el 31 de enero no se puede cortar la luz, el agua ni el gas a los consumidores vulnerables. También sigue el descuento reforzado del bono social de la luz.
+    quien: Los hogares con bono social, alrededor de 1,7 millones
+    estado: pendiente
+    vigilar: Si el nuevo Congreso la convalida y qué pasa a partir del 1 de febrero.
+    norma: Real Decreto-ley 49/2026
+    boe: https://www.boe.es/boe/dias/2026/12/22/pdfs/BOE-A-2026-26787.pdf
+    publicado: '2026-12-22'
+    vigor: '2026-12-23'
+    efectos: '2027-01-01'
+    exposicion:
+    - indicador: pobreza_energetica
+      sentido: alto
+      lectura: Donde más hogares no pueden calentar la casa, más protege el bono social.
+    - indicador: peso_energia
+      sentido: alto
+      lectura: Donde la luz y el gas pesan más en el gasto, más se nota el descuento.
+    evaluacion:
+      fase: ex_ante
+      problema: Las protecciones de los hogares vulnerables frente a la factura de la luz terminaban el 31 de diciembre.
+      objetivo: Mantener un mes más el descuento reforzado y la prohibición de cortar suministros.
+      instrumento: Regulación y descuento en la factura.
+      logica: Si no se puede cortar el suministro y la factura es más baja, menos hogares pasan frío en invierno.
+      criterios:
+        pertinencia: alta
+        diseno: media
+        evaluabilidad: media
+      riesgos:
+      - Que en febrero se acabe de golpe la protección, en pleno invierno.
+      - Que haya hogares con derecho al bono que no lo piden.
+      indicadores:
+      - pobreza_energetica
+      - peso_energia
+      - ipc_electricidad
+      pendientes:
+      - Hogares con bono social por provincia
+      primera_lectura: Con los datos de beneficiarios del bono social y la Encuesta de Condiciones de Vida.
+      juicio: Protege a quien más lo necesita, pero solo gana un mes. Lo que pase desde febrero lo decide el próximo Gobierno.
+    marco:
+      ciclo: legitimacion
+      lowi: redistributiva
+      wilson: clientelar
+      hood:
+      - autoridad
+      - tesoro
+      nivel: central
+      cambio: marginal
+      consenso: en_duda
+      prevision: incierta
+      prevision_txt: Depende del nuevo Congreso, con mayoría de PP y Vox. Todavía no hay fecha de votación.
+      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días desde la promulgación para convalidarlo o derogarlo. Con las nuevas Cortes
+        ya constituidas, vota el nuevo Congreso.'
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Ministerio para la Transición Ecológica
+        - Congreso
+        no_gubernamentales:
+        - Hogares vulnerables
+        - Comercializadoras de luz y gas
+        internacionales: &id001 []
+  - id: cm-1221-carburantes
+    titulo: Rebaja de los carburantes en enero
+    forma: Real Decreto-ley
+    tema: impuestos
+    cifra: 15-20 cts
+    cifra_txt: 'menos de impuesto por litro en enero: 15 céntimos en la gasolina y 20 en el gasóleo'
+    que: La rebaja del impuesto sobre hidrocarburos sigue en enero. La de la gasolina baja de 20 a 15 céntimos; la del gasóleo se queda en 20. Transportistas, agricultores y pescadores mantienen ayudas
+      propias.
+    quien: Conductores, transportistas, agricultores y pescadores
+    estado: pendiente
+    vigilar: Si el nuevo Congreso la convalida y si la rebaja llega al precio del surtidor.
+    norma: Real Decreto-ley 49/2026
+    boe: https://www.boe.es/boe/dias/2026/12/22/pdfs/BOE-A-2026-26787.pdf
+    publicado: '2026-12-22'
+    vigor: '2026-12-23'
+    efectos: '2027-01-01'
+    exposicion:
+    - indicador: peso_energia
+      sentido: alto
+      lectura: Donde la energía pesa más en el gasto, más ayuda la rebaja.
+    evaluacion:
+      fase: ex_ante
+      problema: El conflicto en Oriente Medio encareció los carburantes y la rebaja terminaba el 31 de diciembre.
+      objetivo: Contener lo que pagan hogares y empresas por moverse durante enero.
+      instrumento: 'Fiscal: rebaja del impuesto sobre hidrocarburos y ayudas directas.'
+      logica: Si baja el impuesto, baja el precio en el surtidor y se frena la inflación.
+      criterios:
+        pertinencia: media
+        diseno: baja
+        evaluabilidad: alta
+      riesgos:
+      - Llega a todos los conductores, también a los de renta alta.
+      - Que las gasolineras no trasladen toda la rebaja al precio.
+      indicadores:
+      - ipc
+      - peso_energia
+      pendientes:
+      - Recaudación que se pierde en enero
+      primera_lectura: Con el IPC de enero de 2027.
+      juicio: Alivia rápido y se puede medir, pero es una ayuda general que no distingue por renta.
+    marco:
+      ciclo: legitimacion
+      lowi: distributiva
+      wilson: mayoritaria
+      hood:
+      - tesoro
+      nivel: central
+      cambio: marginal
+      consenso: en_duda
+      prevision: incierta
+      prevision_txt: Depende del nuevo Congreso, con mayoría de PP y Vox. Todavía no hay fecha de votación.
+      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días desde la promulgación para convalidarlo o derogarlo. Con las nuevas Cortes
+        ya constituidas, vota el nuevo Congreso.'
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Hacienda
+        - Agencia Tributaria
+        - Congreso
+        no_gubernamentales:
+        - Conductores
+        - Transportistas
+        - Agricultores y pescadores
+        - Gasolineras
+        internacionales:
+        - Comisión Europea (ayudas de Estado)
+  - id: cm-1221-empresas
+    titulo: Pérdidas de la pandemia e inversión extranjera
+    forma: Real Decreto-ley
+    tema: empresas
+    cifra: 1 año más
+    cifra_txt: sin que las pérdidas de 2020 y 2021 obliguen a disolver una empresa
+    que: Las pérdidas de 2020 y 2021 seguirán sin contar para decidir si una empresa debe disolverse, hasta que cierre el ejercicio que empiece en 2027. El control de ciertas inversiones de otros países
+      europeos en sectores estratégicos sigue hasta el 31 de diciembre de 2027.
+    quien: Empresas con pérdidas de la pandemia e inversores extranjeros
+    estado: pendiente
+    vigilar: Si el nuevo Congreso la convalida y cuántas empresas siguen acogidas.
+    norma: Real Decreto-ley 47/2026
+    boe: https://www.boe.es/boe/dias/2026/12/22/pdfs/BOE-A-2026-26785.pdf
+    publicado: '2026-12-22'
+    vigor: '2026-12-23'
+    efectos: '2027-01-01'
+    exposicion:
+    - indicador: empresas_pc
+      sentido: alto
+      lectura: Donde hay más empresas por habitante, más puede notarse.
+    evaluacion:
+      fase: ex_ante
+      problema: La ley obliga a disolver las sociedades cuyo patrimonio cae por debajo de la mitad del capital social.
+      objetivo: Evitar que cierren empresas por las pérdidas de la pandemia y mantener el control sobre compras en sectores estratégicos.
+      instrumento: Regulación.
+      logica: Si esas pérdidas no cuentan, una empresa que hoy funciona no tiene que cerrar por lo que perdió en 2020 y 2021.
+      criterios:
+        pertinencia: media
+        diseno: media
+        evaluabilidad: baja
+      riesgos:
+      - Que mantenga abiertas empresas que ya no son viables.
+      indicadores:
+      - empresas
+      pendientes:
+      - Empresas acogidas a la moratoria
+      primera_lectura: Con las cuentas de 2027, que se presentan en 2028.
+      juicio: Es otra prórroga de una medida excepcional. No hay un dato público de cuántas empresas dependen de ella.
+    marco:
+      ciclo: legitimacion
+      lowi: regulatoria
+      wilson: clientelar
+      hood:
+      - autoridad
+      nivel: central
+      cambio: marginal
+      consenso: en_duda
+      prevision: incierta
+      prevision_txt: Depende del nuevo Congreso, con mayoría de PP y Vox. Todavía no hay fecha de votación.
+      aprobacion: 'Real decreto-ley: lo aprueba el Consejo de Ministros, entra en vigor al publicarse y el Congreso tiene 30 días desde la promulgación para convalidarlo o derogarlo. Con las nuevas Cortes
+        ya constituidas, vota el nuevo Congreso.'
+      relacion: cooperacion
+      actores:
+        gubernamentales:
+        - Ministerio de Economía
+        - Congreso
+        no_gubernamentales:
+        - Empresas y socios
+        - Auditores
+        - Inversores extranjeros
+        internacionales: *id001
+  - id: cm-1221-autobuses
+    titulo: Nuevo mapa de autobuses entre ciudades
+    forma: Acuerdo
+    tema: transporte
+    cifra: −19,7 %
+    cifra_txt: en la tarifa media frente a los contratos actuales, cuando se adjudiquen las nuevas líneas
+    que: El Gobierno aprueba los 31 proyectos que completan el mapa estatal de autobuses, con 34 corredores y 1.701 municipios. Ahora hay que sacar las líneas a concurso, y el plan es hacerlo en menos de
+      dos años.
+    quien: 'Viajeros de autobús de largo recorrido: unos 31 millones al año, según la previsión'
+    estado: en_tramite
+    vigilar: Cuándo salen los concursos y si las tarifas bajan de verdad.
+    evaluacion:
+      fase: ex_ante
+      problema: Las líneas estatales de autobús funcionan con contratos antiguos, y muchos municipios tienen poca conexión.
+      objetivo: Renovar todas las concesiones con más conexiones y tarifas más bajas.
+      instrumento: Contratación pública de concesiones.
+      logica: Si las líneas salen a concurso con más paradas y tarifas más bajas, viajar en autobús es más fácil y barato.
+      criterios:
+        pertinencia: media
+        diseno: media
+        evaluabilidad: media
+      riesgos:
+      - Que los concursos se retrasen o el próximo Gobierno cambie el mapa.
+      - Que se pierdan paradas en pueblos pequeños.
+      indicadores: []
+      pendientes:
+      - Viajeros de autobús interurbano por provincia
+      primera_lectura: Cuando se adjudiquen los primeros corredores.
+      juicio: 'Es un paso previo: la rebaja es una previsión del Gobierno y depende de los concursos. Quince corredores necesitarán dinero público, 180 millones entre 2027 y 2041.'
+    marco:
+      ciclo: formulacion
+      lowi: distributiva
+      wilson: mayoritaria
+      hood:
+      - organizacion
+      - tesoro
+      nivel: central
+      cambio: marginal
+      consenso: sin_votacion
+      prevision: exigente
+      prevision_txt: 'Cambio marginal, pero largo: depende de concursos que tendrá que convocar el próximo Gobierno.'
+      aprobacion: Acuerdo del Consejo de Ministros. No pasa por el Congreso.
+      relacion: competencia
+      actores:
+        gubernamentales:
+        - Ministerio de Transportes
+        no_gubernamentales:
+        - Viajeros
+        - Empresas de autobuses
+        - Ayuntamientos
+        internacionales: *id001
+    falta: El Gobierno ha aprobado el plan, pero falta sacar las líneas a concurso.
+    falta_corto: cuando se adjudiquen las líneas
